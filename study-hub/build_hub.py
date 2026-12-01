@@ -321,6 +321,91 @@ def build_docs(easy_docs: dict[str, dict[str, str]]) -> dict[str, dict[str, str]
     return docs
 
 
+DOMAIN_HINTS = {
+    "d1": ("Check stop_reason (never prose parsing), isolated subagent contexts, explicit prompt passing, and programmatic token stops.", "easy_05"),
+    "d2": ("Tool descriptions route selection (4-5 tools max); distinguish 403 permission failures from []; use schemas/tool_choice for syntax.", "easy_09"),
+    "d3": ("Team rules go in committed CLAUDE.md; hard guarantees require PreToolUse hooks (exit 2); CI uses -p + --tools + --allowedTools.", "easy_13"),
+    "d4": ("Use explicit testable criteria; schemas fix syntax while validators catch semantics; retries never fix missing source data.", "easy_16"),
+    "d5": ("Put critical facts up front (never 'bigger context window'); escalate on ambiguity/irreversibility, NEVER on sentiment or self-confidence.", "easy_19"),
+}
+
+
+def parse_ujjwal_mcqs() -> list[dict]:
+    """Parse all 50 scenario-anchored MCQs from Ujjwal B. Soni's Domain 1-5 files."""
+    files = [
+        ("d1", "Domain_1_Agentic_Architecture.md"),
+        ("d2", "Domain_2_Tool_Design_MCP.md"),
+        ("d3", "Domain_3_Claude_Code_Config.md"),
+        ("d4", "Domain_4_Prompt_Engineering.md"),
+        ("d5", "Domain_5_Context_Management.md"),
+    ]
+    out: list[dict] = []
+    for dom, fname in files:
+        txt = (UJJWAL_DIR / fname).read_text(encoding="utf-8")
+        m = re.search(r"## \d+\.\d+ Practice MCQs.*?\n(.*?)\n### Answers & Rationale\n(.*?)(?:\n---|\n## )", txt, re.S)
+        if not m:
+            raise ValueError(f"Could not locate MCQ section in {fname}")
+        q_part, a_part = m.group(1), m.group(2)
+        qs = re.findall(r"\*\*Q(\d+)\.\*\*\s*(.*?)(?=\n\*\*Q\d+\.|\Z)", q_part, re.S)
+        ans_rows = re.findall(r"^\|\s*(\d+)\s*\|\s*([A-D])\s*\|\s*(.*?)\s*\|$", a_part, re.M)
+        ans_map = {num: (ans.lower(), why.strip()) for num, ans, why in ans_rows}
+        hint, easy_id = DOMAIN_HINTS[dom]
+
+        for qnum, body in qs:
+            body_clean = body.strip()
+            first_opt = re.search(r"^A\.\s+", body_clean, re.M)
+            if not first_opt:
+                raise ValueError(f"Missing option A in {fname} Q{qnum}")
+            stem_raw = body_clean[:first_opt.start()].strip()
+            opts_raw = body_clean[first_opt.start():]
+            opts_list = re.findall(r"^([A-D])\.\s+(.*?)(?=\n[A-D]\.\s+|\n---|\Z)", opts_raw, re.M | re.S)
+            if len(opts_list) != 4:
+                raise ValueError(f"Expected 4 options in {fname} Q{qnum}, got {len(opts_list)}")
+
+            code_block = None
+            cm = re.search(r"```[a-zA-Z0-9_-]*\n(.*?)```", stem_raw, re.S)
+            if cm:
+                code_block = cm.group(1).strip()
+                stem_raw = (stem_raw[:cm.start()] + stem_raw[cm.end():]).strip()
+
+            stem_clean = re.sub(r"\s+", " ", stem_raw).strip()
+            opts = {k.lower(): re.sub(r"\s+", " ", v).strip() for k, v in opts_list}
+            ans_letter, rationale = ans_map[qnum]
+
+            q_obj = {
+                "id": f"ujj_{dom}_{int(qnum):02d}",
+                "source": "Ujjwal Domain MCQs",
+                "domain": dom,
+                "stem": stem_clean,
+                "options": opts,
+                "answer": [ans_letter],
+                "explanation": rationale,
+                "shortcutHint": hint,
+                "easyLessonId": easy_id,
+            }
+            if code_block:
+                q_obj["code"] = code_block
+            out.append(q_obj)
+    return out
+
+
+def build_quiz_data() -> dict:
+    """Combine 30 Preporato scenario Qs + 50 Ujjwal domain MCQs into 80 total questions."""
+    base = json.loads(QUIZ_JSON.read_text(encoding="utf-8"))
+    enriched: list[dict] = []
+    for idx, q in enumerate(base["questions"], start=1):
+        hint, easy_id = DOMAIN_HINTS[q["domain"]]
+        item = dict(q)
+        item["id"] = f"prep_{idx:02d}"
+        item["source"] = "Official-Style Scenario (Preporato)"
+        item["shortcutHint"] = hint
+        item["easyLessonId"] = easy_id
+        enriched.append(item)
+    enriched.extend(parse_ujjwal_mcqs())
+    base["questions"] = enriched
+    return base
+
+
 DAYS = [
     # WEEK 1: Core Mental Models & Domains 1-2
     {
@@ -345,8 +430,8 @@ DAYS = [
             {"id": "labs_overview", "label": "Read Labs Setup Guide"},
             {"id": "lab_refund_desk_readme", "label": "Preview Lab A: Refund Desk"}
         ],
-        "drill": "Take a 5-question baseline in the Practice Quiz tab (1 per domain) to see your starting instincts.",
-        "quizAction": {"label": "Open Practice Quiz (Study Mode)", "mode": "study", "domain": "all", "scenario": "all"},
+        "drill": "Take a focused 5-question baseline (1 Q from each domain D1-D5) to diagnose your starting instincts.",
+        "quizAction": {"label": "Start Day 1 Baseline (5 Qs: 1/Domain)", "preset": "baseline5", "dayNum": 1},
         "prompt": "What are my 2 weakest domains right now, and is my Partner Network company email confirmed?"
     },
     {
@@ -369,9 +454,8 @@ DAYS = [
         "labDocs": [
             {"id": "src_agentic_loop", "label": "View agentic_loop.py"}
         ],
-        "drill": "Work through Q1 in Worked Questions, then drill Domain 1 in Practice Quiz.",
-        "labDocsExtra": [],
-        "quizAction": {"label": "Drill Domain 1 Quiz", "mode": "study", "domain": "d1", "scenario": "all"},
+        "drill": "Work through Q1 in Worked Questions, then run a focused 5-Q Domain 1 Drill (Set 1).",
+        "quizAction": {"label": "Start Day 2 Drill: D1 Set 1 (5 Qs)", "preset": "d1_set1", "dayNum": 2},
         "prompt": "Why is parsing prose ('I am done') or using max_iterations as primary stop an anti-pattern?"
     },
     {
@@ -395,8 +479,8 @@ DAYS = [
             {"id": "lab_research_crew_readme", "label": "Read Lab B: Research Crew"},
             {"id": "lab_research_crew_exercises", "label": "Read Lab B Exercises"}
         ],
-        "drill": "Review Worked Questions Q5 & Q10, and finish any remaining Domain 1 quiz questions.",
-        "quizAction": {"label": "Drill Domain 1 Quiz", "mode": "study", "domain": "d1", "scenario": "all"},
+        "drill": "Review Worked Q5 & Q10, then run a fresh 5-Q Domain 1 Drill (Set 2).",
+        "quizAction": {"label": "Start Day 3 Drill: D1 Set 2 (5 Qs)", "preset": "d1_set2", "dayNum": 3},
         "prompt": "Explain why subagents never inherit coordinator history and why one subagent failure must return structured failure, not crash siblings."
     },
     {
@@ -417,8 +501,8 @@ DAYS = [
             {"id": "lab_refund_desk_readme", "label": "Read Lab A: Refund Desk"},
             {"id": "lab_refund_desk_exercises", "label": "Read Lab A Exercises"}
         ],
-        "drill": "Drill Scenario: Retail Support in Practice Quiz.",
-        "quizAction": {"label": "Drill Support Scenario Quiz", "mode": "study", "domain": "all", "scenario": "support"},
+        "drill": "Drill Scenario: Retail Support (focus on programmatic refund gates & escalation).",
+        "quizAction": {"label": "Start Support Scenario Drill", "preset": "support", "dayNum": 4},
         "prompt": "What happened when you disabled hooks in refund-desk? That is the Golden Rule in action."
     },
     {
@@ -438,8 +522,8 @@ DAYS = [
         "labDocs": [
             {"id": "lab_refund_desk_readme", "label": "Read Lab A: Refund Desk"}
         ],
-        "drill": "Drill Domain 2 questions in Practice Quiz.",
-        "quizAction": {"label": "Drill Domain 2 Quiz", "mode": "study", "domain": "d2", "scenario": "all"},
+        "drill": "Run a focused 5-Q Domain 2 Drill (Set 1: Tool descriptions & 4-5 tool limit).",
+        "quizAction": {"label": "Start Day 5 Drill: D2 Set 1 (5 Qs)", "preset": "d2_set1", "dayNum": 5},
         "prompt": "Why does adding 20 tools to one agent fail, and how do you fix it?"
     },
     {
@@ -463,8 +547,8 @@ DAYS = [
             {"id": "lab_research_crew_readme", "label": "Read Lab B Outage Test"},
             {"id": "lab_team_repo_readme", "label": "Read Lab C: Team Repo"}
         ],
-        "drill": "Finish Domain 2 questions in Practice Quiz.",
-        "quizAction": {"label": "Drill Domain 2 Quiz", "mode": "study", "domain": "d2", "scenario": "all"},
+        "drill": "Run a fresh 5-Q Domain 2 Drill (Set 2: Error taxonomy & MCP primitives).",
+        "quizAction": {"label": "Start Day 6 Drill: D2 Set 2 (5 Qs)", "preset": "d2_set2", "dayNum": 6},
         "prompt": "Why is returning [] on a 403 Permission Denied a critical anti-pattern?"
     },
     {
@@ -485,8 +569,8 @@ DAYS = [
             {"id": "lab_refund_desk_exercises", "label": "Lab A Exercises"},
             {"id": "lab_research_crew_exercises", "label": "Lab B Exercises"}
         ],
-        "drill": "Drill D1 & D2 in Practice Quiz and target >= 85%.",
-        "quizAction": {"label": "Drill Domain 1 Quiz", "mode": "study", "domain": "d1", "scenario": "all"},
+        "drill": "Take the 10-Q Week 1 Checkpoint (D1 + D2 mixed) and target >= 80%.",
+        "quizAction": {"label": "Week 1 Checkpoint: 10 Qs (D1+D2)", "preset": "w1_check", "dayNum": 7},
         "prompt": "Which D1/D2 concepts still feel fuzzy? Log exact rules you missed this week."
     },
 
@@ -511,8 +595,8 @@ DAYS = [
             {"id": "lab_team_repo_readme", "label": "Read Lab C: Team Repo"},
             {"id": "lab_team_repo_exercises", "label": "Read Lab C Exercises"}
         ],
-        "drill": "Review Worked Q12 in Guide and start Domain 3 quiz.",
-        "quizAction": {"label": "Drill Domain 3 Quiz", "mode": "study", "domain": "d3", "scenario": "all"},
+        "drill": "Review Worked Q12 and run Domain 3 Drill (Set 1: CLAUDE.md hierarchy).",
+        "quizAction": {"label": "Start Day 8 Drill: D3 Set 1 (5 Qs)", "preset": "d3_set1", "dayNum": 8},
         "prompt": "Where do team standards go vs personal-everywhere vs personal-this-project?"
     },
     {
@@ -533,8 +617,8 @@ DAYS = [
         "labDocs": [
             {"id": "lab_team_repo_exercises", "label": "Complete Lab C Exercises"}
         ],
-        "drill": "Continue Domain 3 questions in Practice Quiz.",
-        "quizAction": {"label": "Drill Domain 3 Quiz", "mode": "study", "domain": "d3", "scenario": "all"},
+        "drill": "Run Domain 3 Drill (Set 2: Path rules, forked skills & Plan Mode).",
+        "quizAction": {"label": "Start Day 9 Drill: D3 Set 2 (5 Qs)", "preset": "d3_set2", "dayNum": 9},
         "prompt": "When should a Skill use `context: fork` and `allowed-tools`?"
     },
     {
@@ -558,8 +642,8 @@ DAYS = [
             {"id": "lab_pr_reviewer_readme", "label": "Read Lab D: PR Reviewer"},
             {"id": "lab_pr_reviewer_exercises", "label": "Read Lab D Exercises"}
         ],
-        "drill": "Finish Domain 3 questions in Practice Quiz.",
-        "quizAction": {"label": "Drill Domain 3 Quiz", "mode": "study", "domain": "d3", "scenario": "all"},
+        "drill": "Run Domain 3 Drill (Set 3: Hooks & Headless CI flags).",
+        "quizAction": {"label": "Start Day 10 Drill: D3 Set 3 (6 Qs)", "preset": "d3_set3", "dayNum": 10},
         "prompt": "Explain the difference between `--tools` and `--allowedTools` in headless CI."
     },
     {
@@ -579,8 +663,8 @@ DAYS = [
         "labDocs": [
             {"id": "lab_pr_reviewer_exercises", "label": "Lab D Exercises"}
         ],
-        "drill": "Check off all D3 items in the Checklist tab & verify you can recall hook exit codes cold.",
-        "quizAction": {"label": "Re-test Domain 3 Quiz", "mode": "study", "domain": "d3", "scenario": "all"},
+        "drill": "Check off all D3 items in Checklist & run a full Domain 3 Mastery Sweep (16 Qs).",
+        "quizAction": {"label": "Domain 3 Full Sweep (16 Qs)", "preset": "d3_all", "dayNum": 11},
         "prompt": "Why did the vague prompt miss the cross-file currency bug that the integration pass caught?"
     },
     {
@@ -600,8 +684,8 @@ DAYS = [
             {"id": "lab_pr_reviewer_readme", "label": "Review Lab D Prompt Design"},
             {"id": "lab_invoice_extractor_readme", "label": "Preview Lab E: Invoice Extractor"}
         ],
-        "drill": "Review Worked Q10 and start Domain 4 quiz.",
-        "quizAction": {"label": "Drill Domain 4 Quiz", "mode": "study", "domain": "d4", "scenario": "all"},
+        "drill": "Review Worked Q10 and run Domain 4 Drill (Set 1: Explicit criteria & chaining).",
+        "quizAction": {"label": "Start Day 12 Drill: D4 Set 1 (5 Qs)", "preset": "d4_set1", "dayNum": 12},
         "prompt": "What can few-shot examples teach vs what can they NEVER guarantee?"
     },
     {
@@ -622,8 +706,8 @@ DAYS = [
             {"id": "lab_invoice_extractor_readme", "label": "Read Lab E: Invoice Extractor"},
             {"id": "lab_invoice_extractor_exercises", "label": "Read Lab E Exercises"}
         ],
-        "drill": "Finish Domain 4 questions in Practice Quiz.",
-        "quizAction": {"label": "Drill Domain 4 Quiz", "mode": "study", "domain": "d4", "scenario": "all"},
+        "drill": "Run Domain 4 Drill (Set 2: Schemas, retries, Batch API & independent review).",
+        "quizAction": {"label": "Start Day 13 Drill: D4 Set 2 (5 Qs)", "preset": "d4_set2", "dayNum": 13},
         "prompt": "Why does retrying inv-06 fail to recover the missing PO number?"
     },
     {
@@ -642,8 +726,8 @@ DAYS = [
         "labDocs": [
             {"id": "lab_invoice_extractor_exercises", "label": "Lab E Exercises"}
         ],
-        "drill": "Drill D4 in Practice Quiz (aim >= 85%).",
-        "quizAction": {"label": "Re-test Domain 4 Quiz", "mode": "study", "domain": "d4", "scenario": "all"},
+        "drill": "Take the 10-Q Week 2 Checkpoint (D3 + D4 mixed) and aim >= 80%.",
+        "quizAction": {"label": "Week 2 Checkpoint: 10 Qs (D3+D4)", "preset": "w2_check", "dayNum": 14},
         "prompt": "Summarize the 3 things every validation-retry prompt must include."
     },
 
@@ -665,8 +749,8 @@ DAYS = [
             {"id": "lab_refund_desk_readme", "label": "Lab A PostToolUse Hook"},
             {"id": "lab_research_crew_readme", "label": "Lab B Context Handoffs"}
         ],
-        "drill": "Review Worked Q8 and start Domain 5 quiz.",
-        "quizAction": {"label": "Drill Domain 5 Quiz", "mode": "study", "domain": "d5", "scenario": "all"},
+        "drill": "Review Worked Q8 and run Domain 5 Drill (Set 1: Lost-in-the-middle & scratchpads).",
+        "quizAction": {"label": "Start Day 15 Drill: D5 Set 1 (5 Qs)", "preset": "d5_set1", "dayNum": 15},
         "prompt": "Why is 'increase the context window' ALWAYS a trap answer for attention degradation?"
     },
     {
@@ -685,8 +769,8 @@ DAYS = [
         "labDocs": [
             {"id": "lab_research_crew_exercises", "label": "Lab B Conflict Exercises"}
         ],
-        "drill": "Continue Domain 5 quiz.",
-        "quizAction": {"label": "Drill Domain 5 Quiz", "mode": "study", "domain": "d5", "scenario": "all"},
+        "drill": "Run Domain 5 Drill (Set 2: Escalation rules, crash recovery & provenance).",
+        "quizAction": {"label": "Start Day 16 Drill: D5 Set 2 (5 Qs)", "preset": "d5_set2", "dayNum": 16},
         "prompt": "Why is model self-reported confidence NOT a valid escalation trigger?"
     },
     {
@@ -705,8 +789,8 @@ DAYS = [
         "labDocs": [
             {"id": "lab_invoice_extractor_readme", "label": "Lab E Confidence & Scoring"}
         ],
-        "drill": "Review Worked Q9 and finish Domain 5 quiz.",
-        "quizAction": {"label": "Drill Domain 5 Quiz", "mode": "study", "domain": "d5", "scenario": "all"},
+        "drill": "Review Worked Q9 and run a full Domain 5 Mastery Sweep.",
+        "quizAction": {"label": "Domain 5 Full Sweep (15 Qs)", "preset": "d5_all", "dayNum": 17},
         "prompt": "How can 97% aggregate accuracy hide a 100% failure rate on one document type?"
     },
     {
@@ -728,8 +812,8 @@ DAYS = [
             {"id": "lab_team_repo_readme", "label": "Lab C: Code Gen"},
             {"id": "lab_research_crew_readme", "label": "Lab B: Research"}
         ],
-        "drill": "Drill Scenario: Nightly Audit in Practice Quiz.",
-        "quizAction": {"label": "Drill Audit Scenario Quiz", "mode": "study", "domain": "all", "scenario": "audit"},
+        "drill": "Drill Scenario: Nightly Multi-Repo Audit in Focus Mode.",
+        "quizAction": {"label": "Start Audit Scenario Drill", "preset": "audit", "dayNum": 18},
         "prompt": "For each of Scenarios 1-3, write down the #1 failure mode the exam tests."
     },
     {
@@ -753,8 +837,8 @@ DAYS = [
             {"id": "lab_pr_reviewer_readme", "label": "Lab D: CI Reviewer"},
             {"id": "lab_invoice_extractor_readme", "label": "Lab E: Extraction"}
         ],
-        "drill": "Drill Standalone Questions in Practice Quiz.",
-        "quizAction": {"label": "Drill Standalone Questions", "mode": "study", "domain": "all", "scenario": "none"},
+        "drill": "Run a 10-Q Standalone Mixed Drill across D1-D5.",
+        "quizAction": {"label": "Start 10-Q Mixed Drill", "preset": "standalone_mix", "dayNum": 19},
         "prompt": "For Scenarios 4-6, what are the deterministic mechanisms replacing prompt-only rules?"
     },
     {
@@ -770,7 +854,8 @@ DAYS = [
         "labDocs": [
             {"id": "labs_glossary", "label": "Review Exam Glossary"}
         ],
-        "drill": "Search YouTube for 'CCA-F Practice Questions & Explanations' and practice distractor elimination.",
+        "drill": "Practice Multi-Select ('Select 2/3') questions + distractor elimination.",
+        "quizAction": {"label": "Drill Multi-Select Questions", "preset": "multi_select", "dayNum": 20},
         "prompt": "Which distractor pattern tricked me most today?"
     },
     {
@@ -803,7 +888,7 @@ DAYS = [
         ],
         "lab": "Click the Quiz button below to start Timed Mock Mode (60:00) across all 30 questions and submit in one sitting.",
         "drill": "Record your overall score and per-domain breakdown (D1-D5). Pass bar is 72%; aim >= 80%.",
-        "quizAction": {"label": "Start Timed Mock (60:00)", "mode": "mock", "domain": "all", "scenario": "all"},
+        "quizAction": {"label": "Start 30-Q Timed Mock (60:00)", "preset": "mock30", "dayNum": 22},
         "prompt": "Record Mock 1 score per domain: D1=_%, D2=_%, D3=_%, D4=_%, D5=_%."
     },
     {
@@ -819,7 +904,7 @@ DAYS = [
             {"id": "labs_overview", "label": "Labs Directory"}
         ],
         "drill": "Identify your 2 lowest-scoring domains from Mock 1 for Days 24-25.",
-        "quizAction": {"label": "Review Missed Questions Only", "mode": "study", "domain": "missed", "scenario": "all"},
+        "quizAction": {"label": "Train Missed Questions Queue", "preset": "missed", "dayNum": 23},
         "prompt": "List every missed question's root cause: knowledge gap, misread stem, or fell for prompt-only trap?"
     },
     {
@@ -838,8 +923,8 @@ DAYS = [
         "labDocs": [
             {"id": "labs_overview", "label": "Pick Lab for Weakest Domain"}
         ],
-        "drill": "Re-drill all questions for Weak Domain #1 in Practice Quiz until 100%.",
-        "quizAction": {"label": "Open Practice Quiz", "mode": "study", "domain": "all", "scenario": "all"},
+        "drill": "Auto-launch your weakest domain in Focus Trainer until 100%.",
+        "quizAction": {"label": "Train Weakest Domain (10 Qs)", "preset": "weakest", "dayNum": 24},
         "prompt": "What exact mental model fixed my Weak Domain #1 mistakes?"
     },
     {
@@ -854,8 +939,8 @@ DAYS = [
         "labDocs": [
             {"id": "labs_overview", "label": "Pick Lab for 2nd Weakest Domain"}
         ],
-        "drill": "Practice multi-response ('Select TWO/THREE') questions — eliminate 2 wrong options cleanly.",
-        "quizAction": {"label": "Drill Missed Questions", "mode": "study", "domain": "missed", "scenario": "all"},
+        "drill": "Practice multi-response ('Select TWO/THREE') & current weakest domain questions.",
+        "quizAction": {"label": "Train Weakest Domain (10 Qs)", "preset": "weakest", "dayNum": 25},
         "prompt": "What exact mental model fixed my Weak Domain #2 mistakes?"
     },
     {
@@ -870,7 +955,8 @@ DAYS = [
             {"label": "Preporato Full Practice Tests", "url": "https://preporato.com/certificates/claude-certified-architect"}
         ],
         "lab": "Take a full 60-Q timed practice test (Preporato / `paullarionov/practical_test_en.html` + repo 30 Qs) under a strict 120-min timer.",
-        "drill": "Target >= 85% overall and >= 75% in every domain.",
+        "drill": "Launch the 60-Q Full Exam Simulation (120:00) right here — target >= 85% overall and >= 75% per domain.",
+        "quizAction": {"label": "Start 60-Q Full Exam Sim (120:00)", "preset": "mock60", "dayNum": 26},
         "prompt": "How was my pacing at Q30 and Q60? Did I have 15 minutes left to review flagged items?"
     },
     {
@@ -882,8 +968,8 @@ DAYS = [
             {"id": "guide_part2", "label": "Read Part II Revision Notes"}
         ],
         "lab": "Fast 30-min code read of core config files across Labs A-E (CLAUDE.md, .mcp.json, settings.json, invoice.schema.json, review.sh).",
-        "drill": "Clear every remaining question in Missed Questions Only.",
-        "quizAction": {"label": "Clear Missed Questions Only", "mode": "study", "domain": "missed", "scenario": "all"},
+        "drill": "Clear every remaining question in your Missed Questions Queue.",
+        "quizAction": {"label": "Clear Missed Questions Queue", "preset": "missed", "dayNum": 27},
         "prompt": "Are there any remaining subtle distinctions (e.g. --tools vs --allowedTools, --resume vs fork_session)?"
     },
     {
@@ -901,7 +987,7 @@ DAYS = [
         ],
         "lab": "No heavy coding today — mentally walk through all 6 scenarios and name the deterministic mechanism in each.",
         "drill": "Take one final 30-Q Timed Mock — target >= 90% in <= 45 minutes.",
-        "quizAction": {"label": "Final 30-Q Timed Mock", "mode": "mock", "domain": "all", "scenario": "all"},
+        "quizAction": {"label": "Final 30-Q Timed Mock (60:00)", "preset": "mock30", "dayNum": 28},
         "prompt": "Final mock score and confidence check across all 5 domains."
     },
     {
@@ -1079,7 +1165,7 @@ CHECKLIST = [
 
 
 def main() -> None:
-    quiz_data = json.loads(QUIZ_JSON.read_text(encoding="utf-8"))
+    quiz_data = build_quiz_data()
     easy_lessons, easy_docs = parse_easy_lessons()
     docs = build_docs(easy_docs)
     payload = {
@@ -1487,6 +1573,47 @@ def main() -> None:
       border: 1px solid var(--border);
       font-size: 0.88rem;
     }}
+    .mastery-grid {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }}
+    .mastery-cell {{
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }}
+    .q-dots {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 14px;
+    }}
+    .q-dot {{
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }}
+    .q-dot.current {{ border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }}
+    .q-dot.answered {{ border-color: var(--blue); color: var(--blue); }}
+    .q-dot.right {{ border-color: var(--green); background: rgba(52,211,153,0.16); color: var(--green); }}
+    .q-dot.wrong {{ border-color: var(--red); background: rgba(248,113,113,0.16); color: var(--red); }}
+    .hint-box {{
+      margin: 10px 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 0.86rem;
+    }}
 
     .check-row {{
       display: flex;
@@ -1618,7 +1745,7 @@ def main() -> None:
         <button class="tab-btn" data-tab="tab-easy">Easy Lessons (20)</button>
         <button class="tab-btn" data-tab="tab-labs">Hands-On Labs (6)</button>
         <button class="tab-btn" data-tab="tab-cheat">Cheat Sheet &amp; Traps</button>
-        <button class="tab-btn" data-tab="tab-quiz">Practice Quiz (30 Qs)</button>
+        <button class="tab-btn" data-tab="tab-quiz">Exam Trainer (80 Qs)</button>
         <button class="tab-btn" data-tab="tab-check">Checklist (26)</button>
         <button class="tab-btn" data-tab="tab-resources">Resources &amp; Repos</button>
       </nav>
@@ -1757,37 +1884,52 @@ def main() -> None:
       </div>
     </section>
 
-    <!-- TAB 4: PRACTICE QUIZ -->
+    <!-- TAB 4: INTUITIVE EXAM TRAINER -->
     <section id="tab-quiz" class="tab-panel">
       <div class="card">
-        <div class="quiz-meta">
-          <div class="pill-group">
-            <button class="pill active" id="modeStudyBtn" type="button">Study Mode (Instant Feedback)</button>
-            <button class="pill" id="modeMockBtn" type="button">Timed Mock Mode (60:00)</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0;font-size:1.08rem;">Domain Mastery &amp; Exam Readiness (80 Scenario Questions)</h2>
+            <p style="margin:2px 0 0;font-size:0.84rem;color:var(--text-muted);">30 Official-Style Preporato Qs + 50 Domain MCQs &middot; Passing Bar: 72% &middot; Safe Goal: 85%+</p>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <select id="domainFilter" class="btn">
-              <option value="all">All Domains (30 Qs)</option>
-              <option value="d1">D1: Agentic Architecture</option>
-              <option value="d2">D2: Tool Design &amp; MCP</option>
-              <option value="d3">D3: Claude Code Config</option>
-              <option value="d4">D4: Prompt Eng &amp; Output</option>
-              <option value="d5">D5: Context &amp; Reliability</option>
+            <span id="masteredCountBadge" class="brand-badge">0 / 80 Mastered</span>
+            <button class="btn btn-sm" id="toggleListViewBtn" type="button">Switch to List View</button>
+          </div>
+        </div>
+        <div id="masteryGrid" class="mastery-grid"></div>
+
+        <div class="quiz-meta" style="margin-top:8px;margin-bottom:0;">
+          <div class="pill-group" id="quickLaunchGroup">
+            <button class="pill active" data-preset="baseline5" type="button">5-Q Baseline (1/Domain)</button>
+            <button class="pill" data-preset="weakest" type="button">Train Weakest Domain</button>
+            <button class="pill" data-preset="missed" type="button">Retry Missed (<span id="missedBadgeCount">0</span>)</button>
+            <button class="pill" data-preset="mock30" type="button">30-Q Timed Mock (60m)</button>
+            <button class="pill" data-preset="mock60" type="button">60-Q Full Exam Sim (120m)</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="domainFilter" class="btn btn-sm">
+              <option value="all">Custom: All 80 Qs</option>
+              <option value="d1">D1: Agentic Architecture (18 Qs)</option>
+              <option value="d2">D2: Tool Design &amp; MCP (15 Qs)</option>
+              <option value="d3">D3: Claude Code Config (16 Qs)</option>
+              <option value="d4">D4: Prompt Eng &amp; Output (16 Qs)</option>
+              <option value="d5">D5: Context &amp; Reliability (15 Qs)</option>
               <option value="missed">Missed Questions Only</option>
             </select>
-            <select id="scenarioFilter" class="btn">
-              <option value="all">All Scenarios</option>
+            <select id="scenarioFilter" class="btn btn-sm">
+              <option value="all">All Formats</option>
               <option value="support">Scenario: Retail Support</option>
               <option value="audit">Scenario: Nightly Audit</option>
               <option value="none">Standalone Questions</option>
             </select>
             <span id="timerDisplay" class="brand-badge hidden">60:00</span>
-            <button class="btn btn-primary hidden" id="submitMockBtn" type="button">Submit Timed Mock</button>
-            <button class="btn" id="resetQuizBtn" type="button">Reset Quiz</button>
+            <button class="btn btn-sm btn-primary hidden" id="submitMockBtn" type="button">Submit Timed Exam</button>
+            <button class="btn btn-sm" id="resetQuizBtn" type="button">Reset Session</button>
           </div>
         </div>
-        <div id="mockSummary" class="callout hidden"></div>
       </div>
+      <div id="mockSummary" class="callout hidden"></div>
       <div id="quizContainer"></div>
     </section>
 
@@ -1875,6 +2017,8 @@ def main() -> None:
         quizAnswers: {{}},
         quizChecked: {{}},
         missedIds: {{}},
+        masteredIds: {{}},
+        qStats: {{}},
         bestScore: null,
         mockHistory: []
       }};
@@ -2227,22 +2371,30 @@ def main() -> None:
       }});
     }}
 
-    // TAB 4: Practice Quiz
-    let quizMode = "study";
+    // TAB 4: Intuitive 80-Question Exam Trainer
+    let quizMode = "drill"; // "drill" | "mock"
+    let listView = false;
+    let activePreset = "baseline5";
+    let activeDayNum = null;
+    let sessionTitle = "5-Question Baseline (1 per Domain)";
+    let activeQueue = [];
+    let currentCursor = 0;
+    let showHint = false;
+    let showScorecard = false;
     let timerSeconds = 3600;
     let timerHandle = null;
-    let mockSubmitted = false;
 
     const scenarioById = Object.fromEntries((DATA.quiz.scenarios || []).map(s => [s.id, s]));
     const domainNameById = Object.fromEntries((DATA.quiz.domains || []).map(d => [d.id, `${{d.name}} (${{d.weight}}%)`]));
+    const qById = Object.fromEntries(DATA.quiz.questions.map(q => [q.id, q]));
 
     function stopTimer() {{
       if (timerHandle) {{ clearInterval(timerHandle); timerHandle = null; }}
     }}
 
-    function startTimer() {{
+    function startTimer(seconds) {{
       stopTimer();
-      timerSeconds = 3600;
+      timerSeconds = seconds;
       const disp = document.getElementById("timerDisplay");
       const updateDisp = () => {{
         const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
@@ -2260,84 +2412,260 @@ def main() -> None:
       }}, 1000);
     }}
 
-    function setQuizMode(mode) {{
-      quizMode = mode;
-      mockSubmitted = false;
-      if (mode === "study") {{
-        stopTimer();
-        document.getElementById("modeStudyBtn").classList.add("active");
-        document.getElementById("modeMockBtn").classList.remove("active");
-        document.getElementById("timerDisplay").classList.add("hidden");
-        document.getElementById("submitMockBtn").classList.add("hidden");
-        document.getElementById("mockSummary").classList.add("hidden");
-      }} else {{
-        state.quizAnswers = {{}};
-        state.quizChecked = {{}};
-        saveState();
-        document.getElementById("modeMockBtn").classList.add("active");
-        document.getElementById("modeStudyBtn").classList.remove("active");
-        document.getElementById("domainFilter").value = "all";
-        document.getElementById("scenarioFilter").value = "all";
-        document.getElementById("timerDisplay").classList.remove("hidden");
-        document.getElementById("submitMockBtn").classList.remove("hidden");
-        document.getElementById("mockSummary").classList.add("hidden");
-        startTimer();
-      }}
-      renderQuiz();
-    }}
-
-    function openQuizWith(act) {{
-      switchTab("tab-quiz");
-      setQuizMode(act.mode || "study");
-      if (act.mode !== "mock") {{
-        document.getElementById("domainFilter").value = act.domain || "all";
-        document.getElementById("scenarioFilter").value = act.scenario || "all";
-        renderQuiz();
-      }}
-    }}
-
-    document.getElementById("modeStudyBtn").addEventListener("click", () => setQuizMode("study"));
-    document.getElementById("modeMockBtn").addEventListener("click", () => setQuizMode("mock"));
-    document.getElementById("domainFilter").addEventListener("change", renderQuiz);
-    document.getElementById("scenarioFilter").addEventListener("change", renderQuiz);
-
-    document.getElementById("resetQuizBtn").addEventListener("click", () => {{
-      state.quizAnswers = {{}};
-      state.quizChecked = {{}};
-      mockSubmitted = false;
-      document.getElementById("mockSummary").classList.add("hidden");
-      if (quizMode === "mock") startTimer();
-      saveState();
-      renderQuiz();
-    }});
-
     function isCorrectAnswer(q, selectedArr) {{
       const expected = [...q.answer].sort().join(",");
       const actual = [...(selectedArr || [])].sort().join(",");
       return expected === actual;
     }}
 
+    function computeDomainStats() {{
+      const stats = {{}};
+      ["d1", "d2", "d3", "d4", "d5"].forEach(d => {{
+        stats[d] = {{ total: 0, mastered: 0, attempts: 0, right: 0 }};
+      }});
+      DATA.quiz.questions.forEach(q => {{
+        const st = stats[q.domain];
+        if (!st) return;
+        st.total += 1;
+        if (state.masteredIds[q.id]) st.mastered += 1;
+        const qs = state.qStats[q.id];
+        if (qs) {{
+          st.attempts += qs.attempts || 0;
+          st.right += qs.right || 0;
+        }}
+      }});
+      return stats;
+    }}
+
+    function pickWeakestDomain() {{
+      const stats = computeDomainStats();
+      const order = ["d1", "d3", "d4", "d2", "d5"];
+      order.sort((a, b) => {{
+        const sa = stats[a], sb = stats[b];
+        const accA = sa.attempts ? sa.right / sa.attempts : (sa.mastered / sa.total);
+        const accB = sb.attempts ? sb.right / sb.attempts : (sb.mastered / sb.total);
+        return accA - accB;
+      }});
+      return order[0];
+    }}
+
+    function renderMasteryStrip() {{
+      const stats = computeDomainStats();
+      const totalMastered = Object.keys(state.masteredIds).filter(id => qById[id]).length;
+      const missedCount = Object.keys(state.missedIds).filter(id => qById[id]).length;
+      document.getElementById("masteredCountBadge").textContent = `${{totalMastered}} / ${{DATA.quiz.questions.length}} Mastered`;
+      document.getElementById("missedBadgeCount").textContent = String(missedCount);
+
+      const grid = document.getElementById("masteryGrid");
+      const shortNames = {{ d1: "D1 · Architecture (27%)", d2: "D2 · Tools & MCP (18%)", d3: "D3 · Claude Code (20%)", d4: "D4 · Prompts & JSON (20%)", d5: "D5 · Context & Rel (15%)" }};
+      grid.innerHTML = ["d1", "d2", "d3", "d4", "d5"].map(d => {{
+        const s = stats[d];
+        const pct = s.attempts ? Math.round((s.right / s.attempts) * 100) : Math.round((s.mastered / s.total) * 100);
+        const color = s.attempts === 0 ? "var(--blue)" : pct >= 80 ? "var(--green)" : pct >= 60 ? "var(--yellow)" : "var(--red)";
+        return `
+          <div class="mastery-cell">
+            <div style="font-size:0.75rem;color:var(--text-muted);font-weight:700;">${{shortNames[d]}}</div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;">
+              <strong style="font-size:1rem;color:${{color}};">${{s.attempts ? `${{pct}}% acc` : "Not started"}}</strong>
+              <span style="font-size:0.76rem;color:var(--text-muted);">${{s.mastered}}/${{s.total}}</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${{(s.mastered / s.total) * 100}}%;background:${{color}};"></div></div>
+          </div>
+        `;
+      }}).join("");
+    }}
+
+    function buildPresetQueue(preset) {{
+      const qs = DATA.quiz.questions;
+      const byDom = d => qs.filter(q => q.domain === d).map(q => q.id);
+      if (preset === "baseline5") {{
+        sessionTitle = "Day 1 Diagnostic Baseline (5 Qs: 1 per Domain)";
+        return ["d1", "d2", "d3", "d4", "d5"].map(d => byDom(d)[0]).filter(Boolean);
+      }}
+      if (preset === "d1_set1") {{ sessionTitle = "Domain 1 Drill — Set 1 (5 Qs)"; return byDom("d1").slice(0, 5); }}
+      if (preset === "d1_set2") {{ sessionTitle = "Domain 1 Drill — Set 2 (5 Qs)"; return byDom("d1").slice(5, 10); }}
+      if (preset === "d2_set1") {{ sessionTitle = "Domain 2 Drill — Set 1 (5 Qs)"; return byDom("d2").slice(0, 5); }}
+      if (preset === "d2_set2") {{ sessionTitle = "Domain 2 Drill — Set 2 (5 Qs)"; return byDom("d2").slice(5, 10); }}
+      if (preset === "w1_check") {{
+        sessionTitle = "Week 1 Checkpoint (10 Qs: D1 + D2)";
+        return [...byDom("d1").slice(10, 15), ...byDom("d2").slice(10, 15)];
+      }}
+      if (preset === "d3_set1") {{ sessionTitle = "Domain 3 Drill — Set 1 (5 Qs)"; return byDom("d3").slice(0, 5); }}
+      if (preset === "d3_set2") {{ sessionTitle = "Domain 3 Drill — Set 2 (5 Qs)"; return byDom("d3").slice(5, 10); }}
+      if (preset === "d3_set3") {{ sessionTitle = "Domain 3 Drill — Set 3 (6 Qs)"; return byDom("d3").slice(10, 16); }}
+      if (preset === "d3_all") {{ sessionTitle = "Domain 3 Full Sweep"; return byDom("d3"); }}
+      if (preset === "d4_set1") {{ sessionTitle = "Domain 4 Drill — Set 1 (5 Qs)"; return byDom("d4").slice(0, 5); }}
+      if (preset === "d4_set2") {{ sessionTitle = "Domain 4 Drill — Set 2 (5 Qs)"; return byDom("d4").slice(5, 10); }}
+      if (preset === "w2_check") {{
+        sessionTitle = "Week 2 Checkpoint (10 Qs: D3 + D4)";
+        return [...byDom("d3").slice(0, 5), ...byDom("d4").slice(10, 15)];
+      }}
+      if (preset === "d5_set1") {{ sessionTitle = "Domain 5 Drill — Set 1 (5 Qs)"; return byDom("d5").slice(0, 5); }}
+      if (preset === "d5_set2") {{ sessionTitle = "Domain 5 Drill — Set 2 (5 Qs)"; return byDom("d5").slice(5, 10); }}
+      if (preset === "d5_all") {{ sessionTitle = "Domain 5 Full Sweep"; return byDom("d5"); }}
+      if (preset === "support") {{
+        sessionTitle = "Scenario Drill: Customer Support Agent";
+        return qs.filter(q => q.scenario === "support").map(q => q.id);
+      }}
+      if (preset === "audit") {{
+        sessionTitle = "Scenario Drill: Nightly Multi-Repo Audit";
+        return qs.filter(q => q.scenario === "audit").map(q => q.id);
+      }}
+      if (preset === "standalone_mix") {{
+        sessionTitle = "10-Question Mixed Standalone Drill";
+        return ["d1", "d2", "d3", "d4", "d5"].flatMap(d => byDom(d).slice(-2));
+      }}
+      if (preset === "multi_select") {{
+        sessionTitle = "Multi-Select & Hard Scenario Questions";
+        const multi = qs.filter(q => q.answer.length > 1).map(q => q.id);
+        return [...multi, ...byDom("d1").slice(-2), ...byDom("d4").slice(-2)];
+      }}
+      if (preset === "missed") {{
+        sessionTitle = "Missed Questions Spaced-Repetition Queue";
+        return qs.filter(q => !!state.missedIds[q.id]).map(q => q.id);
+      }}
+      if (preset === "weakest") {{
+        const weak = pickWeakestDomain();
+        sessionTitle = `Weakest Domain Focus: ${{domainNameById[weak] || weak.toUpperCase()}} (10 Qs)`;
+        const pool = byDom(weak);
+        const unmastered = pool.filter(id => !state.masteredIds[id]);
+        return (unmastered.length >= 5 ? unmastered : pool).slice(0, 10);
+      }}
+      if (preset === "mock30") {{
+        sessionTitle = "30-Question Timed Mock (60 Minutes)";
+        return qs.filter(q => q.source.includes("Preporato")).map(q => q.id);
+      }}
+      if (preset === "mock60") {{
+        sessionTitle = "60-Question Full Exam Simulation (120 Minutes)";
+        // Proportional to official weights: D1=16, D3=12, D4=12, D2=11, D5=9 (total 60)
+        return [
+          ...byDom("d1").slice(0, 16),
+          ...byDom("d2").slice(0, 11),
+          ...byDom("d3").slice(0, 12),
+          ...byDom("d4").slice(0, 12),
+          ...byDom("d5").slice(0, 9),
+        ];
+      }}
+      return qs.map(q => q.id);
+    }}
+
+    function launchPreset(preset, dayNum = null) {{
+      activePreset = preset;
+      activeDayNum = dayNum;
+      showHint = false;
+      showScorecard = false;
+      currentCursor = 0;
+
+      document.querySelectorAll("#quickLaunchGroup .pill").forEach(p =>
+        p.classList.toggle("active", p.dataset.preset === preset)
+      );
+
+      activeQueue = buildPresetQueue(preset);
+      const isMock = preset === "mock30" || preset === "mock60";
+      quizMode = isMock ? "mock" : "drill";
+
+      if (isMock) {{
+        activeQueue.forEach(id => {{ delete state.quizAnswers[id]; delete state.quizChecked[id]; }});
+        saveState();
+        document.getElementById("timerDisplay").classList.remove("hidden");
+        document.getElementById("submitMockBtn").classList.remove("hidden");
+        document.getElementById("mockSummary").classList.add("hidden");
+        startTimer(preset === "mock60" ? 7200 : 3600);
+      }} else {{
+        stopTimer();
+        // Fresh attempt per drill start so user can re-practice cleanly
+        activeQueue.forEach(id => {{ delete state.quizAnswers[id]; delete state.quizChecked[id]; }});
+        saveState();
+        document.getElementById("timerDisplay").classList.add("hidden");
+        document.getElementById("submitMockBtn").classList.add("hidden");
+        document.getElementById("mockSummary").classList.add("hidden");
+      }}
+      renderQuiz();
+    }}
+
+    function applyCustomFilters() {{
+      stopTimer();
+      quizMode = "drill";
+      activePreset = "custom";
+      activeDayNum = null;
+      showHint = false;
+      showScorecard = false;
+      currentCursor = 0;
+      document.querySelectorAll("#quickLaunchGroup .pill").forEach(p => p.classList.remove("active"));
+      document.getElementById("timerDisplay").classList.add("hidden");
+      document.getElementById("submitMockBtn").classList.add("hidden");
+      document.getElementById("mockSummary").classList.add("hidden");
+
+      const dFilter = document.getElementById("domainFilter").value;
+      const sFilter = document.getElementById("scenarioFilter").value;
+      activeQueue = DATA.quiz.questions.filter(q => {{
+        if (dFilter === "missed" && !state.missedIds[q.id]) return false;
+        if (dFilter !== "all" && dFilter !== "missed" && q.domain !== dFilter) return false;
+        if (sFilter === "none" && q.scenario) return false;
+        if (sFilter !== "all" && sFilter !== "none" && q.scenario !== sFilter) return false;
+        return true;
+      }}).map(q => q.id);
+      sessionTitle = `Custom Filter (${{activeQueue.length}} Qs)`;
+      renderQuiz();
+    }}
+
+    function openQuizWith(act) {{
+      switchTab("tab-quiz");
+      listView = false;
+      document.getElementById("toggleListViewBtn").textContent = "Switch to List View";
+      launchPreset(act.preset || "baseline5", act.dayNum || null);
+    }}
+
+    document.getElementById("quickLaunchGroup").addEventListener("click", (e) => {{
+      const pill = e.target.closest(".pill");
+      if (!pill) return;
+      launchPreset(pill.dataset.preset, null);
+    }});
+
+    document.getElementById("domainFilter").addEventListener("change", applyCustomFilters);
+    document.getElementById("scenarioFilter").addEventListener("change", applyCustomFilters);
+
+    document.getElementById("toggleListViewBtn").addEventListener("click", () => {{
+      listView = !listView;
+      document.getElementById("toggleListViewBtn").textContent = listView ? "Switch to Focus Mode (1 Q)" : "Switch to List View";
+      renderQuiz();
+    }});
+
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {{
+      if (activePreset === "custom") applyCustomFilters();
+      else launchPreset(activePreset, activeDayNum);
+    }});
+
+    function recordAttempt(q, ok) {{
+      state.qStats[q.id] = state.qStats[q.id] || {{ attempts: 0, right: 0 }};
+      state.qStats[q.id].attempts += 1;
+      if (ok) {{
+        state.qStats[q.id].right += 1;
+        state.masteredIds[q.id] = true;
+        delete state.missedIds[q.id];
+      }} else {{
+        state.missedIds[q.id] = true;
+        delete state.masteredIds[q.id];
+      }}
+    }}
+
     function submitMock() {{
       stopTimer();
-      mockSubmitted = true;
-      const qs = DATA.quiz.questions;
       let totalCorrect = 0;
       const byDomain = {{}};
-      qs.forEach((q, idx) => {{
-        const ok = isCorrectAnswer(q, state.quizAnswers[idx] || []);
-        state.quizChecked[idx] = true;
-        if (ok) {{
-          totalCorrect += 1;
-          delete state.missedIds[idx];
-        }} else {{
-          state.missedIds[idx] = true;
-        }}
+      activeQueue.forEach(id => {{
+        const q = qById[id];
+        const ok = isCorrectAnswer(q, state.quizAnswers[id] || []);
+        state.quizChecked[id] = true;
+        recordAttempt(q, ok);
+        if (ok) totalCorrect += 1;
         byDomain[q.domain] = byDomain[q.domain] || {{ right: 0, total: 0 }};
         byDomain[q.domain].total += 1;
         if (ok) byDomain[q.domain].right += 1;
       }});
-      const pct = Math.round((totalCorrect / qs.length) * 100);
+      const pct = activeQueue.length ? Math.round((totalCorrect / activeQueue.length) * 100) : 0;
       if (state.bestScore === null || pct > state.bestScore) state.bestScore = pct;
+      showScorecard = true;
       saveState();
 
       const summary = document.getElementById("mockSummary");
@@ -2345,7 +2673,7 @@ def main() -> None:
         `<span><strong>${{escapeHtml(d.toUpperCase())}}:</strong> ${{v.right}}/${{v.total}} (${{Math.round((v.right / v.total) * 100)}}%)</span>`
       ).join(" &middot; ");
       summary.innerHTML = `
-        <strong>Mock Result: ${{totalCorrect}} / ${{qs.length}} (${{pct}}%)</strong> &mdash; ${{pct >= 72 ? "PASS BAR CLEARED (target 80%+)" : "Below 72% bar — review Missed Only"}}<br/>
+        <strong>Exam Result: ${{totalCorrect}} / ${{activeQueue.length}} (${{pct}}%)</strong> &mdash; ${{pct >= 72 ? "PASS BAR CLEARED (safe goal 85%+)" : "Below 72% pass bar — review missed questions below"}}<br/>
         <span style="font-size:0.86rem;">${{breakdown}}</span>
       `;
       summary.classList.remove("hidden");
@@ -2354,91 +2682,81 @@ def main() -> None:
 
     document.getElementById("submitMockBtn").addEventListener("click", submitMock);
 
-    function renderQuiz() {{
-      const dFilter = document.getElementById("domainFilter").value;
-      const sFilter = document.getElementById("scenarioFilter").value;
-      const container = document.getElementById("quizContainer");
+    function renderQuestionCard(q, numLabel) {{
+      const selected = state.quizAnswers[q.id] || [];
+      const checked = !!state.quizChecked[q.id];
+      const multi = q.answer.length > 1;
+      const scen = q.scenario ? scenarioById[q.scenario] : null;
+      const ok = checked ? isCorrectAnswer(q, selected) : false;
 
-      const items = DATA.quiz.questions.map((q, idx) => ({{ q, idx }})).filter(({{ q, idx }}) => {{
-        if (dFilter === "missed" && !state.missedIds[idx]) return false;
-        if (dFilter !== "all" && dFilter !== "missed" && q.domain !== dFilter) return false;
-        if (sFilter === "none" && q.scenario) return false;
-        if (sFilter !== "all" && sFilter !== "none" && q.scenario !== sFilter) return false;
-        return true;
-      }});
-
-      if (items.length === 0) {{
-        container.innerHTML = `<div class="card">No questions match this filter.</div>`;
-        return;
-      }}
-
-      container.innerHTML = items.map(({{ q, idx }}) => {{
-        const selected = state.quizAnswers[idx] || [];
-        const checked = !!state.quizChecked[idx];
-        const multi = q.answer.length > 1;
-        const scen = q.scenario ? scenarioById[q.scenario] : null;
-        const ok = checked ? isCorrectAnswer(q, selected) : false;
-
-        return `
-          <div class="q-card" data-qidx="${{idx}}">
-            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-              <span class="domain-tag tag-${{q.domain}}">Q${{idx + 1}} &middot; ${{escapeHtml(domainNameById[q.domain] || q.domain)}}</span>
-              <span style="font-size:0.8rem;color:var(--text-muted);font-weight:700;">
-                ${{multi ? `Select ${{q.answer.length}}` : "Select 1"}}
-              </span>
-            </div>
-            ${{scen ? `<div class="q-scenario"><strong>Scenario: ${{escapeHtml(scen.title)}}</strong><br/>${{escapeHtml(scen.text)}}</div>` : ""}}
-            <p style="font-weight:600;margin-top:0;">${{escapeHtml(q.stem)}}</p>
-            ${{q.code ? `<pre><code>${{escapeHtml(q.code)}}</code></pre>` : ""}}
-            <div style="margin-top:12px;">
-              ${{Object.entries(q.options).map(([key, text]) => {{
-                const isSel = selected.includes(key);
-                const isAns = q.answer.includes(key);
-                let cls = "opt-btn";
-                if (checked) {{
-                  if (isAns) cls += " correct";
-                  else if (isSel) cls += " wrong";
-                }} else if (isSel) {{
-                  cls += " selected";
-                }}
-                return `
-                  <button type="button" class="${{cls}}" data-opt="${{key}}">
-                    <strong>${{key.toUpperCase()}})</strong>
-                    <span>${{escapeHtml(text)}}</span>
-                  </button>
-                `;
-              }}).join("")}}
-            </div>
-            ${{quizMode === "study" && !checked ? `<button type="button" class="btn btn-primary" data-check="${{idx}}">Check Answer</button>` : ""}}
-            ${{checked ? `
-              <div class="exp-box">
-                <strong style="color:${{ok ? "var(--green)" : "var(--red)"}}">
-                  ${{ok ? "Correct" : `Incorrect (Answer: ${{q.answer.map(x => x.toUpperCase()).join(", ")}})`}}
-                </strong>
-                <p style="margin:6px 0 0;">${{escapeHtml(q.explanation)}}</p>
-              </div>
-            ` : ""}}
+      return `
+        <div class="q-card" data-qid="${{q.id}}">
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <span class="domain-tag tag-${{q.domain}}">${{escapeHtml(numLabel)}} &middot; ${{escapeHtml(domainNameById[q.domain] || q.domain)}}</span>
+            <span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">
+              ${{escapeHtml(q.source)}} &middot; ${{multi ? `Select ${{q.answer.length}}` : "Select 1"}}
+            </span>
           </div>
-        `;
-      }}).join("");
+          ${{scen ? `<div class="q-scenario"><strong>Scenario: ${{escapeHtml(scen.title)}}</strong><br/>${{escapeHtml(scen.text)}}</div>` : ""}}
+          <p style="font-weight:600;margin-top:0;font-size:1.01rem;">${{escapeHtml(q.stem)}}</p>
+          ${{q.code ? `<pre><code>${{escapeHtml(q.code)}}</code></pre>` : ""}}
+          ${{!checked && !listView ? `
+            <div style="margin-bottom:10px;">
+              <button type="button" class="btn btn-sm" id="toggleHintBtn">${{showHint ? "Hide Exam Shortcut Hint" : "Need a nudge? Show Exam Shortcut"}}</button>
+              ${{showHint ? `<div class="hint-box"><strong>Exam Shortcut:</strong> ${{escapeHtml(q.shortcutHint || "")}}</div>` : ""}}
+            </div>
+          ` : ""}}
+          <div style="margin-top:10px;">
+            ${{Object.entries(q.options).map(([key, text]) => {{
+              const isSel = selected.includes(key);
+              const isAns = q.answer.includes(key);
+              let cls = "opt-btn";
+              if (checked) {{
+                if (isAns) cls += " correct";
+                else if (isSel) cls += " wrong";
+              }} else if (isSel) {{
+                cls += " selected";
+              }}
+              return `
+                <button type="button" class="${{cls}}" data-opt="${{key}}">
+                  <strong>${{key.toUpperCase()}})</strong>
+                  <span>${{escapeHtml(text)}}</span>
+                </button>
+              `;
+            }}).join("")}}
+          </div>
+          ${{quizMode === "drill" && !checked ? `<button type="button" class="btn btn-primary" data-check="${{q.id}}" ${{selected.length === 0 ? "disabled" : ""}}>Check Answer</button>` : ""}}
+          ${{checked ? `
+            <div class="exp-box">
+              <strong style="color:${{ok ? "var(--green)" : "var(--red)"}}">
+                ${{ok ? "Correct!" : `Incorrect (Right Answer: ${{q.answer.map(x => x.toUpperCase()).join(", ")}})`}}
+              </strong>
+              <p style="margin:6px 0 10px;">${{escapeHtml(q.explanation)}}</p>
+              <button type="button" class="btn btn-sm btn-easy" data-opendoc="${{escapeHtml(q.easyLessonId || "easy_01")}}">Review Related Easy Lesson</button>
+            </div>
+          ` : ""}}
+        </div>
+      `;
+    }}
 
+    function bindQuestionCardEvents(container) {{
       container.querySelectorAll(".q-card").forEach(card => {{
-        const qIdx = Number(card.dataset.qidx);
-        const q = DATA.quiz.questions[qIdx];
+        const qId = card.dataset.qid;
+        const q = qById[qId];
         const maxPick = q.answer.length;
 
         card.querySelectorAll("button[data-opt]").forEach(btn => {{
           btn.addEventListener("click", () => {{
-            if (state.quizChecked[qIdx]) return;
+            if (state.quizChecked[qId]) return;
             const key = btn.dataset.opt;
-            let cur = state.quizAnswers[qIdx] ? [...state.quizAnswers[qIdx]] : [];
+            let cur = state.quizAnswers[qId] ? [...state.quizAnswers[qId]] : [];
             if (maxPick === 1) {{
               cur = [key];
             }} else {{
               if (cur.includes(key)) cur = cur.filter(x => x !== key);
               else if (cur.length < maxPick) cur.push(key);
             }}
-            state.quizAnswers[qIdx] = cur;
+            state.quizAnswers[qId] = cur;
             saveState();
             renderQuiz();
           }});
@@ -2447,17 +2765,163 @@ def main() -> None:
         const chkBtn = card.querySelector("button[data-check]");
         if (chkBtn) {{
           chkBtn.addEventListener("click", () => {{
-            const sel = state.quizAnswers[qIdx] || [];
+            const sel = state.quizAnswers[qId] || [];
             if (sel.length === 0) return;
-            state.quizChecked[qIdx] = true;
-            if (isCorrectAnswer(q, sel)) delete state.missedIds[qIdx];
-            else state.missedIds[qIdx] = true;
+            state.quizChecked[qId] = true;
+            const ok = isCorrectAnswer(q, sel);
+            recordAttempt(q, ok);
             saveState();
             renderQuiz();
           }});
         }}
       }});
+
+      container.querySelectorAll("button[data-opendoc]").forEach(btn => {{
+        btn.addEventListener("click", () => openReader(btn.dataset.opendoc));
+      }});
+      const hintBtn = container.querySelector("#toggleHintBtn");
+      if (hintBtn) {{
+        hintBtn.addEventListener("click", () => {{ showHint = !showHint; renderQuiz(); }});
+      }}
     }}
+
+    function renderScorecardBlock() {{
+      const total = activeQueue.length;
+      let right = 0;
+      const byDom = {{}};
+      const missedHere = [];
+      activeQueue.forEach(id => {{
+        const q = qById[id];
+        const ok = isCorrectAnswer(q, state.quizAnswers[id] || []);
+        if (ok) right += 1;
+        else missedHere.push(id);
+        byDom[q.domain] = byDom[q.domain] || {{ right: 0, total: 0 }};
+        byDom[q.domain].total += 1;
+        if (ok) byDom[q.domain].right += 1;
+      }});
+      const pct = total ? Math.round((right / total) * 100) : 0;
+      const bdHtml = Object.entries(byDom).map(([d, v]) =>
+        `<span class="domain-tag tag-${{d}}">${{d.toUpperCase()}}: ${{v.right}}/${{v.total}} (${{Math.round((v.right / v.total) * 100)}}%)</span>`
+      ).join(" ");
+
+      return `
+        <div class="card" style="border-color:${{pct >= 72 ? "var(--green)" : "var(--yellow)"}};">
+          <h2 style="margin-top:0;">Session Scorecard: ${{right}} / ${{total}} (${{pct}}%)</h2>
+          <p style="margin:4px 0 12px;color:var(--text-muted);">
+            ${{pct >= 85 ? "Exam-ready score! Keep going." : pct >= 72 ? "Passed the 72% bar — aim for 85%+ by reviewing the missed items." : "Below 72% — open the related Easy Lessons on any misses and retry them now."}}
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">${{bdHtml}}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            ${{missedHere.length ? `<button type="button" class="btn btn-primary" id="retryMissedHereBtn">Retry ${{missedHere.length}} Missed From This Drill</button>` : ""}}
+            ${{activeDayNum ? `<button type="button" class="btn btn-easy" id="markDayDrillDoneBtn">Mark Day ${{activeDayNum}} Drill Complete &check;</button>` : ""}}
+            <button type="button" class="btn" id="reviewQuestionsBackBtn">Back to Question Review</button>
+          </div>
+        </div>
+      `;
+    }}
+
+    function renderQuiz() {{
+      renderMasteryStrip();
+      const container = document.getElementById("quizContainer");
+
+      if (activeQueue.length === 0) {{
+        container.innerHTML = `<div class="card"><strong>Zero questions in this queue!</strong> Great job — either your Missed Queue is empty or no questions match the filter. Try <strong>Train Weakest Domain</strong> or <strong>60-Q Full Exam Sim</strong> above.</div>`;
+        return;
+      }}
+
+      if (listView) {{
+        container.innerHTML = activeQueue.map((id, i) => renderQuestionCard(qById[id], `Q${{i + 1}} of ${{activeQueue.length}}`)).join("");
+        bindQuestionCardEvents(container);
+        return;
+      }}
+
+      if (showScorecard && quizMode === "drill") {{
+        container.innerHTML = renderScorecardBlock();
+        const retryBtn = document.getElementById("retryMissedHereBtn");
+        if (retryBtn) {{
+          retryBtn.addEventListener("click", () => {{
+            activeQueue = activeQueue.filter(id => !isCorrectAnswer(qById[id], state.quizAnswers[id] || []));
+            activeQueue.forEach(id => {{ delete state.quizAnswers[id]; delete state.quizChecked[id]; }});
+            currentCursor = 0;
+            showScorecard = false;
+            saveState();
+            renderQuiz();
+          }});
+        }}
+        const markBtn = document.getElementById("markDayDrillDoneBtn");
+        if (markBtn) {{
+          markBtn.addEventListener("click", () => {{
+            state.dayTasks[`d${{activeDayNum}}_drill`] = true;
+            saveState();
+            renderDays();
+            markBtn.textContent = `Day ${{activeDayNum}} Drill Marked Complete!`;
+            markBtn.disabled = true;
+          }});
+        }}
+        const backBtn = document.getElementById("reviewQuestionsBackBtn");
+        if (backBtn) {{
+          backBtn.addEventListener("click", () => {{ showScorecard = false; currentCursor = 0; renderQuiz(); }});
+        }}
+        return;
+      }}
+
+      currentCursor = Math.max(0, Math.min(currentCursor, activeQueue.length - 1));
+      const q = qById[activeQueue[currentCursor]];
+      const checkedCount = activeQueue.filter(id => !!state.quizChecked[id]).length;
+      const answeredCount = activeQueue.filter(id => (state.quizAnswers[id] || []).length > 0).length;
+
+      const dotsHtml = activeQueue.map((id, idx) => {{
+        const chk = !!state.quizChecked[id];
+        const ans = (state.quizAnswers[id] || []).length > 0;
+        let cls = "q-dot";
+        if (idx === currentCursor) cls += " current";
+        else if (chk) cls += isCorrectAnswer(qById[id], state.quizAnswers[id] || []) ? " right" : " wrong";
+        else if (ans) cls += " answered";
+        return `<button type="button" class="${{cls}}" data-jump="${{idx}}">${{idx + 1}}</button>`;
+      }}).join("");
+
+      const allChecked = checkedCount === activeQueue.length;
+      container.innerHTML = `
+        <div class="card" style="padding:14px 18px;margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong>${{escapeHtml(sessionTitle)}}</strong>
+            <span style="font-size:0.84rem;color:var(--text-muted);">
+              Question ${{currentCursor + 1}} of ${{activeQueue.length}} &middot; ${{quizMode === "mock" ? `${{answeredCount}}/${{activeQueue.length}} answered` : `${{checkedCount}}/${{activeQueue.length}} checked`}}
+            </span>
+          </div>
+          <div class="progress-track" style="margin:8px 0;"><div class="progress-fill" style="width:${{((currentCursor + 1) / activeQueue.length) * 100}}%;"></div></div>
+          <div class="q-dots">${{dotsHtml}}</div>
+        </div>
+        ${{renderQuestionCard(q, `Q${{currentCursor + 1}} / ${{activeQueue.length}}`)}}
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn" id="prevQBtn" ${{currentCursor === 0 ? "disabled" : ""}}>&larr; Previous</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${{quizMode === "drill" && allChecked ? `<button type="button" class="btn btn-primary" id="finishDrillBtn">View Scorecard &rarr;</button>` : ""}}
+            ${{currentCursor < activeQueue.length - 1
+              ? `<button type="button" class="btn btn-primary" id="nextQBtn">Next Question &rarr;</button>`
+              : (quizMode === "drill"
+                  ? `<button type="button" class="btn btn-primary" id="finishDrillBtn">Finish &amp; See Scorecard</button>`
+                  : `<button type="button" class="btn btn-primary" id="finishMockFooterBtn">Submit Timed Exam</button>`)}}
+          </div>
+        </div>
+      `;
+
+      bindQuestionCardEvents(container);
+      container.querySelectorAll("button[data-jump]").forEach(b => {{
+        b.addEventListener("click", () => {{ currentCursor = Number(b.dataset.jump); showHint = false; renderQuiz(); }});
+      }});
+      const prev = document.getElementById("prevQBtn");
+      if (prev) prev.addEventListener("click", () => {{ if (currentCursor > 0) {{ currentCursor -= 1; showHint = false; renderQuiz(); }} }});
+      const next = document.getElementById("nextQBtn");
+      if (next) next.addEventListener("click", () => {{ if (currentCursor < activeQueue.length - 1) {{ currentCursor += 1; showHint = false; renderQuiz(); }} }});
+      const fin = document.getElementById("finishDrillBtn");
+      if (fin) fin.addEventListener("click", () => {{ showScorecard = true; renderQuiz(); }});
+      const finM = document.getElementById("finishMockFooterBtn");
+      if (finM) finM.addEventListener("click", submitMock);
+    }}
+
+    // Initialize default 5-question Baseline on first load
+    activeQueue = buildPresetQueue("baseline5");
 
     // TAB 5: Checklist
     function renderChecklist() {{
