@@ -15,6 +15,8 @@ EASY_MD = ROOT / "EASY_LESSONS.md"
 QUIZ_JSON = ROOT / "claude-certification-guide" / "practice" / "cca-f.json"
 LABS_DIR = ROOT / "repos" / "claude-architect-labs"
 UJJWAL_DIR = ROOT / "repos" / "claude-architect-foundations-study-guide"
+PAUL_HTML = ROOT / "repos" / "paullarionov-claude-certified-architect" / "practical_test_en.html"
+DARON_MD = ROOT / "repos" / "claude-architect-exam-guide" / "exam-preparation-guide.md"
 OUT_HTML = Path(__file__).resolve().parent / "index.html"
 
 
@@ -318,6 +320,8 @@ def build_docs(easy_docs: dict[str, dict[str, str]]) -> dict[str, dict[str, str]
     ]:
         add_md(f"ujjwal_d{num}", title, f"repos/claude-architect-foundations-study-guide/{fname}", (UJJWAL_DIR / fname).read_text(encoding="utf-8"))
 
+    add_md("daron_guide", "Daron Yondem: Architectural Exam Prep Guide & Pitfalls", "repos/claude-architect-exam-guide/exam-preparation-guide.md", DARON_MD.read_text(encoding="utf-8"))
+
     return docs
 
 
@@ -389,8 +393,57 @@ def parse_ujjwal_mcqs() -> list[dict]:
     return out
 
 
+def _infer_paul_domain(scenario_name: str, text: str) -> str:
+    """Map paullarionov scenario question to its primary exam domain (d1..d5)."""
+    low = text.lower()
+    if any(k in low for k in ("mcp", "tool description", "tool_choice", "403", "isretryable", "retryable")):
+        return "d2"
+    if any(k in low for k in ("claude.md", "pretooluse", "posttooluse", "hook", "plan mode", "context: fork", ".claude/rules", "--allowedtools", "--print", " -p ")):
+        return "d3"
+    if any(k in low for k in ("json schema", "nullable", "few-shot", "batch api", "validation", "self-review", "false positive")):
+        return "d4"
+    if any(k in low for k in ("lost-in-the-middle", "scratchpad", "escalat", "confidence", "sentiment", "provenance", "stratified", "manifest", "idempoten", "degradation")):
+        return "d5"
+    if scenario_name == "Code Generation with Claude Code":
+        return "d3"
+    if scenario_name == "Claude Code for Continuous Integration":
+        return "d4"
+    return "d1"
+
+
+def parse_paullarionov_mcqs() -> list[dict]:
+    """Parse all 60 scenario questions from paullarionov's practical_test_en.html."""
+    txt = PAUL_HTML.read_text(encoding="utf-8")
+    m = re.search(r"const QUESTIONS = (\[.*?\]);", txt, re.S)
+    if not m:
+        raise ValueError("Could not locate QUESTIONS array in practical_test_en.html")
+    raw_qs = json.loads(m.group(1))
+    out: list[dict] = []
+    for q in raw_qs:
+        sit = (q.get("situation") or "").strip()
+        que = (q.get("question") or "").strip()
+        stem = f"{sit}\n\n{que}".strip() if sit else que
+        dom = _infer_paul_domain(q.get("scenario", ""), f"{stem} {q.get('explanation', '')}")
+        hint, easy_id = DOMAIN_HINTS[dom]
+        opts = {opt["letter"].lower(): opt["text"].strip() for opt in q["options"]}
+        corr = q["correct"]
+        ans = [c.lower() for c in corr] if isinstance(corr, list) else [str(corr).lower()]
+        out.append({
+            "id": f"paul_{int(q['n']):02d}",
+            "source": f"60-Q Scenario Exam (paullarionov · {q.get('scenario', '')})",
+            "domain": dom,
+            "stem": stem,
+            "options": opts,
+            "answer": ans,
+            "explanation": (q.get("explanation") or "").strip(),
+            "shortcutHint": hint,
+            "easyLessonId": easy_id,
+        })
+    return out
+
+
 def build_quiz_data() -> dict:
-    """Combine 30 Preporato scenario Qs + 50 Ujjwal domain MCQs into 80 total questions."""
+    """Combine 30 Preporato + 50 Ujjwal + 60 Paullarionov questions into 140 total questions."""
     base = json.loads(QUIZ_JSON.read_text(encoding="utf-8"))
     enriched: list[dict] = []
     for idx, q in enumerate(base["questions"], start=1):
@@ -402,6 +455,7 @@ def build_quiz_data() -> dict:
         item["easyLessonId"] = easy_id
         enriched.append(item)
     enriched.extend(parse_ujjwal_mcqs())
+    enriched.extend(parse_paullarionov_mcqs())
     base["questions"] = enriched
     return base
 
@@ -897,7 +951,8 @@ DAYS = [
         "title": "Deep Mistake Dissection from Mock 1",
         "study": "Open Missed Questions Only in the Quiz tab and trace every miss back to the matching Guide chapter.",
         "studyDocs": [
-            {"id": "guide_part2", "label": "Read Part II All Domains"}
+            {"id": "guide_part2", "label": "Read Part II All Domains"},
+            {"id": "daron_guide", "label": "Daron Pitfalls Guide"}
         ],
         "lab": "Re-open the lab README/EXERCISES matching each missed question so you tie the concept to code.",
         "labDocs": [
@@ -955,8 +1010,8 @@ DAYS = [
             {"label": "Preporato Full Practice Tests", "url": "https://preporato.com/certificates/claude-certified-architect"}
         ],
         "lab": "Take a full 60-Q timed practice test (Preporato / `paullarionov/practical_test_en.html` + repo 30 Qs) under a strict 120-min timer.",
-        "drill": "Launch the 60-Q Full Exam Simulation (120:00) right here — target >= 85% overall and >= 75% per domain.",
-        "quizAction": {"label": "Start 60-Q Full Exam Sim (120:00)", "preset": "mock60", "dayNum": 26},
+        "drill": "Launch the 60-Q Paullarionov Scenario Exam (or 60-Q Weighted Exam) under a 120:00 timer — target >= 85%.",
+        "quizAction": {"label": "Start 60-Q Paullarionov Exam (120:00)", "preset": "paul60", "dayNum": 26},
         "prompt": "How was my pacing at Q30 and Q60? Did I have 15 minutes left to review flagged items?"
     },
     {
@@ -1745,7 +1800,7 @@ def main() -> None:
         <button class="tab-btn" data-tab="tab-easy">Easy Lessons (20)</button>
         <button class="tab-btn" data-tab="tab-labs">Hands-On Labs (6)</button>
         <button class="tab-btn" data-tab="tab-cheat">Cheat Sheet &amp; Traps</button>
-        <button class="tab-btn" data-tab="tab-quiz">Exam Trainer (80 Qs)</button>
+        <button class="tab-btn" data-tab="tab-quiz">Exam Trainer (140 Qs)</button>
         <button class="tab-btn" data-tab="tab-check">Checklist (26)</button>
         <button class="tab-btn" data-tab="tab-resources">Resources &amp; Repos</button>
       </nav>
@@ -1889,11 +1944,11 @@ def main() -> None:
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <div>
-            <h2 style="margin:0;font-size:1.08rem;">Domain Mastery &amp; Exam Readiness (80 Scenario Questions)</h2>
-            <p style="margin:2px 0 0;font-size:0.84rem;color:var(--text-muted);">30 Official-Style Preporato Qs + 50 Domain MCQs &middot; Passing Bar: 72% &middot; Safe Goal: 85%+</p>
+            <h2 style="margin:0;font-size:1.08rem;">Domain Mastery &amp; Exam Readiness (140 Scenario Questions)</h2>
+            <p style="margin:2px 0 0;font-size:0.84rem;color:var(--text-muted);">30 Preporato + 50 Ujjwal + 60 Paullarionov Scenario Qs &middot; Passing Bar: 72% &middot; Safe Goal: 85%+</p>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <span id="masteredCountBadge" class="brand-badge">0 / 80 Mastered</span>
+            <span id="masteredCountBadge" class="brand-badge">0 / 140 Mastered</span>
             <button class="btn btn-sm" id="toggleListViewBtn" type="button">Switch to List View</button>
           </div>
         </div>
@@ -1905,16 +1960,17 @@ def main() -> None:
             <button class="pill" data-preset="weakest" type="button">Train Weakest Domain</button>
             <button class="pill" data-preset="missed" type="button">Retry Missed (<span id="missedBadgeCount">0</span>)</button>
             <button class="pill" data-preset="mock30" type="button">30-Q Timed Mock (60m)</button>
-            <button class="pill" data-preset="mock60" type="button">60-Q Full Exam Sim (120m)</button>
+            <button class="pill" data-preset="mock60" type="button">60-Q Weighted Exam (120m)</button>
+            <button class="pill" data-preset="paul60" type="button">60-Q Paullarionov Exam (120m)</button>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <select id="domainFilter" class="btn btn-sm">
-              <option value="all">Custom: All 80 Qs</option>
-              <option value="d1">D1: Agentic Architecture (18 Qs)</option>
-              <option value="d2">D2: Tool Design &amp; MCP (15 Qs)</option>
-              <option value="d3">D3: Claude Code Config (16 Qs)</option>
-              <option value="d4">D4: Prompt Eng &amp; Output (16 Qs)</option>
-              <option value="d5">D5: Context &amp; Reliability (15 Qs)</option>
+              <option value="all">Custom: All 140 Qs</option>
+              <option value="d1">D1: Agentic Architecture</option>
+              <option value="d2">D2: Tool Design &amp; MCP</option>
+              <option value="d3">D3: Claude Code Config</option>
+              <option value="d4">D4: Prompt Eng &amp; Output</option>
+              <option value="d5">D5: Context &amp; Reliability</option>
               <option value="missed">Missed Questions Only</option>
             </select>
             <select id="scenarioFilter" class="btn btn-sm">
@@ -2536,7 +2592,7 @@ def main() -> None:
         return qs.filter(q => q.source.includes("Preporato")).map(q => q.id);
       }}
       if (preset === "mock60") {{
-        sessionTitle = "60-Question Full Exam Simulation (120 Minutes)";
+        sessionTitle = "60-Question Weighted Exam Simulation (120 Minutes)";
         // Proportional to official weights: D1=16, D3=12, D4=12, D2=11, D5=9 (total 60)
         return [
           ...byDom("d1").slice(0, 16),
@@ -2545,6 +2601,10 @@ def main() -> None:
           ...byDom("d4").slice(0, 12),
           ...byDom("d5").slice(0, 9),
         ];
+      }}
+      if (preset === "paul60") {{
+        sessionTitle = "Paullarionov 60-Question Scenario Exam (120 Minutes)";
+        return qs.filter(q => q.id.startsWith("paul_")).map(q => q.id);
       }}
       return qs.map(q => q.id);
     }}
@@ -2561,7 +2621,7 @@ def main() -> None:
       );
 
       activeQueue = buildPresetQueue(preset);
-      const isMock = preset === "mock30" || preset === "mock60";
+      const isMock = preset === "mock30" || preset === "mock60" || preset === "paul60";
       quizMode = isMock ? "mock" : "drill";
 
       if (isMock) {{
@@ -2570,7 +2630,7 @@ def main() -> None:
         document.getElementById("timerDisplay").classList.remove("hidden");
         document.getElementById("submitMockBtn").classList.remove("hidden");
         document.getElementById("mockSummary").classList.add("hidden");
-        startTimer(preset === "mock60" ? 7200 : 3600);
+        startTimer(preset === "mock30" ? 3600 : 7200);
       }} else {{
         stopTimer();
         // Fresh attempt per drill start so user can re-practice cleanly
@@ -2920,7 +2980,17 @@ def main() -> None:
       if (finM) finM.addEventListener("click", submitMock);
     }}
 
-    // Initialize default 5-question Baseline on first load
+    // Initialize dynamic filter labels & default 5-question Baseline on first load
+    (function initFilterCounts() {{
+      const counts = computeDomainStats();
+      const df = document.getElementById("domainFilter");
+      df.querySelector('option[value="all"]').textContent = `Custom: All ${{DATA.quiz.questions.length}} Qs`;
+      df.querySelector('option[value="d1"]').textContent = `D1: Agentic Architecture (${{counts.d1.total}} Qs)`;
+      df.querySelector('option[value="d2"]').textContent = `D2: Tool Design & MCP (${{counts.d2.total}} Qs)`;
+      df.querySelector('option[value="d3"]').textContent = `D3: Claude Code Config (${{counts.d3.total}} Qs)`;
+      df.querySelector('option[value="d4"]').textContent = `D4: Prompt Eng & Output (${{counts.d4.total}} Qs)`;
+      df.querySelector('option[value="d5"]').textContent = `D5: Context & Reliability (${{counts.d5.total}} Qs)`;
+    }})();
     activeQueue = buildPresetQueue("baseline5");
 
     // TAB 5: Checklist
