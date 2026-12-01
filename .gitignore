@@ -1,0 +1,5 @@
+claude-certification-guide/
+repos/
+.DS_Store
+__pycache__/
+*.pyc
