@@ -1,0 +1,12 @@
+{
+  "name": "CCA-F Study Studio",
+  "short_name": "CCA-F",
+  "description": "30-Day Claude Certified Architect Foundations Exam Prep Hub",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF9F5",
+  "theme_color": "#C96442",
+  "icons": [
+    { "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CCA-F Studio — Claude Certified Architect 30-Day Prep</title>
+  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
       --bg: #FAF9F5;
@@ -693,6 +694,25 @@
     .modal-body { padding: 24px 28px 40px; overflow-y: auto; }
 
     .hidden { display: none !important; }
+
+    /* Analytics */
+    .analytics-bar-row { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+    .analytics-bar-label { width:220px; flex-shrink:0; font-size:0.86rem; font-weight:700; }
+    .analytics-bar-track { flex:1; height:14px; background:var(--bg-soft); border-radius:99px; overflow:hidden; }
+    .analytics-bar-fill { height:100%; border-radius:99px; transition:width 0.4s; }
+    .analytics-bar-pct { width:48px; text-align:right; font-size:0.84rem; font-weight:700; color:var(--text-muted); }
+    .readiness-ring { width:120px; height:120px; }
+    .readiness-ring circle { fill:none; stroke-width:12; }
+    .session-row { display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid var(--border); font-size:0.88rem; }
+    .session-row:last-child { border-bottom:none; }
+
+    /* Flagged */
+    .q-dot.flagged { border-color: var(--yellow); background: rgba(180,83,9,0.12); color: var(--yellow); }
+    .flag-btn { background:transparent; border:1px solid var(--border); border-radius:7px; padding:4px 9px; font-size:0.8rem; cursor:pointer; color:var(--text-muted); }
+    .flag-btn.flagged { border-color:var(--yellow); color:var(--yellow); background:rgba(180,83,9,0.1); }
+
+    /* SRS badge */
+    .srs-due-badge { background:var(--red); color:#fff; border-radius:999px; padding:1px 7px; font-size:0.74rem; font-weight:700; margin-left:4px; }
   </style>
 </head>
 <body>
@@ -721,10 +741,11 @@
       <nav class="nav-list" id="navTabs">
         <button class="nav-item active" data-tab="tab-days"><span>Today's Workspace</span><span class="nav-count" id="navDayBadge">D1</span></button>
         <button class="nav-item" data-tab="tab-easy"><span>Easy Lessons</span><span class="nav-count">20</span></button>
-        <button class="nav-item" data-tab="tab-flashcards"><span>Flashcards</span><span class="nav-count">36</span></button>
+        <button class="nav-item" data-tab="tab-flashcards"><span>Flashcards</span><span class="nav-count" id="navFlashBadge">36</span></button>
         <button class="nav-item" data-tab="tab-quiz"><span>Exam Trainer</span><span class="nav-count">140 Qs</span></button>
         <button class="nav-item" data-tab="tab-labs"><span>Hands-On Labs</span><span class="nav-count">6</span></button>
         <button class="nav-item" data-tab="tab-cheat"><span>Cheat Sheet &amp; Checklist</span><span class="nav-count" id="checkCountBadge">0/26</span></button>
+        <button class="nav-item" data-tab="tab-analytics"><span>Analytics</span><span class="nav-count">📊</span></button>
         <button class="nav-item" data-tab="tab-resources"><span>Library &amp; Repos</span><span class="nav-count">52</span></button>
       </nav>
 
@@ -783,6 +804,7 @@
             </div>
             <div class="pill-group" id="flashFilters">
               <button class="pill active" data-fmode="day" type="button" id="flashTodayPill">Today (Day 1)</button>
+              <button class="pill" data-fmode="due" type="button">Due Today <span id="srsDueBadge" class="srs-due-badge hidden">0</span></button>
               <button class="pill" data-fmode="w1" type="button">Week 1</button>
               <button class="pill" data-fmode="w2" type="button">Week 2</button>
               <button class="pill" data-fmode="w3" type="button">Week 3</button>
@@ -819,6 +841,7 @@
                 <button class="pill" data-preset="mock30" type="button">30-Q Mock (60m)</button>
                 <button class="pill" data-preset="mock60" type="button">60-Q Weighted (120m)</button>
                 <button class="pill" data-preset="paul60" type="button">60-Q Paullarionov (120m)</button>
+                <button class="pill" data-preset="flagged" type="button">Flagged (<span id="flaggedBadgeCount">0</span>)</button>
               </div>
               <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
                 <select id="domainFilter" class="btn btn-sm">
@@ -905,7 +928,59 @@
           </div>
         </section>
 
-        <!-- TAB 7: LIBRARY & REPOS -->
+        <!-- TAB 7: ANALYTICS DASHBOARD -->
+        <section id="tab-analytics" class="tab-panel">
+          <div class="callout">
+            <strong>Performance Analytics:</strong> Track your exam readiness across all 5 domains. Goal: 85%+ accuracy on all domains before Dec 30. Pass bar is 72% (720/1000).
+          </div>
+          <div class="grid-2" style="margin-bottom:18px;">
+            <div class="card" id="analyticsReadinessCard">
+              <h2 style="margin-top:0;">Exam Readiness Score</h2>
+              <div style="display:flex;align-items:center;gap:24px;">
+                <div>
+                  <svg class="readiness-ring" viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="50" stroke="var(--bg-soft)" />
+                    <circle id="readinessArc" cx="60" cy="60" r="50" stroke="var(--accent)" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)" />
+                  </svg>
+                </div>
+                <div>
+                  <div style="font-size:2.4rem;font-weight:700;line-height:1;" id="readinessPct">--%</div>
+                  <div style="font-size:0.86rem;color:var(--text-muted);margin-top:4px;" id="readinessLabel">Start answering questions to track readiness</div>
+                  <div style="margin-top:10px;">
+                    <span class="domain-tag" style="background:var(--green-soft);color:var(--green);border-color:rgba(43,122,91,0.4);">Pass bar: 72%</span>
+                    <span class="domain-tag" style="background:var(--blue-soft);color:var(--blue);border-color:rgba(37,99,235,0.3);margin-left:6px;">Goal: 85%+</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <h2 style="margin-top:0;">Overall Stats</h2>
+              <div id="analyticsOverallStats" style="font-size:0.9rem;line-height:2;"></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:18px;">
+            <h2 style="margin-top:0;">Domain-by-Domain Accuracy</h2>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">Based on all answered questions. Red = needs work. Green = exam-ready for that domain.</p>
+            <div id="analyticsDomainBars"></div>
+          </div>
+
+          <div class="card" style="margin-bottom:18px;">
+            <h2 style="margin-top:0;">Weak Spots Heatmap</h2>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;">Questions you've missed 2+ times — drill these before the exam.</p>
+            <div id="analyticsWeakSpots"></div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+              <h2 style="margin:0;">Mock Exam History</h2>
+              <button class="btn btn-sm" id="clearHistoryBtn" type="button">Clear History</button>
+            </div>
+            <div id="analyticsMockHistory"></div>
+          </div>
+        </section>
+
+        <!-- TAB 8: LIBRARY & REPOS -->
         <section id="tab-resources" class="tab-panel">
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
@@ -978,13 +1053,16 @@
         dayNotes: {},
         easyDone: {},
         flashDone: {},
+        flashSRS: {},        // SM-2: { [cardId]: { interval, easeFactor, dueDate, reviews } }
         labsDone: {},
         checklist: {},
         quizAnswers: {},
         quizChecked: {},
         missedIds: {},
         masteredIds: {},
+        flaggedIds: {},      // flagged for review during exam
         qStats: {},
+        qTimeMs: {},         // per-question time in ms (last session)
         bestScore: null,
         mockHistory: []
       };
@@ -1082,6 +1160,7 @@
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === tabId));
       closeDrawer();
       window.scrollTo({ top: 0, behavior: "smooth" });
+      if (tabId === "tab-analytics") renderAnalytics();
     }
     document.getElementById("navTabs").addEventListener("click", (e) => {
       const btn = e.target.closest(".nav-item");
@@ -1127,6 +1206,57 @@
     };
     const labById = Object.fromEntries(DATA.labs.map(l => [l.id, l]));
 
+    // ── SM-2 Spaced Repetition ────────────────────────────────────────────
+    function todayISO() { return new Date().toISOString().slice(0, 10); }
+
+    function sm2Update(cardId, quality) {
+      // quality: 5=perfect, 4=correct with effort, 3=correct with difficulty, 2=incorrect easy
+      if (!state.flashSRS[cardId]) state.flashSRS[cardId] = { interval: 1, easeFactor: 2.5, dueDate: todayISO(), reviews: 0 };
+      const s = state.flashSRS[cardId];
+      s.reviews += 1;
+      if (quality >= 3) {
+        if (s.reviews === 1) s.interval = 1;
+        else if (s.reviews === 2) s.interval = 6;
+        else s.interval = Math.round(s.interval * s.easeFactor);
+        s.easeFactor = Math.max(1.3, s.easeFactor + 0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02));
+      } else {
+        s.reviews = 0; s.interval = 1;
+      }
+      const due = new Date(); due.setDate(due.getDate() + s.interval);
+      s.dueDate = due.toISOString().slice(0, 10);
+      saveState();
+    }
+
+    function getFlashDueCount() {
+      const today = todayISO();
+      return DATA.flashcards.filter(c => {
+        const s = state.flashSRS[c.id];
+        return !s || s.dueDate <= today;
+      }).length;
+    }
+
+    // ── Flagging helpers ──────────────────────────────────────────────────
+    function toggleFlag(qid) {
+      if (state.flaggedIds[qid]) delete state.flaggedIds[qid];
+      else state.flaggedIds[qid] = true;
+      saveState();
+    }
+
+    function getFlaggedCount() {
+      return Object.keys(state.flaggedIds).filter(id => qById[id]).length;
+    }
+
+    // ── Question timer ────────────────────────────────────────────────────
+    let questionStartTime = null;
+    function startQuestionTimer() { questionStartTime = Date.now(); }
+    function recordQuestionTime(qid) {
+      if (questionStartTime) {
+        state.qTimeMs[qid] = Date.now() - questionStartTime;
+        questionStartTime = null;
+      }
+    }
+
+
     function isDayComplete(dayNum) {
       return ["study", "lab", "drill"].every(k => !!state.dayTasks[`d${dayNum}_${k}`]);
     }
@@ -1152,6 +1282,19 @@
 
       const checksDone = DATA.checklist.filter((_, idx) => !!state.checklist[idx]).length;
       document.getElementById("checkCountBadge").textContent = `${checksDone}/26`;
+
+      const dueCount = getFlashDueCount();
+      const srsBadge = document.getElementById("srsDueBadge");
+      if (srsBadge) {
+        srsBadge.textContent = dueCount;
+        srsBadge.classList.toggle("hidden", dueCount === 0);
+      }
+      const navFlashBadge = document.getElementById("navFlashBadge");
+      if (navFlashBadge) navFlashBadge.textContent = dueCount > 0 ? `${dueCount} due` : `36`;
+
+      const flaggedCount = getFlaggedCount();
+      const flagBadge = document.getElementById("flaggedBadgeCount");
+      if (flagBadge) flagBadge.textContent = String(flaggedCount);
     }
 
     // Sidebar 30-Day Timeline
@@ -1491,6 +1634,11 @@
       if (activeFlashMode === "w3") return all.filter(c => c.week === 3 || c.days.some(d => d >= 15 && d <= 21));
       if (activeFlashMode === "w4") return all.filter(c => c.week === 4 || c.days.some(d => d >= 22 && d <= 30));
       if (activeFlashMode === "review") return all.filter(c => !state.flashDone[c.id]);
+      if (activeFlashMode === "due") {
+        const today = todayISO();
+        const due = all.filter(c => { const s = state.flashSRS[c.id]; return !s || s.dueDate <= today; });
+        return due.length > 0 ? due : all.slice(0, 5);
+      }
       if (["anti-pattern", "distinction", "scenario"].includes(activeFlashMode)) {
         return all.filter(c => c.category === activeFlashMode);
       }
@@ -1522,11 +1670,17 @@
       flashIndex = Math.max(0, Math.min(flashIndex, flashDeck.length - 1));
       const c = flashDeck[flashIndex];
       const isGot = !!state.flashDone[c.id];
+      const srsData = state.flashSRS[c.id];
+      const nextDue = srsData ? srsData.dueDate : "today";
+      const reviewCount = srsData ? srsData.reviews : 0;
 
       stage.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
           <span style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">Card ${flashIndex + 1} of ${flashDeck.length} &middot; Week ${c.week} &middot; ${escapeHtml(c.category.toUpperCase())}</span>
-          <span class="domain-tag tag-${c.domain}">${isGot ? "Mastered &#10003;" : "Needs Review"}</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            ${reviewCount > 0 ? `<span style="font-size:0.76rem;color:var(--text-muted);">Next review: <strong>${escapeHtml(nextDue)}</strong> &middot; ${reviewCount} review${reviewCount !== 1 ? "s" : ""}</span>` : ""}
+            <span class="domain-tag tag-${c.domain}">${isGot ? "Mastered &#10003;" : "Needs Review"}</span>
+          </div>
         </div>
         <div class="flash-stage">
           <div class="flash-card ${flashFlipped ? "flipped" : ""}" id="flashCardBody">
@@ -1546,8 +1700,9 @@
             <button type="button" class="btn" id="flashNextBtn" ${flashIndex >= flashDeck.length - 1 ? "disabled" : ""}>Next &rarr;</button>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn" id="flashReviewBtn">Review Again (R)</button>
-            <button type="button" class="btn btn-easy" id="flashGotBtn">Got It &#10003; (K)</button>
+            <button type="button" class="btn" id="flashHardBtn" title="Remembered with difficulty — sooner next time">Hard (3)</button>
+            <button type="button" class="btn" id="flashReviewBtn">Forgot (R)</button>
+            <button type="button" class="btn btn-easy" id="flashGotBtn">Got It (K)</button>
             <button type="button" class="btn" id="flashShuffleBtn">Shuffle</button>
           </div>
         </div>
@@ -1565,14 +1720,21 @@
       });
       document.getElementById("flashGotBtn").addEventListener("click", () => {
         state.flashDone[c.id] = true;
-        saveState();
+        sm2Update(c.id, 5);
+        if (flashIndex < flashDeck.length - 1) flashIndex += 1;
+        flashFlipped = false;
+        renderFlashcards();
+      });
+      document.getElementById("flashHardBtn").addEventListener("click", () => {
+        state.flashDone[c.id] = true;
+        sm2Update(c.id, 3);
         if (flashIndex < flashDeck.length - 1) flashIndex += 1;
         flashFlipped = false;
         renderFlashcards();
       });
       document.getElementById("flashReviewBtn").addEventListener("click", () => {
         delete state.flashDone[c.id];
-        saveState();
+        sm2Update(c.id, 2);
         if (flashIndex < flashDeck.length - 1) flashIndex += 1;
         flashFlipped = false;
         renderFlashcards();
@@ -1713,6 +1875,7 @@
         sessionTitle = "60-Question Weighted Exam Simulation (120 Minutes)";
         return [...byDom("d1").slice(0, 16), ...byDom("d2").slice(0, 11), ...byDom("d3").slice(0, 12), ...byDom("d4").slice(0, 12), ...byDom("d5").slice(0, 9)];
       }
+      if (preset === "flagged") { sessionTitle = "Flagged Questions Review"; return Object.keys(state.flaggedIds).filter(id => qById[id]); }
       if (preset === "paul60") { sessionTitle = "Paullarionov 60-Question Scenario Exam (120 Minutes)"; return qs.filter(q => q.id.startsWith("paul_")).map(q => q.id); }
       return qs.map(q => q.id);
     }
@@ -1727,7 +1890,7 @@
       activeQueue = buildPresetQueue(preset);
       const isMock = preset === "mock30" || preset === "mock60" || preset === "paul60";
       quizMode = isMock ? "mock" : "drill";
-      activeQueue.forEach(id => { delete state.quizAnswers[id]; delete state.quizChecked[id]; });
+      activeQueue.forEach(id => { delete state.quizAnswers[id]; delete state.quizChecked[id]; delete state.qTimeMs[id]; });
       saveState();
       if (isMock) {
         document.getElementById("timerDisplay").classList.remove("hidden");
@@ -1740,6 +1903,7 @@
         document.getElementById("submitMockBtn").classList.add("hidden");
         document.getElementById("mockSummary").classList.add("hidden");
       }
+      startQuestionTimer();
       renderQuiz();
     }
 
@@ -1821,15 +1985,32 @@
       const pct = activeQueue.length ? Math.round((totalCorrect / activeQueue.length) * 100) : 0;
       if (state.bestScore === null || pct > state.bestScore) state.bestScore = pct;
       showScorecard = true;
+
+      const totalTimeMs = activeQueue.reduce((s, id) => s + (state.qTimeMs[id] || 0), 0);
+      const histEntry = {
+        date: new Date().toLocaleString(),
+        preset: activePreset,
+        total: activeQueue.length,
+        correct: totalCorrect,
+        pct,
+        byDomain,
+        totalTimeSec: Math.round(totalTimeMs / 1000),
+        slowestQ: activeQueue.slice().sort((a, b) => (state.qTimeMs[b] || 0) - (state.qTimeMs[a] || 0))[0] || null
+      };
+      if (!state.mockHistory) state.mockHistory = [];
+      state.mockHistory.unshift(histEntry);
+      if (state.mockHistory.length > 20) state.mockHistory.pop();
       saveState();
 
       const summary = document.getElementById("mockSummary");
       const breakdown = Object.entries(byDomain).map(([d, v]) =>
         `<span><strong>${escapeHtml(d.toUpperCase())}:</strong> ${v.right}/${v.total} (${Math.round((v.right / v.total) * 100)}%)</span>`
       ).join(" &middot; ");
+      const avgSec = activeQueue.length ? Math.round(totalTimeMs / activeQueue.length / 1000) : 0;
       summary.innerHTML = `
         <strong>Exam Result: ${totalCorrect} / ${activeQueue.length} (${pct}%)</strong> &mdash; ${pct >= 72 ? "PASS BAR CLEARED (safe goal 85%+)" : "Below 72% pass bar — review missed questions below"}<br/>
-        <span style="font-size:0.86rem;">${breakdown}</span>
+        <span style="font-size:0.86rem;">${breakdown}</span><br/>
+        <span style="font-size:0.84rem;color:var(--text-muted);">Avg time per question: <strong>${avgSec}s</strong> (target: &le;120s)</span>
       `;
       summary.classList.remove("hidden");
       renderQuiz();
@@ -1853,10 +2034,12 @@
     function checkQuestion(q) {
       const sel = state.quizAnswers[q.id] || [];
       if (sel.length === 0 || state.quizChecked[q.id]) return;
+      recordQuestionTime(q.id);
       state.quizChecked[q.id] = true;
       recordAttempt(q, isCorrectAnswer(q, sel));
       saveState();
       renderQuiz();
+      startQuestionTimer();
     }
 
     function renderQuestionCard(q, numLabel) {
@@ -1865,14 +2048,16 @@
       const multi = q.answer.length > 1;
       const scen = q.scenario ? scenarioById[q.scenario] : null;
       const ok = checked ? isCorrectAnswer(q, selected) : false;
+      const isFlagged = !!state.flaggedIds[q.id];
 
       return `
         <div class="card q-card" data-qid="${q.id}">
-          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center;">
             <span class="domain-tag tag-${q.domain}">${escapeHtml(numLabel)} &middot; ${escapeHtml(domainNameById[q.domain] || q.domain)}</span>
-            <span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">
-              ${escapeHtml(q.source)} &middot; ${multi ? `Select ${q.answer.length}` : "Select 1"}
-            </span>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">${escapeHtml(q.source)} &middot; ${multi ? `Select ${q.answer.length}` : "Select 1"}</span>
+              <button type="button" class="flag-btn ${isFlagged ? "flagged" : ""}" data-flagq="${q.id}" title="Flag for later review">${isFlagged ? "🚩 Flagged" : "⚑ Flag"}</button>
+            </div>
           </div>
           ${scen ? `<div class="q-scenario"><strong>Scenario: ${escapeHtml(scen.title)}</strong><br/>${escapeHtml(scen.text)}</div>` : ""}
           <p style="font-weight:600;margin-top:0;font-size:1.05rem;">${escapeHtml(q.stem)}</p>
@@ -1913,6 +2098,8 @@
         card.querySelectorAll("button[data-opt]").forEach(btn => btn.addEventListener("click", () => toggleOption(q, btn.dataset.opt)));
         const chkBtn = card.querySelector("button[data-check]");
         if (chkBtn) chkBtn.addEventListener("click", () => checkQuestion(q));
+        const flagBtn = card.querySelector("button[data-flagq]");
+        if (flagBtn) flagBtn.addEventListener("click", () => { toggleFlag(flagBtn.dataset.flagq); renderQuiz(); });
       });
       container.querySelectorAll("button[data-opendoc]").forEach(btn => btn.addEventListener("click", () => openReader(btn.dataset.opendoc)));
       const hintBtn = container.querySelector("#toggleHintBtn");
@@ -1937,15 +2124,36 @@
         `<span class="domain-tag tag-${d}">${d.toUpperCase()}: ${v.right}/${v.total} (${Math.round((v.right / v.total) * 100)}%)</span>`
       ).join(" ");
 
+      // Time breakdown
+      const timed = activeQueue.filter(id => state.qTimeMs[id]);
+      let timeHtml = "";
+      if (timed.length > 0) {
+        const totalMs = timed.reduce((s, id) => s + state.qTimeMs[id], 0);
+        const avgSec = Math.round(totalMs / timed.length / 1000);
+        const slowIds = [...timed].sort((a, b) => state.qTimeMs[b] - state.qTimeMs[a]).slice(0, 3);
+        timeHtml = `
+          <div style="margin:12px 0;padding:12px 14px;background:var(--bg-elev);border-radius:10px;border:1px solid var(--border);">
+            <div style="font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);margin-bottom:8px;">Time Analysis</div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:0.88rem;">
+              <span>Avg time: <strong style="color:${avgSec <= 120 ? "var(--green)" : "var(--red)"}">${avgSec}s</strong> <span style="color:var(--text-muted);">(target ≤120s)</span></span>
+              <span>Slowest: ${slowIds.map(id => `Q${activeQueue.indexOf(id) + 1} (${Math.round(state.qTimeMs[id] / 1000)}s)`).join(", ")}</span>
+            </div>
+          </div>`;
+      }
+
+      const flaggedHere = activeQueue.filter(id => !!state.flaggedIds[id]);
+
       return `
         <div class="card" style="border-color:${pct >= 72 ? "var(--green)" : "var(--yellow)"};">
           <h2 style="margin-top:0;">Session Scorecard: ${right} / ${total} (${pct}%)</h2>
           <p style="margin:4px 0 12px;color:var(--text-muted);">
             ${pct >= 85 ? "Exam-ready score! Keep going." : pct >= 72 ? "Passed the 72% bar — aim for 85%+ by reviewing missed items." : "Below 72% — review the related Easy Lessons on your misses and retry now."}
           </p>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">${bdHtml}</div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            ${missedHere.length ? `<button type="button" class="btn btn-primary" id="retryMissedHereBtn">Retry ${missedHere.length} Missed From This Drill</button>` : ""}
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">${bdHtml}</div>
+          ${timeHtml}
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
+            ${missedHere.length ? `<button type="button" class="btn btn-primary" id="retryMissedHereBtn">Retry ${missedHere.length} Missed</button>` : ""}
+            ${flaggedHere.length ? `<button type="button" class="btn" id="reviewFlaggedBtn">Review ${flaggedHere.length} Flagged</button>` : ""}
             ${activeDayNum ? `<button type="button" class="btn btn-easy" id="markDayDrillDoneBtn">Mark Day ${activeDayNum} Drill Complete &#10003;</button>` : ""}
             <button type="button" class="btn" id="reviewQuestionsBackBtn">Review Questions</button>
           </div>
@@ -1982,6 +2190,8 @@
         });
         const backBtn = document.getElementById("reviewQuestionsBackBtn");
         if (backBtn) backBtn.addEventListener("click", () => { showScorecard = false; currentCursor = 0; renderQuiz(); });
+        const reviewFlagBtn = document.getElementById("reviewFlaggedBtn");
+        if (reviewFlagBtn) reviewFlagBtn.addEventListener("click", () => { launchPreset("flagged"); });
         return;
       }
 
@@ -1993,11 +2203,13 @@
       const dotsHtml = activeQueue.map((id, idx) => {
         const chk = !!state.quizChecked[id];
         const ans = (state.quizAnswers[id] || []).length > 0;
+        const flagged = !!state.flaggedIds[id];
         let cls = "q-dot";
         if (idx === currentCursor) cls += " current";
         else if (chk) cls += isCorrectAnswer(qById[id], state.quizAnswers[id] || []) ? " right" : " wrong";
+        else if (flagged) cls += " flagged";
         else if (ans) cls += " answered";
-        return `<button type="button" class="${cls}" data-jump="${idx}">${idx + 1}</button>`;
+        return `<button type="button" class="${cls}" data-jump="${idx}" title="${flagged ? "Flagged" : ""}">${idx + 1}</button>`;
       }).join("");
 
       const allChecked = checkedCount === activeQueue.length;
@@ -2027,11 +2239,18 @@
       `;
 
       bindQuestionCardEvents(container);
-      container.querySelectorAll("button[data-jump]").forEach(b => b.addEventListener("click", () => { currentCursor = Number(b.dataset.jump); showHint = false; renderQuiz(); }));
+      container.querySelectorAll("button[data-jump]").forEach(b => b.addEventListener("click", () => {
+        recordQuestionTime(activeQueue[currentCursor]);
+        currentCursor = Number(b.dataset.jump); showHint = false; startQuestionTimer(); renderQuiz();
+      }));
       const prev = document.getElementById("prevQBtn");
-      if (prev) prev.addEventListener("click", () => { if (currentCursor > 0) { currentCursor -= 1; showHint = false; renderQuiz(); } });
+      if (prev) prev.addEventListener("click", () => {
+        if (currentCursor > 0) { recordQuestionTime(activeQueue[currentCursor]); currentCursor -= 1; showHint = false; startQuestionTimer(); renderQuiz(); }
+      });
       const next = document.getElementById("nextQBtn");
-      if (next) next.addEventListener("click", () => { if (currentCursor < activeQueue.length - 1) { currentCursor += 1; showHint = false; renderQuiz(); } });
+      if (next) next.addEventListener("click", () => {
+        if (currentCursor < activeQueue.length - 1) { recordQuestionTime(activeQueue[currentCursor]); currentCursor += 1; showHint = false; startQuestionTimer(); renderQuiz(); }
+      });
       const fin = document.getElementById("finishDrillBtn");
       if (fin) fin.addEventListener("click", () => { showScorecard = true; renderQuiz(); });
       const finM = document.getElementById("finishMockFooterBtn");
@@ -2095,6 +2314,135 @@
       list.querySelectorAll("button[data-opendoc]").forEach(btn => btn.addEventListener("click", () => openReader(btn.dataset.opendoc)));
     }
     document.getElementById("librarySearch").addEventListener("input", renderLibrary);
+
+    // TAB 7: Analytics Dashboard
+    function renderAnalytics() {
+      const stats = computeDomainStats();
+      const totalAttempts = Object.values(stats).reduce((s, d) => s + d.attempts, 0);
+      const totalRight = Object.values(stats).reduce((s, d) => s + d.right, 0);
+      const overallPct = totalAttempts > 0 ? Math.round((totalRight / totalAttempts) * 100) : null;
+      const totalMastered = Object.keys(state.masteredIds).filter(id => qById[id]).length;
+      const totalMissed = Object.keys(state.missedIds).filter(id => qById[id]).length;
+
+      // Readiness ring
+      const readinessEl = document.getElementById("readinessPct");
+      const readinessArc = document.getElementById("readinessArc");
+      const readinessLabel = document.getElementById("readinessLabel");
+      if (overallPct !== null) {
+        readinessEl.textContent = `${overallPct}%`;
+        const circumference = 314;
+        const offset = circumference - (overallPct / 100) * circumference;
+        readinessArc.style.strokeDashoffset = offset;
+        readinessArc.style.stroke = overallPct >= 85 ? "var(--green)" : overallPct >= 72 ? "var(--yellow)" : "var(--red)";
+        readinessLabel.textContent = overallPct >= 85 ? "Exam-ready! Maintain this." : overallPct >= 72 ? "On track — push for 85%+." : "Needs work — focus on red domains.";
+        readinessEl.style.color = overallPct >= 85 ? "var(--green)" : overallPct >= 72 ? "var(--yellow)" : "var(--red)";
+      } else {
+        readinessEl.textContent = "--%";
+        readinessLabel.textContent = "Start answering questions to track readiness";
+      }
+
+      // Overall stats
+      const daysLeft = Math.max(0, Math.ceil((new Date("2026-12-30T09:00:00") - new Date()) / 86400000));
+      document.getElementById("analyticsOverallStats").innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="mastery-cell"><div style="font-size:0.76rem;color:var(--text-muted);">Questions Mastered</div><strong style="font-size:1.3rem;">${totalMastered}</strong><span style="font-size:0.76rem;color:var(--text-muted);"> / ${DATA.quiz.questions.length}</span></div>
+          <div class="mastery-cell"><div style="font-size:0.76rem;color:var(--text-muted);">In Missed Queue</div><strong style="font-size:1.3rem;color:var(--red);">${totalMissed}</strong></div>
+          <div class="mastery-cell"><div style="font-size:0.76rem;color:var(--text-muted);">Best Mock Score</div><strong style="font-size:1.3rem;">${state.bestScore !== null ? state.bestScore + "%" : "--"}</strong></div>
+          <div class="mastery-cell"><div style="font-size:0.76rem;color:var(--text-muted);">Days Until Exam</div><strong style="font-size:1.3rem;color:var(--accent);">${daysLeft}</strong></div>
+          <div class="mastery-cell"><div style="font-size:0.76rem;color:var(--text-muted);">Flashcards Due (SRS)</div><strong style="font-size:1.3rem;">${getFlashDueCount()}</strong></div>
+          <div class="mastery-cell"><div style="font-size:0.76rem;color:var(--text-muted);">Flagged for Review</div><strong style="font-size:1.3rem;color:var(--yellow);">${getFlaggedCount()}</strong></div>
+        </div>
+      `;
+
+      // Domain bars
+      const domainLabels = { d1: "D1 · Agentic Architecture (27%)", d2: "D2 · Tool Design & MCP (18%)", d3: "D3 · Claude Code (20%)", d4: "D4 · Prompt Eng & JSON (20%)", d5: "D5 · Context & Reliability (15%)" };
+      const barsEl = document.getElementById("analyticsDomainBars");
+      barsEl.innerHTML = ["d1", "d2", "d3", "d4", "d5"].map(d => {
+        const s = stats[d];
+        const pct = s.attempts > 0 ? Math.round((s.right / s.attempts) * 100) : null;
+        const color = pct === null ? "var(--text-muted)" : pct >= 80 ? "var(--green)" : pct >= 60 ? "var(--yellow)" : "var(--red)";
+        const fillPct = pct !== null ? pct : 0;
+        return `
+          <div class="analytics-bar-row">
+            <div class="analytics-bar-label">${escapeHtml(domainLabels[d])}</div>
+            <div class="analytics-bar-track">
+              <div class="analytics-bar-fill" style="width:${fillPct}%;background:${color};"></div>
+            </div>
+            <div class="analytics-bar-pct" style="color:${color};">${pct !== null ? pct + "%" : "--"}</div>
+            <span style="font-size:0.76rem;color:var(--text-muted);min-width:60px;">${s.right}/${s.attempts} att.</span>
+          </div>
+        `;
+      }).join("");
+
+      // Add 72% and 85% reference lines via annotation
+      barsEl.insertAdjacentHTML("beforeend", `
+        <div style="margin-top:8px;display:flex;gap:14px;font-size:0.78rem;color:var(--text-muted);">
+          <span style="display:flex;align-items:center;gap:5px;"><span style="display:inline-block;width:14px;height:3px;background:var(--red);border-radius:2px;"></span>72% pass bar</span>
+          <span style="display:flex;align-items:center;gap:5px;"><span style="display:inline-block;width:14px;height:3px;background:var(--green);border-radius:2px;"></span>85% goal</span>
+        </div>
+      `);
+
+      // Weak spots
+      const weakEl = document.getElementById("analyticsWeakSpots");
+      const chronic = DATA.quiz.questions.filter(q => {
+        const s = state.qStats[q.id];
+        return s && s.attempts >= 2 && (s.right / s.attempts) < 0.5;
+      }).sort((a, b) => {
+        const sa = state.qStats[a.id], sb = state.qStats[b.id];
+        return (sa.right / sa.attempts) - (sb.right / sb.attempts);
+      }).slice(0, 10);
+      if (chronic.length === 0) {
+        weakEl.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;">No chronic weak spots yet — keep answering questions!</p>`;
+      } else {
+        weakEl.innerHTML = chronic.map(q => {
+          const s = state.qStats[q.id];
+          const acc = Math.round((s.right / s.attempts) * 100);
+          return `
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);gap:12px;">
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:3px;"><span class="domain-tag tag-${q.domain}">${q.domain.toUpperCase()}</span> · ${escapeHtml(q.source)}</div>
+                <div style="font-size:0.9rem;font-weight:600;">${escapeHtml(q.stem.slice(0, 110))}${q.stem.length > 110 ? "…" : ""}</div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <div style="font-size:1rem;font-weight:700;color:var(--red);">${acc}%</div>
+                <div style="font-size:0.76rem;color:var(--text-muted);">${s.right}/${s.attempts} right</div>
+                <button type="button" class="btn btn-sm" style="margin-top:4px;" data-quizact='${JSON.stringify({ preset: "missed" })}'>Drill</button>
+              </div>
+            </div>`;
+        }).join("");
+        weakEl.querySelectorAll("button[data-quizact]").forEach(b => b.addEventListener("click", () => openQuizWith(JSON.parse(b.dataset.quizact))));
+      }
+
+      // Mock history
+      const histEl = document.getElementById("analyticsMockHistory");
+      const history = state.mockHistory || [];
+      if (history.length === 0) {
+        histEl.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;">No mock exams taken yet. Take the 30-Q Mock or 60-Q Weighted Exam to see your history here.</p>`;
+      } else {
+        histEl.innerHTML = history.map((h, i) => {
+          const color = h.pct >= 85 ? "var(--green)" : h.pct >= 72 ? "var(--yellow)" : "var(--red)";
+          const domBreak = h.byDomain ? Object.entries(h.byDomain).map(([d, v]) =>
+            `<span class="domain-tag tag-${d}" style="font-size:0.72rem;">${d.toUpperCase()}: ${v.right}/${v.total}</span>`
+          ).join("") : "";
+          const avgSec = h.totalTimeSec && h.total ? Math.round(h.totalTimeSec / h.total) : null;
+          return `
+            <div class="session-row">
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;">${escapeHtml(h.preset || "Exam")} — ${escapeHtml(h.date)}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;">${domBreak}</div>
+                ${avgSec !== null ? `<div style="font-size:0.76rem;color:var(--text-muted);margin-top:2px;">Avg ${avgSec}s/Q</div>` : ""}
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <div style="font-size:1.3rem;font-weight:700;color:${color};">${h.pct}%</div>
+                <div style="font-size:0.78rem;color:var(--text-muted);">${h.correct}/${h.total}</div>
+              </div>
+            </div>`;
+        }).join("");
+      }
+      document.getElementById("clearHistoryBtn").onclick = () => {
+        if (confirm("Clear all mock exam history?")) { state.mockHistory = []; saveState(); renderAnalytics(); }
+      };
+    }
 
     // Keyboard shortcuts (Flashcards + Exam Trainer + Reader Esc)
     document.addEventListener("keydown", (e) => {
@@ -2161,9 +2509,14 @@
       renderLabs();
       renderChecklist();
       renderLibrary();
+      renderAnalytics();
     }
 
     renderAll();
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
   </script>
 </body>
 </html>
