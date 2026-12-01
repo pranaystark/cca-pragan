@@ -1,0 +1,2169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCA-F Studio — Claude Certified Architect 30-Day Prep</title>
+  <style>
+    :root {
+      --bg: #FAF9F5;
+      --bg-elev: #F4F1EA;
+      --bg-card: #FFFFFF;
+      --bg-soft: #EFECE4;
+      --border: #E4DFD3;
+      --text: #1F1E1C;
+      --text-muted: #625F58;
+      --accent: #C96442;
+      --accent-soft: rgba(201, 100, 66, 0.12);
+      --green: #2B7A5B;
+      --green-soft: rgba(43, 122, 91, 0.12);
+      --blue: #2563EB;
+      --blue-soft: rgba(37, 99, 235, 0.10);
+      --yellow: #B45309;
+      --red: #B91C1C;
+      --code-bg: #1E1D1B;
+      --code-fg: #F3EFE6;
+      --shadow: 0 2px 10px rgba(31, 30, 28, 0.05);
+      --radius: 14px;
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    [data-theme="dark"] {
+      --bg: #161614;
+      --bg-elev: #1E1D1A;
+      --bg-card: #24231F;
+      --bg-soft: #2E2C27;
+      --border: #3B3831;
+      --text: #EAE7DF;
+      --text-muted: #A39E93;
+      --accent: #DE7A58;
+      --accent-soft: rgba(222, 122, 88, 0.16);
+      --green: #4ADE80;
+      --green-soft: rgba(74, 222, 128, 0.14);
+      --blue: #60A5FA;
+      --blue-soft: rgba(96, 165, 250, 0.14);
+      --yellow: #FBBF24;
+      --red: #F87171;
+      --code-bg: #11110F;
+      --code-fg: #ECE8DF;
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.32);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1, h2, h3 { font-family: var(--serif); letter-spacing: -0.01em; line-height: 1.28; }
+    code, pre { font-family: var(--mono); }
+    code {
+      background: var(--bg-soft);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.85em;
+    }
+    .code-wrap {
+      position: relative;
+      margin: 10px 0;
+    }
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+    pre code { background: transparent; padding: 0; color: inherit; }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #F3EFE6;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Layout */
+    .studio-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: 288px;
+      flex-shrink: 0;
+      background: var(--bg-elev);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 18px 14px;
+      z-index: 50;
+    }
+    .main-pane {
+      flex: 1;
+      min-width: 0;
+      padding: 28px 32px 80px;
+    }
+    .canvas {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 48;
+    }
+
+    @media (max-width: 920px) {
+      .mobile-bar { display: flex; }
+      .studio-shell { display: block; }
+      .sidebar {
+        position: fixed;
+        left: -300px;
+        top: 0;
+        bottom: 0;
+        transition: left 0.2s ease;
+        box-shadow: 8px 0 30px rgba(0, 0, 0, 0.25);
+      }
+      .sidebar.open { left: 0; }
+      .sidebar-overlay.open { display: block; }
+      .main-pane { padding: 18px 14px 64px; }
+    }
+
+    /* Sidebar elements */
+    .brand-box {
+      padding: 4px 6px 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .brand-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .brand-box h1 { margin: 0; font-size: 1.25rem; }
+    .brand-sub { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .mini-stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 0.76rem;
+    }
+    .mini-stat strong { display: block; font-size: 0.92rem; color: var(--text); }
+    .mini-stat span { color: var(--text-muted); }
+
+    .nav-list { display: flex; flex-direction: column; gap: 3px; margin-bottom: 14px; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-item:hover { background: var(--bg-soft); color: var(--text); }
+    .nav-item.active {
+      background: var(--bg-card);
+      color: var(--accent);
+      border-color: var(--border);
+      box-shadow: var(--shadow);
+    }
+    .nav-count {
+      font-size: 0.74rem;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .timeline-head {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin: 8px 6px 6px;
+    }
+    .timeline-list {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 2px;
+      margin-bottom: 12px;
+    }
+    .day-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 5px 8px;
+      border-radius: 7px;
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      gap: 6px;
+    }
+    .day-pill:hover { background: var(--bg-soft); color: var(--text); }
+    .day-pill.selected {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(201, 100, 66, 0.35);
+      font-weight: 700;
+    }
+    .day-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+    .day-pill.done .dot { background: var(--green); }
+    .day-pill-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+
+    .sidebar-foot {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Buttons & Badges */
+    .btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--accent); text-decoration: none; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; border-radius: 7px; }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover:not(:disabled) { opacity: 0.92; }
+    .btn-easy { background: var(--green-soft); color: var(--green); border-color: rgba(43, 122, 91, 0.35); }
+    .btn-doc { background: var(--blue-soft); color: var(--blue); border-color: rgba(37, 99, 235, 0.3); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    .domain-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+    .tag-d1 { color: var(--blue); }
+    .tag-d2 { color: var(--green); }
+    .tag-d3 { color: var(--yellow); }
+    .tag-d4 { color: #7C3AED; }
+    [data-theme="dark"] .tag-d4 { color: #C4B5FD; }
+    .tag-d5 { color: #BE185D; }
+    [data-theme="dark"] .tag-d5 { color: #F472B6; }
+    .tag-core { color: var(--accent); }
+    .tag-mock { color: var(--red); }
+
+    /* Cards & Prose */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .step-card.step-done { border-color: rgba(43, 122, 91, 0.45); }
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .step-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.02rem;
+      cursor: pointer;
+    }
+    .step-label input { width: 18px; height: 18px; accent-color: var(--green); cursor: pointer; }
+    .time-chip {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* Study Timer */
+    .timer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+    .timer-clock {
+      font-family: var(--mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 68px;
+    }
+
+    /* Inline lesson reading width */
+    .prose {
+      max-width: 74ch;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+    .prose h1, .prose h2 {
+      font-size: 1.24rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin-top: 22px;
+    }
+    .prose h3 { font-size: 1.06rem; margin-top: 18px; color: var(--accent); }
+    .prose blockquote {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--accent);
+      background: var(--bg-elev);
+      border-radius: 8px;
+    }
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.9rem;
+      background: var(--bg-card);
+    }
+    .prose th, .prose td, table th, table td {
+      border-bottom: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .prose th, table th {
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+
+    details.inline-lesson {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+    details.inline-lesson > summary {
+      cursor: pointer;
+      padding: 11px 14px;
+      font-weight: 700;
+      background: var(--bg-elev);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    details.inline-lesson .inline-lesson-body {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .note-box {
+      width: 100%;
+      min-height: 92px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-family: var(--sans);
+      font-size: 0.94rem;
+      resize: vertical;
+    }
+
+    /* Pills & Filters */
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* Flashcards */
+    .flash-stage {
+      perspective: 1200px;
+      margin: 14px 0 16px;
+    }
+    .flash-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      min-height: 270px;
+      padding: 28px 30px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .flash-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .flash-card.flipped { background: var(--bg-elev); border-color: var(--green); }
+    .flash-face-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .flash-prompt {
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      line-height: 1.45;
+      margin: 18px 0;
+    }
+    .flash-answer {
+      font-size: 1.06rem;
+      line-height: 1.62;
+      margin: 14px 0;
+    }
+    .flash-shortcut {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    /* Exam Trainer */
+    .mastery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .mastery-cell {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--bg-soft);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill { height: 100%; background: var(--accent); transition: width 0.25s; }
+    .q-dots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .q-dot {
+      width: 28px; height: 28px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--bg-elev);
+      color: var(--text-muted); font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .q-dot.current { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .q-dot.answered { border-color: var(--blue); color: var(--blue); }
+    .q-dot.right { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+    .q-dot.wrong { border-color: var(--red); background: rgba(185, 28, 28, 0.12); color: var(--red); }
+    .q-scenario {
+      background: var(--bg-elev);
+      border-left: 3px solid var(--blue);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .opt-btn:hover { border-color: var(--accent); }
+    .opt-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .opt-btn.correct { border-color: var(--green); background: var(--green-soft); }
+    .opt-btn.wrong { border-color: var(--red); background: rgba(185, 28, 28, 0.12); }
+    .exp-box {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+    .hint-box {
+      margin: 10px 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(180, 83, 9, 0.1);
+      border: 1px solid rgba(180, 83, 9, 0.35);
+      font-size: 0.88rem;
+    }
+
+    /* Checklist & Easy Cards */
+    details.easy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    details.easy-card.done { border-color: rgba(43, 122, 91, 0.45); }
+    details.easy-card > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-elev);
+    }
+    details.easy-card > summary::-webkit-details-marker { display: none; }
+    .easy-body { padding: 18px 24px 24px; border-top: 1px solid var(--border); }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .check-row:last-child { border-bottom: none; }
+    .check-row input { margin-top: 5px; width: 17px; height: 17px; accent-color: var(--green); }
+    .check-row.checked span { text-decoration: line-through; color: var(--text-muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 19, 17, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 900px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-body { padding: 24px 28px 40px; overflow-y: auto; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="mobile-bar">
+    <button class="btn btn-sm" id="mobileMenuBtn" type="button">&#9776; Menu &amp; Days</button>
+    <strong style="font-family:var(--serif);">CCA-F Studio</strong>
+    <span class="brand-eyebrow" style="margin:0;" id="mobileCountdown">--d left</span>
+  </div>
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <div class="studio-shell">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand-box">
+        <span class="brand-eyebrow">CCA-F / CCAR-F</span>
+        <h1>Study Studio</h1>
+        <div class="brand-sub" id="countdownVal">-- days to Dec 30</div>
+      </div>
+
+      <div class="mini-stats">
+        <div class="mini-stat"><strong id="daysDoneVal">0 / 30</strong><span>Days Done</span></div>
+        <div class="mini-stat"><strong id="easyDoneVal">0 / 20</strong><span>Easy Lessons</span></div>
+        <div class="mini-stat"><strong id="flashDoneVal">0 / 36</strong><span>Flashcards</span></div>
+        <div class="mini-stat"><strong id="masteredSideVal">0 / 140</strong><span>Qs Mastered</span></div>
+      </div>
+
+      <nav class="nav-list" id="navTabs">
+        <button class="nav-item active" data-tab="tab-days"><span>Today's Workspace</span><span class="nav-count" id="navDayBadge">D1</span></button>
+        <button class="nav-item" data-tab="tab-easy"><span>Easy Lessons</span><span class="nav-count">20</span></button>
+        <button class="nav-item" data-tab="tab-flashcards"><span>Flashcards</span><span class="nav-count">36</span></button>
+        <button class="nav-item" data-tab="tab-quiz"><span>Exam Trainer</span><span class="nav-count">140 Qs</span></button>
+        <button class="nav-item" data-tab="tab-labs"><span>Hands-On Labs</span><span class="nav-count">6</span></button>
+        <button class="nav-item" data-tab="tab-cheat"><span>Cheat Sheet &amp; Checklist</span><span class="nav-count" id="checkCountBadge">0/26</span></button>
+        <button class="nav-item" data-tab="tab-resources"><span>Library &amp; Repos</span><span class="nav-count">52</span></button>
+      </nav>
+
+      <div class="timeline-head">30-Day Roadmap (Click Any Day)</div>
+      <div class="timeline-list" id="sidebarTimeline"></div>
+
+      <div class="sidebar-foot">
+        <button class="btn btn-sm" id="themeBtn" type="button">Theme</button>
+        <button class="btn btn-sm" id="exportBtn" type="button">Export</button>
+        <label class="btn btn-sm" style="cursor:pointer;">
+          Import
+          <input id="importInput" type="file" accept="application/json" class="hidden" />
+        </label>
+      </div>
+    </aside>
+
+    <main class="main-pane">
+      <div class="canvas">
+        <!-- TAB 1: SINGLE-DAY FOCUS WORKSPACE -->
+        <section id="tab-days" class="tab-panel active">
+          <div id="todayWorkspace"></div>
+        </section>
+
+        <!-- TAB 2: EASY LESSONS (20) -->
+        <section id="tab-easy" class="tab-panel">
+          <div class="callout">
+            <strong>20 Plain-English Lessons (100% Exam Coverage):</strong> Read any concept in 2 minutes using the 5-step format (Summary &rarr; Core Difference &rarr; Real-World Analogy &rarr; Practice Table &rarr; Exam Shortcut).
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <div class="pill-group" id="easyFilters">
+              <button class="pill active" data-edomain="all">All 20</button>
+              <button class="pill" data-edomain="core">Core (2)</button>
+              <button class="pill" data-edomain="d1">D1 · 27% (4)</button>
+              <button class="pill" data-edomain="d2">D2 · 18% (4)</button>
+              <button class="pill" data-edomain="d3">D3 · 20% (4)</button>
+              <button class="pill" data-edomain="d4">D4 · 20% (3)</button>
+              <button class="pill" data-edomain="d5">D5 · 15% (3)</button>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm" id="expandAllEasyBtn" type="button">Expand All</button>
+              <button class="btn btn-sm" id="collapseAllEasyBtn" type="button">Collapse All</button>
+            </div>
+          </div>
+          <div id="easyContainer"></div>
+        </section>
+
+        <!-- TAB 3: INTERACTIVE FLIP FLASHCARDS (36) -->
+        <section id="tab-flashcards" class="tab-panel">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div>
+                <h2 style="margin:0;">Day &amp; Week Flashcards</h2>
+                <p style="margin:2px 0 0;font-size:0.86rem;color:var(--text-muted);">Click card or press <code>Space</code> to flip &middot; <code>K</code> = Got It &middot; <code>R</code> = Review Again &middot; <code>&larr;</code>/<code>&rarr;</code> navigate</p>
+              </div>
+              <span class="domain-tag tag-core" id="flashProgressText">0 / 36 Mastered</span>
+            </div>
+            <div class="pill-group" id="flashFilters">
+              <button class="pill active" data-fmode="day" type="button" id="flashTodayPill">Today (Day 1)</button>
+              <button class="pill" data-fmode="w1" type="button">Week 1</button>
+              <button class="pill" data-fmode="w2" type="button">Week 2</button>
+              <button class="pill" data-fmode="w3" type="button">Week 3</button>
+              <button class="pill" data-fmode="w4" type="button">Week 4</button>
+              <button class="pill" data-fmode="all" type="button">All (36)</button>
+              <button class="pill" data-fmode="anti-pattern" type="button">7 Anti-Patterns</button>
+              <button class="pill" data-fmode="distinction" type="button">13 Distinctions</button>
+              <button class="pill" data-fmode="scenario" type="button">6 Scenarios</button>
+              <button class="pill" data-fmode="review" type="button">Needs Review</button>
+            </div>
+          </div>
+          <div id="flashStage"></div>
+        </section>
+
+        <!-- TAB 4: EXAM TRAINER (140 Qs) -->
+        <section id="tab-quiz" class="tab-panel">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <div>
+                <h2 style="margin:0;">140-Question Exam Trainer</h2>
+                <p style="margin:2px 0 0;font-size:0.85rem;color:var(--text-muted);">Keys: <code>1-5</code> / <code>A-E</code> pick &middot; <code>Enter</code> check/next &middot; <code>H</code> shortcut hint &middot; Pass = 72% (Goal = 85%+)</p>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <span id="masteredCountBadge" class="domain-tag tag-core">0 / 140 Mastered</span>
+                <button class="btn btn-sm" id="toggleListViewBtn" type="button">List View</button>
+              </div>
+            </div>
+            <div id="masteryGrid" class="mastery-grid"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:10px;">
+              <div class="pill-group" id="quickLaunchGroup">
+                <button class="pill active" data-preset="baseline5" type="button">5-Q Baseline</button>
+                <button class="pill" data-preset="weakest" type="button">Weakest Domain</button>
+                <button class="pill" data-preset="missed" type="button">Missed (<span id="missedBadgeCount">0</span>)</button>
+                <button class="pill" data-preset="mock30" type="button">30-Q Mock (60m)</button>
+                <button class="pill" data-preset="mock60" type="button">60-Q Weighted (120m)</button>
+                <button class="pill" data-preset="paul60" type="button">60-Q Paullarionov (120m)</button>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                <select id="domainFilter" class="btn btn-sm">
+                  <option value="all">Custom: All 140 Qs</option>
+                  <option value="d1">D1: Agentic Architecture</option>
+                  <option value="d2">D2: Tool Design &amp; MCP</option>
+                  <option value="d3">D3: Claude Code Config</option>
+                  <option value="d4">D4: Prompt Eng &amp; Output</option>
+                  <option value="d5">D5: Context &amp; Reliability</option>
+                  <option value="missed">Missed Questions Only</option>
+                </select>
+                <select id="scenarioFilter" class="btn btn-sm">
+                  <option value="all">All Formats</option>
+                  <option value="support">Scenario: Retail Support</option>
+                  <option value="audit">Scenario: Nightly Audit</option>
+                  <option value="none">Standalone Questions</option>
+                </select>
+                <span id="timerDisplay" class="time-chip hidden">60:00</span>
+                <button class="btn btn-sm btn-primary hidden" id="submitMockBtn" type="button">Submit Timed Exam</button>
+                <button class="btn btn-sm" id="resetQuizBtn" type="button">Reset</button>
+              </div>
+            </div>
+          </div>
+          <div id="mockSummary" class="callout hidden"></div>
+          <div id="quizContainer"></div>
+        </section>
+
+        <!-- TAB 5: HANDS-ON LABS (6) -->
+        <section id="tab-labs" class="tab-panel">
+          <div class="callout">
+            <strong>Zero-API-Cost Hands-On Labs:</strong> Labs A&ndash;E in <code>repos/claude-architect-labs/</code> run with your normal Claude subscription + <code>uv</code> + Python 3.11+. Copy commands in one click or read any Lab README right here.
+          </div>
+          <div class="grid-2" id="labsContainer"></div>
+        </section>
+
+        <!-- TAB 6: CHEAT SHEET & 26-ITEM CHECKLIST -->
+        <section id="tab-cheat" class="tab-panel">
+          <div class="callout">
+            <strong>The Golden Rule:</strong> Programmatic enforcement ALWAYS beats prompt-based guidance. Prompts are probabilistic; hooks, gates, schemas, and hard token stops are deterministic.
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h2>5 Mental Models</h2>
+              <ol>
+                <li><strong>Determinism Test:</strong> Can it fail silently? Use programmatic enforcement.</li>
+                <li><strong>Isolation Principle:</strong> Pass subagents minimum necessary context explicitly.</li>
+                <li><strong>Recovery Question:</strong> Use structured errors, partials, manifests, idempotency.</li>
+                <li><strong>Attention Budget:</strong> Critical facts at the top; split into focused passes.</li>
+                <li><strong>Calibration Check:</strong> Replace model self-confidence with external rules.</li>
+              </ol>
+            </div>
+            <div class="card">
+              <h2>Exam Blueprint &amp; Pacing</h2>
+              <table>
+                <tr><th>Domain</th><th>Weight</th><th>~Qs</th></tr>
+                <tr><td>1. Agentic Architecture &amp; Orchestration</td><td>27%</td><td>~16</td></tr>
+                <tr><td>2. Tool Design &amp; MCP Integration</td><td>18%</td><td>~11</td></tr>
+                <tr><td>3. Claude Code Configuration &amp; Workflows</td><td>20%</td><td>~12</td></tr>
+                <tr><td>4. Prompt Engineering &amp; Structured Output</td><td>20%</td><td>~12</td></tr>
+                <tr><td>5. Context Management &amp; Reliability</td><td>15%</td><td>~9</td></tr>
+              </table>
+              <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:0;">120 min / 60 Qs (4 of 6 scenarios) &rarr; ~25 min per scenario + 15 min final review.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>7 Anti-Patterns (Instant Elimination)</h2>
+            <table>
+              <tr><th>Trap</th><th>Why Wrong</th><th>Winning Fix</th></tr>
+              <tr><td>Few-shot examples for tool ordering</td><td>Ordering is compliance; few-shot is probabilistic</td><td>Hooks, programmatic gates, orchestration</td></tr>
+              <tr><td>Self-reported confidence for escalation</td><td>Poorly calibrated</td><td>Deterministic rules (ambiguity, threshold, irreversibility)</td></tr>
+              <tr><td>Batch API for user-facing blocking flows</td><td>No SLA, up to 24h</td><td>Real-time API with streaming</td></tr>
+              <tr><td>&ldquo;Increase context window&rdquo; for attention</td><td>Lost-in-the-middle persists</td><td>Key facts up front, scratchpads, subagent offloading</td></tr>
+              <tr><td>Returning <code>[]</code> silently on 403/timeout</td><td>Masks failure as valid empty result</td><td>Structured error with <code>isRetryable</code> &amp; partials</td></tr>
+              <tr><td>Loading 18+ tools on one agent</td><td>Selection degrades sharply</td><td>4&ndash;5 scoped tools per subagent</td></tr>
+              <tr><td>Prompt-only JSON formatting</td><td>Probabilistic; syntax errors happen</td><td>Schema enforcement + value validation</td></tr>
+            </table>
+          </div>
+
+          <div class="card">
+            <h2>26-Item Pre-Exam Readiness Checklist</h2>
+            <p style="color:var(--text-muted);font-size:0.9rem;">Check each item honestly as you master it across the 29 days.</p>
+            <div id="checklistContainer"></div>
+          </div>
+        </section>
+
+        <!-- TAB 7: LIBRARY & REPOS -->
+        <section id="tab-resources" class="tab-panel">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+              <div>
+                <h2 style="margin:0;">Built-In Study Library (52 Documents)</h2>
+                <p style="margin:2px 0 0;font-size:0.86rem;color:var(--text-muted);">Click any document below to read it cleanly in the Reader.</p>
+              </div>
+              <input id="librarySearch" type="search" class="btn" style="min-width:230px;font-weight:400;" placeholder="Filter docs (e.g. MCP, Hook, Daron)..." />
+            </div>
+            <div id="libraryList" class="btn-row"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h2>5 Cloned Repositories</h2>
+              <table>
+                <tr><th>Repo</th><th>Best For</th></tr>
+                <tr><td><code>claude-certification-guide/cca-f/</code></td><td>Primary textbook (<code>guide.md</code>), 30 Qs, PDF/EPUB</td></tr>
+                <tr><td><code>repos/claude-architect-labs/</code></td><td>5 subscription-friendly labs + <code>GLOSSARY.md</code></td></tr>
+                <tr><td><code>repos/claude-architect-foundations-study-guide/</code></td><td>50 domain MCQs, Python SDK notes, <code>agentic_loop.py</code></td></tr>
+                <tr><td><code>repos/claude-architect-exam-guide/</code></td><td>Daron Yondem architectural deep dive &amp; pitfalls</td></tr>
+                <tr><td><code>repos/paullarionov-claude-certified-architect/</code></td><td>60-Q scenario exam + Anki flashcards (<code>.apkg</code>)</td></tr>
+              </table>
+            </div>
+            <div class="card">
+              <h2>Official Anthropic &amp; Video Courses</h2>
+              <ul>
+                <li><a href="https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification" target="_blank" rel="noreferrer">Anthropic Partner Academy (Exam Guide &amp; Pearson VUE)</a></li>
+                <li><a href="https://www.youtube.com/watch?v=-shVeIyObJ0" target="_blank" rel="noreferrer">Saurav GenAI YouTube Full Course</a></li>
+                <li><a href="https://anthropic.skilljar.com/claude-with-the-anthropic-api" target="_blank" rel="noreferrer">Building with the Claude API</a> &middot; <a href="https://anthropic.skilljar.com/introduction-to-subagents" target="_blank" rel="noreferrer">Intro to Subagents</a></li>
+                <li><a href="https://anthropic.skilljar.com/introduction-to-model-context-protocol" target="_blank" rel="noreferrer">Intro to MCP</a> &middot; <a href="https://anthropic.skilljar.com/model-context-protocol-advanced-topics" target="_blank" rel="noreferrer">MCP Advanced</a></li>
+                <li><a href="https://anthropic.skilljar.com/claude-code-101" target="_blank" rel="noreferrer">Claude Code 101</a> &middot; <a href="https://anthropic.skilljar.com/claude-code-in-action" target="_blank" rel="noreferrer">Claude Code in Action</a> &middot; <a href="https://anthropic.skilljar.com/introduction-to-agent-skills" target="_blank" rel="noreferrer">Agent Skills</a></li>
+                <li><a href="https://preporato.com/blog/claude-certified-architect-cheat-sheet-2026" target="_blank" rel="noreferrer">Preporato Cheat Sheet</a> &middot; <a href="https://preporato.com/certificates/claude-certified-architect" target="_blank" rel="noreferrer">Preporato Practice Tests</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- READER MODAL -->
+  <div id="readerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div style="display:flex;flex-direction:column;gap:2px;min-width:200px;flex:1;">
+          <strong id="readerTitle" style="font-size:1rem;">Study Document</strong>
+          <code id="readerSource" style="font-size:0.76rem;width:fit-content;"></code>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <select id="readerPicker" class="btn btn-sm" style="max-width:260px;"></select>
+          <button id="closeReaderBtn" class="btn btn-sm btn-primary" type="button">Close (Esc)</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="readerContent" class="prose"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = __PAYLOAD_JSON__;
+    const STORAGE_KEY = "ccaf_study_hub_v1";
+
+    function defaultState() {
+      return {
+        theme: "light",
+        selectedDay: 1,
+        dayTasks: {},
+        dayNotes: {},
+        easyDone: {},
+        flashDone: {},
+        labsDone: {},
+        checklist: {},
+        quizAnswers: {},
+        quizChecked: {},
+        missedIds: {},
+        masteredIds: {},
+        qStats: {},
+        bestScore: null,
+        mockHistory: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return Object.assign(defaultState(), JSON.parse(raw));
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateStats();
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copied \u2713";
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      }).catch(() => {});
+    }
+
+    function codeBlockHtml(cmd) {
+      return `<div class="code-wrap"><button type="button" class="copy-btn" data-copy="${escapeHtml(cmd)}">Copy</button><pre><code>${escapeHtml(cmd)}</code></pre></div>`;
+    }
+
+    function bindCopyButtons(root) {
+      root.querySelectorAll("button[data-copy]").forEach(btn => {
+        btn.addEventListener("click", () => copyText(btn.dataset.copy, btn));
+      });
+    }
+
+    // Theme
+    document.documentElement.setAttribute("data-theme", state.theme || "light");
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      saveState();
+    });
+
+    // Mobile Drawer
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("sidebarOverlay");
+    function closeDrawer() { sidebar.classList.remove("open"); overlay.classList.remove("open"); }
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      sidebar.classList.add("open");
+      overlay.classList.add("open");
+    });
+    overlay.addEventListener("click", closeDrawer);
+
+    // Export / Import
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "ccaf-study-progress.json";
+      a.click();
+    });
+    document.getElementById("importInput").addEventListener("change", (ev) => {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = Object.assign(defaultState(), JSON.parse(reader.result));
+          saveState();
+          renderAll();
+        } catch (err) {
+          alert("Invalid JSON progress file.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Tabs
+    let currentTab = "tab-days";
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === tabId));
+      closeDrawer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.getElementById("navTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".nav-item");
+      if (btn) switchTab(btn.dataset.tab);
+    });
+
+    // Reader Modal
+    const readerModal = document.getElementById("readerModal");
+    const readerPicker = document.getElementById("readerPicker");
+    readerPicker.innerHTML = Object.entries(DATA.docs).map(([id, doc]) =>
+      `<option value="${escapeHtml(id)}">${escapeHtml(doc.title)}</option>`
+    ).join("");
+
+    function openReader(docId) {
+      const doc = DATA.docs[docId] || DATA.docs["guide_day1"];
+      if (!doc) return;
+      document.getElementById("readerTitle").textContent = doc.title;
+      document.getElementById("readerSource").textContent = doc.source;
+      document.getElementById("readerContent").innerHTML = doc.html;
+      readerPicker.value = docId in DATA.docs ? docId : "guide_day1";
+      readerModal.classList.remove("hidden");
+      readerModal.querySelector(".modal-body").scrollTop = 0;
+    }
+    function closeReader() { readerModal.classList.add("hidden"); }
+    document.getElementById("closeReaderBtn").addEventListener("click", closeReader);
+    readerPicker.addEventListener("change", () => openReader(readerPicker.value));
+    readerModal.addEventListener("click", (e) => { if (e.target === readerModal) closeReader(); });
+
+    // Helpers
+    const qById = Object.fromEntries(DATA.quiz.questions.map(q => [q.id, q]));
+    const docLabMap = {
+      "lab_refund_desk_readme": "lab-refund-desk",
+      "lab_refund_desk_exercises": "lab-refund-desk",
+      "lab_research_crew_readme": "lab-research-crew",
+      "lab_research_crew_exercises": "lab-research-crew",
+      "lab_team_repo_readme": "lab-team-repo",
+      "lab_team_repo_exercises": "lab-team-repo",
+      "lab_pr_reviewer_readme": "lab-pr-reviewer",
+      "lab_pr_reviewer_exercises": "lab-pr-reviewer",
+      "lab_invoice_extractor_readme": "lab-invoice-extractor",
+      "lab_invoice_extractor_exercises": "lab-invoice-extractor",
+      "src_agentic_loop": "lab-agentic-loop"
+    };
+    const labById = Object.fromEntries(DATA.labs.map(l => [l.id, l]));
+
+    function isDayComplete(dayNum) {
+      return ["study", "lab", "drill"].every(k => !!state.dayTasks[`d${dayNum}_${k}`]);
+    }
+
+    function updateStats() {
+      const examDate = new Date("2026-12-30T09:00:00");
+      const diffDays = Math.max(0, Math.ceil((examDate - new Date()) / (1000 * 60 * 60 * 24)));
+      const cdText = diffDays === 0 ? "EXAM DAY!" : `${diffDays} days to Dec 30`;
+      document.getElementById("countdownVal").textContent = cdText;
+      document.getElementById("mobileCountdown").textContent = diffDays === 0 ? "EXAM!" : `${diffDays}d left`;
+
+      const daysDone = DATA.days.filter(d => isDayComplete(d.day)).length;
+      document.getElementById("daysDoneVal").textContent = `${daysDone} / ${DATA.days.length}`;
+
+      const easyDone = DATA.easyLessons.filter(l => !!state.easyDone[l.id]).length;
+      document.getElementById("easyDoneVal").textContent = `${easyDone} / ${DATA.easyLessons.length}`;
+
+      const flashDone = DATA.flashcards.filter(c => !!state.flashDone[c.id]).length;
+      document.getElementById("flashDoneVal").textContent = `${flashDone} / ${DATA.flashcards.length}`;
+
+      const mastered = Object.keys(state.masteredIds).filter(id => qById[id]).length;
+      document.getElementById("masteredSideVal").textContent = `${mastered} / ${DATA.quiz.questions.length}`;
+
+      const checksDone = DATA.checklist.filter((_, idx) => !!state.checklist[idx]).length;
+      document.getElementById("checkCountBadge").textContent = `${checksDone}/26`;
+    }
+
+    // Sidebar 30-Day Timeline
+    function renderSidebarTimeline() {
+      const container = document.getElementById("sidebarTimeline");
+      const sel = state.selectedDay || 1;
+      document.getElementById("navDayBadge").textContent = `D${sel}`;
+      document.getElementById("flashTodayPill").textContent = `Today (Day ${sel})`;
+
+      const weeks = [1, 2, 3, 4];
+      const weekTitles = { 1: "Week 1 · Core & D1–D2", 2: "Week 2 · D3–D4", 3: "Week 3 · D5 & Scenarios", 4: "Week 4 · Mocks & Polish" };
+      container.innerHTML = weeks.map(w => {
+        const wDays = DATA.days.filter(d => d.week === w);
+        return `
+          <div style="font-size:0.72rem;color:var(--text-muted);font-weight:700;margin:8px 6px 3px;">${weekTitles[w]}</div>
+          ${wDays.map(d => {
+            const done = isDayComplete(d.day);
+            const active = d.day === sel;
+            return `
+              <button type="button" class="day-pill ${done ? "done" : ""} ${active ? "selected" : ""}" data-selectday="${d.day}">
+                <span class="dot"></span>
+                <span>D${d.day}</span>
+                <span class="day-pill-title">${escapeHtml(d.label)} &middot; ${escapeHtml(d.title)}</span>
+              </button>
+            `;
+          }).join("")}
+        `;
+      }).join("");
+
+      container.querySelectorAll("button[data-selectday]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.selectedDay = Number(btn.dataset.selectday);
+          saveState();
+          switchTab("tab-days");
+          renderSidebarTimeline();
+          renderTodayWorkspace();
+        });
+      });
+    }
+
+    // Study Session Timer
+    let studyTimerSec = 2400;
+    let studyTimerHandle = null;
+    function updateStudyTimerDom() {
+      const el = document.getElementById("studyTimerClock");
+      if (!el) return;
+      const m = String(Math.floor(studyTimerSec / 60)).padStart(2, "0");
+      const s = String(studyTimerSec % 60).padStart(2, "0");
+      el.textContent = `${m}:${s}`;
+    }
+    function toggleStudyTimer() {
+      const btn = document.getElementById("studyTimerToggle");
+      if (studyTimerHandle) {
+        clearInterval(studyTimerHandle);
+        studyTimerHandle = null;
+        if (btn) btn.textContent = "Start Timer";
+      } else {
+        if (btn) btn.textContent = "Pause";
+        studyTimerHandle = setInterval(() => {
+          studyTimerSec = Math.max(0, studyTimerSec - 1);
+          updateStudyTimerDom();
+          if (studyTimerSec === 0) {
+            clearInterval(studyTimerHandle);
+            studyTimerHandle = null;
+            if (btn) btn.textContent = "Done!";
+          }
+        }, 1000);
+      }
+    }
+
+    // TAB 1: Today's Single-Day Workspace
+    function renderTodayWorkspace() {
+      const dayNum = state.selectedDay || 1;
+      const d = DATA.days.find(x => x.day === dayNum) || DATA.days[0];
+      const sKey = `d${d.day}_study`, lKey = `d${d.day}_lab`, rKey = `d${d.day}_drill`;
+      const sDone = !!state.dayTasks[sKey], lDone = !!state.dayTasks[lKey], rDone = !!state.dayTasks[rKey];
+      const dayDone = sDone && lDone && rDone;
+      const noteVal = state.dayNotes[d.day] || "";
+
+      // Inline Easy Lessons (use day's easyDocs or fallback)
+      const inlineIds = (d.easyDocs && d.easyDocs.length) ? d.easyDocs : [{ id: "easy_01", label: "Easy Lesson 1: Golden Rule" }];
+      const inlineHtml = inlineIds.map((ref, idx) => {
+        const doc = DATA.docs[ref.id];
+        if (!doc) return "";
+        return `
+          <details class="inline-lesson" ${idx === 0 ? "open" : ""}>
+            <summary>
+              <span>${escapeHtml(doc.title)}</span>
+              <span style="font-size:0.78rem;color:var(--green);">Read Inline</span>
+            </summary>
+            <div class="inline-lesson-body prose">${doc.html}</div>
+          </details>
+        `;
+      }).join("");
+
+      const studyRefBtns = (d.studyDocs || []).map(x =>
+        `<button type="button" class="btn btn-sm btn-doc" data-opendoc="${escapeHtml(x.id)}">${escapeHtml(x.label)}</button>`
+      ).join("") + (d.studyLinks || []).map(x =>
+        `<a class="btn btn-sm" href="${escapeHtml(x.url)}" target="_blank" rel="noreferrer">${escapeHtml(x.label)} &nearr;</a>`
+      ).join("");
+
+      // Find unique labs referenced on this day
+      const seenLabs = new Set();
+      const dayLabs = [];
+      (d.labDocs || []).forEach(ref => {
+        const lid = docLabMap[ref.id];
+        if (lid && !seenLabs.has(lid) && labById[lid]) {
+          seenLabs.add(lid);
+          dayLabs.push(labById[lid]);
+        }
+      });
+      const labCmdHtml = dayLabs.map(lab => `
+        <div style="margin-top:10px;">
+          <div style="font-size:0.82rem;color:var(--text-muted);font-weight:700;">${escapeHtml(lab.name)} &mdash; <code>${escapeHtml(lab.path)}</code></div>
+          ${codeBlockHtml(lab.commands)}
+        </div>
+      `).join("");
+      const labDocBtns = (d.labDocs || []).map(x =>
+        `<button type="button" class="btn btn-sm btn-doc" data-opendoc="${escapeHtml(x.id)}">${escapeHtml(x.label)}</button>`
+      ).join("");
+
+      const dayFlashCount = DATA.flashcards.filter(c => c.days.includes(d.day) || c.week === d.week).length;
+      const qActBtn = d.quizAction
+        ? `<button type="button" class="btn btn-primary" data-quizact='${escapeHtml(JSON.stringify(d.quizAction))}'>${escapeHtml(d.quizAction.label)} &rarr;</button>`
+        : `<button type="button" class="btn btn-primary" data-quizact='{"preset":"weakest","dayNum":${d.day}}'>Train Weakest Domain &rarr;</button>`;
+
+      const container = document.getElementById("todayWorkspace");
+      container.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <span class="time-chip">Day ${d.day} of 30 &middot; ${escapeHtml(d.label)}</span>
+              <span class="domain-tag tag-${d.domainId}">${escapeHtml(d.domain)}</span>
+              ${dayDone ? `<span class="domain-tag tag-d2">Completed &#10003;</span>` : ""}
+            </div>
+            <h1 style="margin:0;font-size:1.75rem;">${escapeHtml(d.title)}</h1>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-sm" id="prevDayBtn" ${d.day === 1 ? "disabled" : ""}>&larr; Prev Day</button>
+            <button type="button" class="btn btn-sm" id="nextDayBtn" ${d.day === 30 ? "disabled" : ""}>Next Day &rarr;</button>
+          </div>
+        </div>
+
+        <div class="timer-bar">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span class="timer-clock" id="studyTimerClock">40:00</span>
+            <button type="button" class="btn btn-sm btn-primary" id="studyTimerToggle">${studyTimerHandle ? "Pause" : "Start Timer"}</button>
+            <button type="button" class="btn btn-sm" id="studyTimerReset">Reset</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" data-tpreset="2400">40m Study</button>
+            <button type="button" class="btn btn-sm" data-tpreset="3000">50m Lab</button>
+            <button type="button" class="btn btn-sm" data-tpreset="1200">20m Drill</button>
+            <button type="button" class="btn btn-sm" data-tpreset="600">10m Recap</button>
+          </div>
+        </div>
+
+        <div class="step-card ${sDone ? "step-done" : ""}">
+          <div class="step-head">
+            <label class="step-label">
+              <input type="checkbox" data-daytask="${sKey}" ${sDone ? "checked" : ""} />
+              <span>Step 1 &middot; Understand the Concept</span>
+            </label>
+            <span class="time-chip">40 min</span>
+          </div>
+          <p style="margin:0;color:var(--text-muted);">${escapeHtml(d.study)}</p>
+          ${inlineHtml}
+          ${studyRefBtns ? `<div class="btn-row">${studyRefBtns}</div>` : ""}
+        </div>
+
+        <div class="step-card ${lDone ? "step-done" : ""}">
+          <div class="step-head">
+            <label class="step-label">
+              <input type="checkbox" data-daytask="${lKey}" ${lDone ? "checked" : ""} />
+              <span>Step 2 &middot; Build &amp; Break Hands-On</span>
+            </label>
+            <span class="time-chip">50 min</span>
+          </div>
+          <p style="margin:0;color:var(--text-muted);">${escapeHtml(d.lab)}</p>
+          ${labCmdHtml}
+          ${labDocBtns ? `<div class="btn-row">${labDocBtns}</div>` : ""}
+        </div>
+
+        <div class="step-card ${rDone ? "step-done" : ""}">
+          <div class="step-head">
+            <label class="step-label">
+              <input type="checkbox" data-daytask="${rKey}" ${rDone ? "checked" : ""} />
+              <span>Step 3 &middot; Flashcards &amp; Active Recall Drill</span>
+            </label>
+            <span class="time-chip">20 min</span>
+          </div>
+          <p style="margin:0;color:var(--text-muted);">${escapeHtml(d.drill)}</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-easy" id="openTodayFlashBtn">Flip Day ${d.day} Flashcards (${dayFlashCount})</button>
+            ${qActBtn}
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <div class="step-label"><span>Step 4 &middot; Lock It In (Mistake Log &amp; Recap)</span></div>
+            <span class="time-chip">10 min</span>
+          </div>
+          <textarea class="note-box" data-daynote="${d.day}" placeholder="${escapeHtml(d.prompt)}">${escapeHtml(noteVal)}</textarea>
+          <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+            <button type="button" class="btn btn-primary" id="completeDayNextBtn">
+              ${d.day < 30 ? `Complete Day ${d.day} &amp; Move to Day ${d.day + 1} &rarr;` : `Complete Day 30 &mdash; Ready for Exam!`}
+            </button>
+          </div>
+        </div>
+      `;
+
+      updateStudyTimerDom();
+      bindCopyButtons(container);
+
+      document.getElementById("prevDayBtn").addEventListener("click", () => {
+        if (d.day > 1) { state.selectedDay = d.day - 1; saveState(); renderSidebarTimeline(); renderTodayWorkspace(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      });
+      document.getElementById("nextDayBtn").addEventListener("click", () => {
+        if (d.day < 30) { state.selectedDay = d.day + 1; saveState(); renderSidebarTimeline(); renderTodayWorkspace(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      });
+      document.getElementById("studyTimerToggle").addEventListener("click", toggleStudyTimer);
+      document.getElementById("studyTimerReset").addEventListener("click", () => {
+        if (studyTimerHandle) { clearInterval(studyTimerHandle); studyTimerHandle = null; }
+        studyTimerSec = 2400;
+        renderTodayWorkspace();
+      });
+      container.querySelectorAll("button[data-tpreset]").forEach(b => {
+        b.addEventListener("click", () => {
+          if (studyTimerHandle) { clearInterval(studyTimerHandle); studyTimerHandle = null; }
+          studyTimerSec = Number(b.dataset.tpreset);
+          renderTodayWorkspace();
+        });
+      });
+
+      container.querySelectorAll("input[data-daytask]").forEach(inp => {
+        inp.addEventListener("change", () => {
+          state.dayTasks[inp.dataset.daytask] = inp.checked;
+          saveState();
+          renderSidebarTimeline();
+          renderTodayWorkspace();
+        });
+      });
+      container.querySelector("textarea[data-daynote]").addEventListener("input", (e) => {
+        state.dayNotes[e.target.dataset.daynote] = e.target.value;
+        saveState();
+      });
+      container.querySelectorAll("button[data-opendoc]").forEach(btn => {
+        btn.addEventListener("click", () => openReader(btn.dataset.opendoc));
+      });
+      container.querySelectorAll("button[data-quizact]").forEach(btn => {
+        btn.addEventListener("click", () => openQuizWith(JSON.parse(btn.dataset.quizact)));
+      });
+      document.getElementById("openTodayFlashBtn").addEventListener("click", () => {
+        activeFlashMode = "day";
+        flashIndex = 0;
+        flashFlipped = false;
+        switchTab("tab-flashcards");
+        renderFlashcards();
+      });
+      document.getElementById("completeDayNextBtn").addEventListener("click", () => {
+        state.dayTasks[sKey] = true;
+        state.dayTasks[lKey] = true;
+        state.dayTasks[rKey] = true;
+        if (d.day < 30) state.selectedDay = d.day + 1;
+        saveState();
+        renderSidebarTimeline();
+        renderTodayWorkspace();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    // TAB 2: Easy Lessons (20)
+    let activeEasyDomain = "all";
+    document.getElementById("easyFilters").addEventListener("click", (e) => {
+      const pill = e.target.closest(".pill");
+      if (!pill) return;
+      activeEasyDomain = pill.dataset.edomain;
+      document.querySelectorAll("#easyFilters .pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      renderEasyLessons();
+    });
+    document.getElementById("expandAllEasyBtn").addEventListener("click", () => {
+      document.querySelectorAll("#easyContainer details.easy-card").forEach(d => d.open = true);
+    });
+    document.getElementById("collapseAllEasyBtn").addEventListener("click", () => {
+      document.querySelectorAll("#easyContainer details.easy-card").forEach(d => d.open = false);
+    });
+
+    function renderEasyLessons() {
+      const container = document.getElementById("easyContainer");
+      const items = DATA.easyLessons.filter(l => activeEasyDomain === "all" || l.domain === activeEasyDomain);
+      container.innerHTML = items.map((l, i) => {
+        const done = !!state.easyDone[l.id];
+        return `
+          <details class="easy-card ${done ? "done" : ""}" ${i === 0 ? "open" : ""}>
+            <summary>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span class="time-chip">Lesson ${l.num}</span>
+                <span class="domain-tag tag-${l.domain}">${escapeHtml(l.badge)}</span>
+                <strong>${escapeHtml(l.title)}</strong>
+              </div>
+              <label style="display:flex;align-items:center;gap:6px;font-size:0.84rem;font-weight:700;cursor:pointer;" onclick="event.stopPropagation()">
+                <input type="checkbox" data-easydone="${escapeHtml(l.id)}" ${done ? "checked" : ""} style="width:16px;height:16px;accent-color:var(--green);" />
+                Understood
+              </label>
+            </summary>
+            <div class="easy-body prose">${l.html}</div>
+          </details>
+        `;
+      }).join("");
+      container.querySelectorAll("input[data-easydone]").forEach(inp => {
+        inp.addEventListener("change", () => {
+          state.easyDone[inp.dataset.easydone] = inp.checked;
+          saveState();
+          renderEasyLessons();
+        });
+      });
+    }
+
+    // TAB 3: Interactive Flashcards (36)
+    let activeFlashMode = "day";
+    let flashDeck = [];
+    let flashIndex = 0;
+    let flashFlipped = false;
+
+    function buildFlashDeck() {
+      const selDay = state.selectedDay || 1;
+      const dayObj = DATA.days.find(d => d.day === selDay) || DATA.days[0];
+      const all = DATA.flashcards;
+      if (activeFlashMode === "day") {
+        const exact = all.filter(c => c.days.includes(selDay));
+        return exact.length >= 4 ? exact : all.filter(c => c.week === dayObj.week);
+      }
+      if (activeFlashMode === "w1") return all.filter(c => c.week === 1 || c.days.some(d => d >= 1 && d <= 7));
+      if (activeFlashMode === "w2") return all.filter(c => c.week === 2 || c.days.some(d => d >= 8 && d <= 14));
+      if (activeFlashMode === "w3") return all.filter(c => c.week === 3 || c.days.some(d => d >= 15 && d <= 21));
+      if (activeFlashMode === "w4") return all.filter(c => c.week === 4 || c.days.some(d => d >= 22 && d <= 30));
+      if (activeFlashMode === "review") return all.filter(c => !state.flashDone[c.id]);
+      if (["anti-pattern", "distinction", "scenario"].includes(activeFlashMode)) {
+        return all.filter(c => c.category === activeFlashMode);
+      }
+      return [...all];
+    }
+
+    document.getElementById("flashFilters").addEventListener("click", (e) => {
+      const pill = e.target.closest(".pill");
+      if (!pill) return;
+      activeFlashMode = pill.dataset.fmode;
+      flashIndex = 0;
+      flashFlipped = false;
+      renderFlashcards();
+    });
+
+    function renderFlashcards() {
+      document.querySelectorAll("#flashFilters .pill").forEach(p =>
+        p.classList.toggle("active", p.dataset.fmode === activeFlashMode)
+      );
+      const totalGot = DATA.flashcards.filter(c => !!state.flashDone[c.id]).length;
+      document.getElementById("flashProgressText").textContent = `${totalGot} / ${DATA.flashcards.length} Got It`;
+
+      flashDeck = buildFlashDeck();
+      const stage = document.getElementById("flashStage");
+      if (flashDeck.length === 0) {
+        stage.innerHTML = `<div class="card"><strong>All flashcards in this filter are marked "Got It"!</strong> Pick another week or "All (36)" to keep drilling.</div>`;
+        return;
+      }
+      flashIndex = Math.max(0, Math.min(flashIndex, flashDeck.length - 1));
+      const c = flashDeck[flashIndex];
+      const isGot = !!state.flashDone[c.id];
+
+      stage.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:0.86rem;color:var(--text-muted);font-weight:700;">Card ${flashIndex + 1} of ${flashDeck.length} &middot; Week ${c.week} &middot; ${escapeHtml(c.category.toUpperCase())}</span>
+          <span class="domain-tag tag-${c.domain}">${isGot ? "Mastered &#10003;" : "Needs Review"}</span>
+        </div>
+        <div class="flash-stage">
+          <div class="flash-card ${flashFlipped ? "flipped" : ""}" id="flashCardBody">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="flash-face-label">${flashFlipped ? "Answer &amp; Exam Rule" : "Prompt (Click or Press Space to Flip)"}</span>
+              <span class="time-chip">Days ${c.days.join(", ")}</span>
+            </div>
+            ${flashFlipped
+              ? `<div class="flash-answer">${escapeHtml(c.back)}</div><div class="flash-shortcut"><strong>Exam Shortcut:</strong> ${escapeHtml(c.shortcut)}</div>`
+              : `<div class="flash-prompt">${escapeHtml(c.front)}</div><div style="font-size:0.84rem;color:var(--text-muted);">Recall the answer mentally before flipping.</div>`
+            }
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn" id="flashPrevBtn" ${flashIndex === 0 ? "disabled" : ""}>&larr; Prev</button>
+            <button type="button" class="btn" id="flashNextBtn" ${flashIndex >= flashDeck.length - 1 ? "disabled" : ""}>Next &rarr;</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn" id="flashReviewBtn">Review Again (R)</button>
+            <button type="button" class="btn btn-easy" id="flashGotBtn">Got It &#10003; (K)</button>
+            <button type="button" class="btn" id="flashShuffleBtn">Shuffle</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("flashCardBody").addEventListener("click", () => {
+        flashFlipped = !flashFlipped;
+        renderFlashcards();
+      });
+      document.getElementById("flashPrevBtn").addEventListener("click", () => {
+        if (flashIndex > 0) { flashIndex -= 1; flashFlipped = false; renderFlashcards(); }
+      });
+      document.getElementById("flashNextBtn").addEventListener("click", () => {
+        if (flashIndex < flashDeck.length - 1) { flashIndex += 1; flashFlipped = false; renderFlashcards(); }
+      });
+      document.getElementById("flashGotBtn").addEventListener("click", () => {
+        state.flashDone[c.id] = true;
+        saveState();
+        if (flashIndex < flashDeck.length - 1) flashIndex += 1;
+        flashFlipped = false;
+        renderFlashcards();
+      });
+      document.getElementById("flashReviewBtn").addEventListener("click", () => {
+        delete state.flashDone[c.id];
+        saveState();
+        if (flashIndex < flashDeck.length - 1) flashIndex += 1;
+        flashFlipped = false;
+        renderFlashcards();
+      });
+      document.getElementById("flashShuffleBtn").addEventListener("click", () => {
+        flashIndex = Math.floor(Math.random() * flashDeck.length);
+        flashFlipped = false;
+        renderFlashcards();
+      });
+    }
+
+    // TAB 4: 140-Q Exam Trainer
+    let quizMode = "drill";
+    let listView = false;
+    let activePreset = "baseline5";
+    let activeDayNum = null;
+    let sessionTitle = "5-Question Baseline (1 per Domain)";
+    let activeQueue = [];
+    let currentCursor = 0;
+    let showHint = false;
+    let showScorecard = false;
+    let timerSeconds = 3600;
+    let timerHandle = null;
+
+    const scenarioById = Object.fromEntries((DATA.quiz.scenarios || []).map(s => [s.id, s]));
+    const domainNameById = Object.fromEntries((DATA.quiz.domains || []).map(d => [d.id, `${d.name} (${d.weight}%)`]));
+
+    function stopTimer() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } }
+    function startTimer(seconds) {
+      stopTimer();
+      timerSeconds = seconds;
+      const disp = document.getElementById("timerDisplay");
+      const updateDisp = () => {
+        const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+        const s = String(timerSeconds % 60).padStart(2, "0");
+        disp.textContent = `${m}:${s}`;
+      };
+      updateDisp();
+      timerHandle = setInterval(() => {
+        timerSeconds = Math.max(0, timerSeconds - 1);
+        updateDisp();
+        if (timerSeconds === 0) { stopTimer(); submitMock(); }
+      }, 1000);
+    }
+
+    function isCorrectAnswer(q, selectedArr) {
+      const expected = [...q.answer].sort().join(",");
+      const actual = [...(selectedArr || [])].sort().join(",");
+      return expected === actual;
+    }
+
+    function computeDomainStats() {
+      const stats = {};
+      ["d1", "d2", "d3", "d4", "d5"].forEach(d => { stats[d] = { total: 0, mastered: 0, attempts: 0, right: 0 }; });
+      DATA.quiz.questions.forEach(q => {
+        const st = stats[q.domain];
+        if (!st) return;
+        st.total += 1;
+        if (state.masteredIds[q.id]) st.mastered += 1;
+        const qs = state.qStats[q.id];
+        if (qs) { st.attempts += qs.attempts || 0; st.right += qs.right || 0; }
+      });
+      return stats;
+    }
+
+    function pickWeakestDomain() {
+      const stats = computeDomainStats();
+      return ["d1", "d3", "d4", "d2", "d5"].sort((a, b) => {
+        const sa = stats[a], sb = stats[b];
+        const accA = sa.attempts ? sa.right / sa.attempts : (sa.mastered / sa.total);
+        const accB = sb.attempts ? sb.right / sb.attempts : (sb.mastered / sb.total);
+        return accA - accB;
+      })[0];
+    }
+
+    function renderMasteryStrip() {
+      const stats = computeDomainStats();
+      const totalMastered = Object.keys(state.masteredIds).filter(id => qById[id]).length;
+      const missedCount = Object.keys(state.missedIds).filter(id => qById[id]).length;
+      document.getElementById("masteredCountBadge").textContent = `${totalMastered} / ${DATA.quiz.questions.length} Mastered`;
+      document.getElementById("missedBadgeCount").textContent = String(missedCount);
+
+      const grid = document.getElementById("masteryGrid");
+      const shortNames = { d1: "D1 · Architecture (27%)", d2: "D2 · Tools & MCP (18%)", d3: "D3 · Claude Code (20%)", d4: "D4 · Prompts & JSON (20%)", d5: "D5 · Context & Rel (15%)" };
+      grid.innerHTML = ["d1", "d2", "d3", "d4", "d5"].map(d => {
+        const s = stats[d];
+        const pct = s.attempts ? Math.round((s.right / s.attempts) * 100) : Math.round((s.mastered / s.total) * 100);
+        const color = s.attempts === 0 ? "var(--blue)" : pct >= 80 ? "var(--green)" : pct >= 60 ? "var(--yellow)" : "var(--red)";
+        return `
+          <div class="mastery-cell">
+            <div style="font-size:0.74rem;color:var(--text-muted);font-weight:700;">${shortNames[d]}</div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:3px;">
+              <strong style="font-size:0.98rem;color:${color};">${s.attempts ? `${pct}% acc` : "Not started"}</strong>
+              <span style="font-size:0.75rem;color:var(--text-muted);">${s.mastered}/${s.total}</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${(s.mastered / s.total) * 100}%;background:${color};"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function buildPresetQueue(preset) {
+      const qs = DATA.quiz.questions;
+      const byDom = d => qs.filter(q => q.domain === d).map(q => q.id);
+      if (preset === "baseline5") { sessionTitle = "Day 1 Diagnostic Baseline (5 Qs: 1 per Domain)"; return ["d1", "d2", "d3", "d4", "d5"].map(d => byDom(d)[0]).filter(Boolean); }
+      if (preset === "d1_set1") { sessionTitle = "Domain 1 Drill — Set 1 (5 Qs)"; return byDom("d1").slice(0, 5); }
+      if (preset === "d1_set2") { sessionTitle = "Domain 1 Drill — Set 2 (5 Qs)"; return byDom("d1").slice(5, 10); }
+      if (preset === "d2_set1") { sessionTitle = "Domain 2 Drill — Set 1 (5 Qs)"; return byDom("d2").slice(0, 5); }
+      if (preset === "d2_set2") { sessionTitle = "Domain 2 Drill — Set 2 (5 Qs)"; return byDom("d2").slice(5, 10); }
+      if (preset === "w1_check") { sessionTitle = "Week 1 Checkpoint (10 Qs: D1 + D2)"; return [...byDom("d1").slice(10, 15), ...byDom("d2").slice(10, 15)]; }
+      if (preset === "d3_set1") { sessionTitle = "Domain 3 Drill — Set 1 (5 Qs)"; return byDom("d3").slice(0, 5); }
+      if (preset === "d3_set2") { sessionTitle = "Domain 3 Drill — Set 2 (5 Qs)"; return byDom("d3").slice(5, 10); }
+      if (preset === "d3_set3") { sessionTitle = "Domain 3 Drill — Set 3 (6 Qs)"; return byDom("d3").slice(10, 16); }
+      if (preset === "d3_all") { sessionTitle = "Domain 3 Full Sweep"; return byDom("d3"); }
+      if (preset === "d4_set1") { sessionTitle = "Domain 4 Drill — Set 1 (5 Qs)"; return byDom("d4").slice(0, 5); }
+      if (preset === "d4_set2") { sessionTitle = "Domain 4 Drill — Set 2 (5 Qs)"; return byDom("d4").slice(5, 10); }
+      if (preset === "w2_check") { sessionTitle = "Week 2 Checkpoint (10 Qs: D3 + D4)"; return [...byDom("d3").slice(0, 5), ...byDom("d4").slice(10, 15)]; }
+      if (preset === "d5_set1") { sessionTitle = "Domain 5 Drill — Set 1 (5 Qs)"; return byDom("d5").slice(0, 5); }
+      if (preset === "d5_set2") { sessionTitle = "Domain 5 Drill — Set 2 (5 Qs)"; return byDom("d5").slice(5, 10); }
+      if (preset === "d5_all") { sessionTitle = "Domain 5 Full Sweep"; return byDom("d5"); }
+      if (preset === "support") { sessionTitle = "Scenario Drill: Customer Support Agent"; return qs.filter(q => q.scenario === "support").map(q => q.id); }
+      if (preset === "audit") { sessionTitle = "Scenario Drill: Nightly Multi-Repo Audit"; return qs.filter(q => q.scenario === "audit").map(q => q.id); }
+      if (preset === "standalone_mix") { sessionTitle = "10-Question Mixed Standalone Drill"; return ["d1", "d2", "d3", "d4", "d5"].flatMap(d => byDom(d).slice(-2)); }
+      if (preset === "multi_select") {
+        sessionTitle = "Multi-Select & Hard Scenario Questions";
+        return [...qs.filter(q => q.answer.length > 1).map(q => q.id), ...byDom("d1").slice(-2), ...byDom("d4").slice(-2)];
+      }
+      if (preset === "missed") { sessionTitle = "Missed Questions Spaced-Repetition Queue"; return qs.filter(q => !!state.missedIds[q.id]).map(q => q.id); }
+      if (preset === "weakest") {
+        const weak = pickWeakestDomain();
+        sessionTitle = `Weakest Domain Focus: ${domainNameById[weak] || weak.toUpperCase()} (10 Qs)`;
+        const pool = byDom(weak);
+        const unmastered = pool.filter(id => !state.masteredIds[id]);
+        return (unmastered.length >= 5 ? unmastered : pool).slice(0, 10);
+      }
+      if (preset === "mock30") { sessionTitle = "30-Question Timed Mock (60 Minutes)"; return qs.filter(q => q.id.startsWith("prep_")).map(q => q.id); }
+      if (preset === "mock60") {
+        sessionTitle = "60-Question Weighted Exam Simulation (120 Minutes)";
+        return [...byDom("d1").slice(0, 16), ...byDom("d2").slice(0, 11), ...byDom("d3").slice(0, 12), ...byDom("d4").slice(0, 12), ...byDom("d5").slice(0, 9)];
+      }
+      if (preset === "paul60") { sessionTitle = "Paullarionov 60-Question Scenario Exam (120 Minutes)"; return qs.filter(q => q.id.startsWith("paul_")).map(q => q.id); }
+      return qs.map(q => q.id);
+    }
+
+    function launchPreset(preset, dayNum = null) {
+      activePreset = preset;
+      activeDayNum = dayNum;
+      showHint = false;
+      showScorecard = false;
+      currentCursor = 0;
+      document.querySelectorAll("#quickLaunchGroup .pill").forEach(p => p.classList.toggle("active", p.dataset.preset === preset));
+      activeQueue = buildPresetQueue(preset);
+      const isMock = preset === "mock30" || preset === "mock60" || preset === "paul60";
+      quizMode = isMock ? "mock" : "drill";
+      activeQueue.forEach(id => { delete state.quizAnswers[id]; delete state.quizChecked[id]; });
+      saveState();
+      if (isMock) {
+        document.getElementById("timerDisplay").classList.remove("hidden");
+        document.getElementById("submitMockBtn").classList.remove("hidden");
+        document.getElementById("mockSummary").classList.add("hidden");
+        startTimer(preset === "mock30" ? 3600 : 7200);
+      } else {
+        stopTimer();
+        document.getElementById("timerDisplay").classList.add("hidden");
+        document.getElementById("submitMockBtn").classList.add("hidden");
+        document.getElementById("mockSummary").classList.add("hidden");
+      }
+      renderQuiz();
+    }
+
+    function applyCustomFilters() {
+      stopTimer();
+      quizMode = "drill";
+      activePreset = "custom";
+      activeDayNum = null;
+      showHint = false;
+      showScorecard = false;
+      currentCursor = 0;
+      document.querySelectorAll("#quickLaunchGroup .pill").forEach(p => p.classList.remove("active"));
+      document.getElementById("timerDisplay").classList.add("hidden");
+      document.getElementById("submitMockBtn").classList.add("hidden");
+      document.getElementById("mockSummary").classList.add("hidden");
+      const dFilter = document.getElementById("domainFilter").value;
+      const sFilter = document.getElementById("scenarioFilter").value;
+      activeQueue = DATA.quiz.questions.filter(q => {
+        if (dFilter === "missed" && !state.missedIds[q.id]) return false;
+        if (dFilter !== "all" && dFilter !== "missed" && q.domain !== dFilter) return false;
+        if (sFilter === "none" && q.scenario) return false;
+        if (sFilter !== "all" && sFilter !== "none" && q.scenario !== sFilter) return false;
+        return true;
+      }).map(q => q.id);
+      sessionTitle = `Custom Filter (${activeQueue.length} Qs)`;
+      renderQuiz();
+    }
+
+    function openQuizWith(act) {
+      switchTab("tab-quiz");
+      listView = false;
+      document.getElementById("toggleListViewBtn").textContent = "List View";
+      launchPreset(act.preset || "baseline5", act.dayNum || null);
+    }
+
+    document.getElementById("quickLaunchGroup").addEventListener("click", (e) => {
+      const pill = e.target.closest(".pill");
+      if (pill) launchPreset(pill.dataset.preset, null);
+    });
+    document.getElementById("domainFilter").addEventListener("change", applyCustomFilters);
+    document.getElementById("scenarioFilter").addEventListener("change", applyCustomFilters);
+    document.getElementById("toggleListViewBtn").addEventListener("click", () => {
+      listView = !listView;
+      document.getElementById("toggleListViewBtn").textContent = listView ? "Focus Mode (1 Q)" : "List View";
+      renderQuiz();
+    });
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+      if (activePreset === "custom") applyCustomFilters();
+      else launchPreset(activePreset, activeDayNum);
+    });
+
+    function recordAttempt(q, ok) {
+      state.qStats[q.id] = state.qStats[q.id] || { attempts: 0, right: 0 };
+      state.qStats[q.id].attempts += 1;
+      if (ok) {
+        state.qStats[q.id].right += 1;
+        state.masteredIds[q.id] = true;
+        delete state.missedIds[q.id];
+      } else {
+        state.missedIds[q.id] = true;
+        delete state.masteredIds[q.id];
+      }
+    }
+
+    function submitMock() {
+      stopTimer();
+      let totalCorrect = 0;
+      const byDomain = {};
+      activeQueue.forEach(id => {
+        const q = qById[id];
+        const ok = isCorrectAnswer(q, state.quizAnswers[id] || []);
+        state.quizChecked[id] = true;
+        recordAttempt(q, ok);
+        if (ok) totalCorrect += 1;
+        byDomain[q.domain] = byDomain[q.domain] || { right: 0, total: 0 };
+        byDomain[q.domain].total += 1;
+        if (ok) byDomain[q.domain].right += 1;
+      });
+      const pct = activeQueue.length ? Math.round((totalCorrect / activeQueue.length) * 100) : 0;
+      if (state.bestScore === null || pct > state.bestScore) state.bestScore = pct;
+      showScorecard = true;
+      saveState();
+
+      const summary = document.getElementById("mockSummary");
+      const breakdown = Object.entries(byDomain).map(([d, v]) =>
+        `<span><strong>${escapeHtml(d.toUpperCase())}:</strong> ${v.right}/${v.total} (${Math.round((v.right / v.total) * 100)}%)</span>`
+      ).join(" &middot; ");
+      summary.innerHTML = `
+        <strong>Exam Result: ${totalCorrect} / ${activeQueue.length} (${pct}%)</strong> &mdash; ${pct >= 72 ? "PASS BAR CLEARED (safe goal 85%+)" : "Below 72% pass bar — review missed questions below"}<br/>
+        <span style="font-size:0.86rem;">${breakdown}</span>
+      `;
+      summary.classList.remove("hidden");
+      renderQuiz();
+    }
+    document.getElementById("submitMockBtn").addEventListener("click", submitMock);
+
+    function toggleOption(q, key) {
+      if (state.quizChecked[q.id]) return;
+      const maxPick = q.answer.length;
+      let cur = state.quizAnswers[q.id] ? [...state.quizAnswers[q.id]] : [];
+      if (maxPick === 1) cur = [key];
+      else {
+        if (cur.includes(key)) cur = cur.filter(x => x !== key);
+        else if (cur.length < maxPick) cur.push(key);
+      }
+      state.quizAnswers[q.id] = cur;
+      saveState();
+      renderQuiz();
+    }
+
+    function checkQuestion(q) {
+      const sel = state.quizAnswers[q.id] || [];
+      if (sel.length === 0 || state.quizChecked[q.id]) return;
+      state.quizChecked[q.id] = true;
+      recordAttempt(q, isCorrectAnswer(q, sel));
+      saveState();
+      renderQuiz();
+    }
+
+    function renderQuestionCard(q, numLabel) {
+      const selected = state.quizAnswers[q.id] || [];
+      const checked = !!state.quizChecked[q.id];
+      const multi = q.answer.length > 1;
+      const scen = q.scenario ? scenarioById[q.scenario] : null;
+      const ok = checked ? isCorrectAnswer(q, selected) : false;
+
+      return `
+        <div class="card q-card" data-qid="${q.id}">
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <span class="domain-tag tag-${q.domain}">${escapeHtml(numLabel)} &middot; ${escapeHtml(domainNameById[q.domain] || q.domain)}</span>
+            <span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;">
+              ${escapeHtml(q.source)} &middot; ${multi ? `Select ${q.answer.length}` : "Select 1"}
+            </span>
+          </div>
+          ${scen ? `<div class="q-scenario"><strong>Scenario: ${escapeHtml(scen.title)}</strong><br/>${escapeHtml(scen.text)}</div>` : ""}
+          <p style="font-weight:600;margin-top:0;font-size:1.05rem;">${escapeHtml(q.stem)}</p>
+          ${q.code ? `<div class="code-wrap"><pre><code>${escapeHtml(q.code)}</code></pre></div>` : ""}
+          ${!checked && !listView ? `
+            <div style="margin-bottom:10px;">
+              <button type="button" class="btn btn-sm" id="toggleHintBtn">${showHint ? "Hide Exam Shortcut" : "Need a nudge? Show Exam Shortcut (H)"}</button>
+              ${showHint ? `<div class="hint-box"><strong>Exam Shortcut:</strong> ${escapeHtml(q.shortcutHint || "")}</div>` : ""}
+            </div>
+          ` : ""}
+          <div style="margin-top:10px;">
+            ${Object.entries(q.options).map(([key, text]) => {
+              const isSel = selected.includes(key);
+              const isAns = q.answer.includes(key);
+              let cls = "opt-btn";
+              if (checked) {
+                if (isAns) cls += " correct";
+                else if (isSel) cls += " wrong";
+              } else if (isSel) { cls += " selected"; }
+              return `<button type="button" class="${cls}" data-opt="${key}"><strong>${key.toUpperCase()})</strong><span>${escapeHtml(text)}</span></button>`;
+            }).join("")}
+          </div>
+          ${quizMode === "drill" && !checked ? `<button type="button" class="btn btn-primary" data-check="${q.id}" ${selected.length === 0 ? "disabled" : ""}>Check Answer (Enter)</button>` : ""}
+          ${checked ? `
+            <div class="exp-box">
+              <strong style="color:${ok ? "var(--green)" : "var(--red)"}">${ok ? "Correct!" : `Incorrect (Answer: ${q.answer.map(x => x.toUpperCase()).join(", ")})`}</strong>
+              <p style="margin:6px 0 10px;">${escapeHtml(q.explanation)}</p>
+              <button type="button" class="btn btn-sm btn-easy" data-opendoc="${escapeHtml(q.easyLessonId || "easy_01")}">Review Related Easy Lesson</button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function bindQuestionCardEvents(container) {
+      container.querySelectorAll(".q-card").forEach(card => {
+        const q = qById[card.dataset.qid];
+        card.querySelectorAll("button[data-opt]").forEach(btn => btn.addEventListener("click", () => toggleOption(q, btn.dataset.opt)));
+        const chkBtn = card.querySelector("button[data-check]");
+        if (chkBtn) chkBtn.addEventListener("click", () => checkQuestion(q));
+      });
+      container.querySelectorAll("button[data-opendoc]").forEach(btn => btn.addEventListener("click", () => openReader(btn.dataset.opendoc)));
+      const hintBtn = container.querySelector("#toggleHintBtn");
+      if (hintBtn) hintBtn.addEventListener("click", () => { showHint = !showHint; renderQuiz(); });
+    }
+
+    function renderScorecardBlock() {
+      const total = activeQueue.length;
+      let right = 0;
+      const byDom = {};
+      const missedHere = [];
+      activeQueue.forEach(id => {
+        const q = qById[id];
+        const ok = isCorrectAnswer(q, state.quizAnswers[id] || []);
+        if (ok) right += 1; else missedHere.push(id);
+        byDom[q.domain] = byDom[q.domain] || { right: 0, total: 0 };
+        byDom[q.domain].total += 1;
+        if (ok) byDom[q.domain].right += 1;
+      });
+      const pct = total ? Math.round((right / total) * 100) : 0;
+      const bdHtml = Object.entries(byDom).map(([d, v]) =>
+        `<span class="domain-tag tag-${d}">${d.toUpperCase()}: ${v.right}/${v.total} (${Math.round((v.right / v.total) * 100)}%)</span>`
+      ).join(" ");
+
+      return `
+        <div class="card" style="border-color:${pct >= 72 ? "var(--green)" : "var(--yellow)"};">
+          <h2 style="margin-top:0;">Session Scorecard: ${right} / ${total} (${pct}%)</h2>
+          <p style="margin:4px 0 12px;color:var(--text-muted);">
+            ${pct >= 85 ? "Exam-ready score! Keep going." : pct >= 72 ? "Passed the 72% bar — aim for 85%+ by reviewing missed items." : "Below 72% — review the related Easy Lessons on your misses and retry now."}
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">${bdHtml}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            ${missedHere.length ? `<button type="button" class="btn btn-primary" id="retryMissedHereBtn">Retry ${missedHere.length} Missed From This Drill</button>` : ""}
+            ${activeDayNum ? `<button type="button" class="btn btn-easy" id="markDayDrillDoneBtn">Mark Day ${activeDayNum} Drill Complete &#10003;</button>` : ""}
+            <button type="button" class="btn" id="reviewQuestionsBackBtn">Review Questions</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      renderMasteryStrip();
+      const container = document.getElementById("quizContainer");
+      if (activeQueue.length === 0) {
+        container.innerHTML = `<div class="card"><strong>Zero questions in this queue!</strong> Great job — try <strong>Weakest Domain</strong> or <strong>60-Q Weighted</strong> above.</div>`;
+        return;
+      }
+      if (listView) {
+        container.innerHTML = activeQueue.map((id, i) => renderQuestionCard(qById[id], `Q${i + 1} of ${activeQueue.length}`)).join("");
+        bindQuestionCardEvents(container);
+        return;
+      }
+      if (showScorecard && quizMode === "drill") {
+        container.innerHTML = renderScorecardBlock();
+        const retryBtn = document.getElementById("retryMissedHereBtn");
+        if (retryBtn) retryBtn.addEventListener("click", () => {
+          activeQueue = activeQueue.filter(id => !isCorrectAnswer(qById[id], state.quizAnswers[id] || []));
+          activeQueue.forEach(id => { delete state.quizAnswers[id]; delete state.quizChecked[id]; });
+          currentCursor = 0; showScorecard = false; saveState(); renderQuiz();
+        });
+        const markBtn = document.getElementById("markDayDrillDoneBtn");
+        if (markBtn) markBtn.addEventListener("click", () => {
+          state.dayTasks[`d${activeDayNum}_drill`] = true;
+          saveState(); renderSidebarTimeline(); renderTodayWorkspace();
+          markBtn.textContent = `Day ${activeDayNum} Drill Marked Complete!`;
+          markBtn.disabled = true;
+        });
+        const backBtn = document.getElementById("reviewQuestionsBackBtn");
+        if (backBtn) backBtn.addEventListener("click", () => { showScorecard = false; currentCursor = 0; renderQuiz(); });
+        return;
+      }
+
+      currentCursor = Math.max(0, Math.min(currentCursor, activeQueue.length - 1));
+      const q = qById[activeQueue[currentCursor]];
+      const checkedCount = activeQueue.filter(id => !!state.quizChecked[id]).length;
+      const answeredCount = activeQueue.filter(id => (state.quizAnswers[id] || []).length > 0).length;
+
+      const dotsHtml = activeQueue.map((id, idx) => {
+        const chk = !!state.quizChecked[id];
+        const ans = (state.quizAnswers[id] || []).length > 0;
+        let cls = "q-dot";
+        if (idx === currentCursor) cls += " current";
+        else if (chk) cls += isCorrectAnswer(qById[id], state.quizAnswers[id] || []) ? " right" : " wrong";
+        else if (ans) cls += " answered";
+        return `<button type="button" class="${cls}" data-jump="${idx}">${idx + 1}</button>`;
+      }).join("");
+
+      const allChecked = checkedCount === activeQueue.length;
+      container.innerHTML = `
+        <div class="card" style="padding:14px 18px;margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong>${escapeHtml(sessionTitle)}</strong>
+            <span style="font-size:0.84rem;color:var(--text-muted);">
+              Question ${currentCursor + 1} of ${activeQueue.length} &middot; ${quizMode === "mock" ? `${answeredCount}/${activeQueue.length} answered` : `${checkedCount}/${activeQueue.length} checked`}
+            </span>
+          </div>
+          <div class="progress-track" style="margin:8px 0;"><div class="progress-fill" style="width:${((currentCursor + 1) / activeQueue.length) * 100}%;"></div></div>
+          <div class="q-dots">${dotsHtml}</div>
+        </div>
+        ${renderQuestionCard(q, `Q${currentCursor + 1} / ${activeQueue.length}`)}
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn" id="prevQBtn" ${currentCursor === 0 ? "disabled" : ""}>&larr; Previous</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${quizMode === "drill" && allChecked ? `<button type="button" class="btn btn-primary" id="finishDrillBtn">View Scorecard &rarr;</button>` : ""}
+            ${currentCursor < activeQueue.length - 1
+              ? `<button type="button" class="btn btn-primary" id="nextQBtn">Next Question &rarr;</button>`
+              : (quizMode === "drill"
+                  ? `<button type="button" class="btn btn-primary" id="finishDrillBtn">Finish &amp; See Scorecard</button>`
+                  : `<button type="button" class="btn btn-primary" id="finishMockFooterBtn">Submit Timed Exam</button>`)}
+          </div>
+        </div>
+      `;
+
+      bindQuestionCardEvents(container);
+      container.querySelectorAll("button[data-jump]").forEach(b => b.addEventListener("click", () => { currentCursor = Number(b.dataset.jump); showHint = false; renderQuiz(); }));
+      const prev = document.getElementById("prevQBtn");
+      if (prev) prev.addEventListener("click", () => { if (currentCursor > 0) { currentCursor -= 1; showHint = false; renderQuiz(); } });
+      const next = document.getElementById("nextQBtn");
+      if (next) next.addEventListener("click", () => { if (currentCursor < activeQueue.length - 1) { currentCursor += 1; showHint = false; renderQuiz(); } });
+      const fin = document.getElementById("finishDrillBtn");
+      if (fin) fin.addEventListener("click", () => { showScorecard = true; renderQuiz(); });
+      const finM = document.getElementById("finishMockFooterBtn");
+      if (finM) finM.addEventListener("click", submitMock);
+    }
+
+    // TAB 5: Labs
+    function renderLabs() {
+      const container = document.getElementById("labsContainer");
+      container.innerHTML = DATA.labs.map(lab => {
+        const done = !!state.labsDone[lab.id];
+        const btns = (lab.docs || []).map(x => `<button type="button" class="btn btn-sm btn-doc" data-opendoc="${escapeHtml(x.id)}">${escapeHtml(x.label)}</button>`).join("");
+        return `
+          <div class="card" style="${done ? "border-color:rgba(43,122,91,0.5)" : ""}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+              <h3 style="margin:0;">${escapeHtml(lab.name)}</h3>
+              <label style="display:flex;align-items:center;gap:6px;font-size:0.84rem;font-weight:700;cursor:pointer;">
+                <input type="checkbox" data-lab="${lab.id}" ${done ? "checked" : ""} style="width:16px;height:16px;accent-color:var(--green);" />
+                Done
+              </label>
+            </div>
+            <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:8px;">
+              <strong>Scenario:</strong> ${escapeHtml(lab.scenario)} &middot; <strong>Domains:</strong> ${escapeHtml(lab.domains)}<br/>
+              <strong>Path:</strong> <code>${escapeHtml(lab.path)}</code>
+            </div>
+            <div class="btn-row" style="margin-top:0;margin-bottom:10px;">${btns}</div>
+            <ul style="margin:8px 0;padding-left:18px;font-size:0.89rem;">${lab.concepts.map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
+            ${codeBlockHtml(lab.commands)}
+          </div>
+        `;
+      }).join("");
+      bindCopyButtons(container);
+      container.querySelectorAll("input[data-lab]").forEach(inp => inp.addEventListener("change", () => {
+        state.labsDone[inp.dataset.lab] = inp.checked; saveState(); renderLabs();
+      }));
+      container.querySelectorAll("button[data-opendoc]").forEach(btn => btn.addEventListener("click", () => openReader(btn.dataset.opendoc)));
+    }
+
+    // TAB 6: Checklist
+    function renderChecklist() {
+      const container = document.getElementById("checklistContainer");
+      container.innerHTML = DATA.checklist.map((item, idx) => {
+        const checked = !!state.checklist[idx];
+        return `<label class="check-row ${checked ? "checked" : ""}"><input type="checkbox" data-chk="${idx}" ${checked ? "checked" : ""} /><span>${escapeHtml(item)}</span></label>`;
+      }).join("");
+      container.querySelectorAll("input[data-chk]").forEach(inp => inp.addEventListener("change", () => {
+        state.checklist[inp.dataset.chk] = inp.checked; saveState(); renderChecklist();
+      }));
+    }
+
+    // TAB 7: Library
+    function renderLibrary() {
+      const q = (document.getElementById("librarySearch").value || "").trim().toLowerCase();
+      const list = document.getElementById("libraryList");
+      const entries = Object.entries(DATA.docs).filter(([, doc]) =>
+        !q || doc.title.toLowerCase().includes(q) || doc.source.toLowerCase().includes(q)
+      );
+      list.innerHTML = entries.map(([id, doc]) =>
+        `<button type="button" class="btn btn-sm ${id.startsWith("easy_") ? "btn-easy" : "btn-doc"}" data-opendoc="${escapeHtml(id)}">${escapeHtml(doc.title)}</button>`
+      ).join("") || `<span style="color:var(--text-muted);">No documents match "${escapeHtml(q)}".</span>`;
+      list.querySelectorAll("button[data-opendoc]").forEach(btn => btn.addEventListener("click", () => openReader(btn.dataset.opendoc)));
+    }
+    document.getElementById("librarySearch").addEventListener("input", renderLibrary);
+
+    // Keyboard shortcuts (Flashcards + Exam Trainer + Reader Esc)
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !readerModal.classList.contains("hidden")) { closeReader(); return; }
+      if (!readerModal.classList.contains("hidden")) return;
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+      if (currentTab === "tab-flashcards" && flashDeck.length) {
+        if (e.code === "Space") { e.preventDefault(); flashFlipped = !flashFlipped; renderFlashcards(); }
+        else if (e.key === "ArrowRight") { if (flashIndex < flashDeck.length - 1) { flashIndex += 1; flashFlipped = false; renderFlashcards(); } }
+        else if (e.key === "ArrowLeft") { if (flashIndex > 0) { flashIndex -= 1; flashFlipped = false; renderFlashcards(); } }
+        else if (e.key.toLowerCase() === "k") {
+          state.flashDone[flashDeck[flashIndex].id] = true; saveState();
+          if (flashIndex < flashDeck.length - 1) flashIndex += 1; flashFlipped = false; renderFlashcards();
+        } else if (e.key.toLowerCase() === "r") {
+          delete state.flashDone[flashDeck[flashIndex].id]; saveState();
+          if (flashIndex < flashDeck.length - 1) flashIndex += 1; flashFlipped = false; renderFlashcards();
+        }
+      } else if (currentTab === "tab-quiz" && !listView && activeQueue.length && !showScorecard) {
+        const q = qById[activeQueue[currentCursor]];
+        if (!q) return;
+        const keys = Object.keys(q.options);
+        const numIdx = Number(e.key) - 1;
+        if (e.key >= "1" && e.key <= "5" && keys[numIdx]) { toggleOption(q, keys[numIdx]); }
+        else if (["a", "b", "c", "d", "e"].includes(e.key.toLowerCase()) && q.options[e.key.toLowerCase()]) { toggleOption(q, e.key.toLowerCase()); }
+        else if (e.key.toLowerCase() === "h") { showHint = !showHint; renderQuiz(); }
+        else if (e.key === "ArrowLeft") { if (currentCursor > 0) { currentCursor -= 1; showHint = false; renderQuiz(); } }
+        else if (e.key === "ArrowRight") { if (currentCursor < activeQueue.length - 1) { currentCursor += 1; showHint = false; renderQuiz(); } }
+        else if (e.key === "Enter") {
+          if (quizMode === "drill" && !state.quizChecked[q.id] && (state.quizAnswers[q.id] || []).length > 0) {
+            e.preventDefault(); checkQuestion(q);
+          } else if (currentCursor < activeQueue.length - 1) {
+            e.preventDefault(); currentCursor += 1; showHint = false; renderQuiz();
+          }
+        }
+      }
+    });
+
+    // Init dynamic filter counts & state day default
+    (function init() {
+      const counts = computeDomainStats();
+      const df = document.getElementById("domainFilter");
+      df.querySelector('option[value="all"]').textContent = `Custom: All ${DATA.quiz.questions.length} Qs`;
+      df.querySelector('option[value="d1"]').textContent = `D1: Agentic Architecture (${counts.d1.total} Qs)`;
+      df.querySelector('option[value="d2"]').textContent = `D2: Tool Design & MCP (${counts.d2.total} Qs)`;
+      df.querySelector('option[value="d3"]').textContent = `D3: Claude Code Config (${counts.d3.total} Qs)`;
+      df.querySelector('option[value="d4"]').textContent = `D4: Prompt Eng & Output (${counts.d4.total} Qs)`;
+      df.querySelector('option[value="d5"]').textContent = `D5: Context & Reliability (${counts.d5.total} Qs)`;
+      if (!state.selectedDay) {
+        const nextIncomplete = DATA.days.find(d => !isDayComplete(d.day));
+        state.selectedDay = nextIncomplete ? nextIncomplete.day : 1;
+      }
+      activeQueue = buildPresetQueue("baseline5");
+    })();
+
+    function renderAll() {
+      updateStats();
+      renderSidebarTimeline();
+      renderTodayWorkspace();
+      renderEasyLessons();
+      renderFlashcards();
+      renderQuiz();
+      renderLabs();
+      renderChecklist();
+      renderLibrary();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
