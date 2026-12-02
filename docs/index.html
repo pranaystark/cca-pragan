@@ -794,22 +794,23 @@
           <span class="sync-dot" id="syncDot"></span>
           <span id="syncStatusText">Not connected</span>
         </div>
-        <div class="sync-btn-row" id="syncBtnRow">
-          <button class="btn btn-sm" id="themeBtn" type="button">Theme</button>
-          <button class="btn btn-sm" id="githubLoginBtn" type="button">&#128279; Sync via GitHub</button>
+        <!-- logged-out state -->
+        <div id="syncLoggedOutRow">
+          <div style="display:flex;gap:6px;margin-bottom:6px;">
+            <button class="btn btn-sm" id="themeBtn" type="button">Theme</button>
+            <button class="btn btn-sm btn-primary" id="syncConnectBtn" type="button">&#128279; Connect Gist</button>
+          </div>
         </div>
-        <div class="sync-btn-row hidden" id="syncLoggedInRow">
-          <button class="btn btn-sm" id="themeBtn2" type="button">Theme</button>
-          <button class="btn btn-sm btn-easy" id="syncSaveBtn" type="button">&#8593; Save</button>
-          <button class="btn btn-sm btn-doc" id="syncLoadBtn" type="button">&#8595; Load</button>
-          <button class="btn btn-sm" id="exportBtn" type="button">Export</button>
-          <label class="btn btn-sm" style="cursor:pointer;">Import<input id="importInput" type="file" accept="application/json" class="hidden" /></label>
-          <button class="btn btn-sm" id="syncLogoutBtn" type="button">Logout</button>
-        </div>
-        <div class="sync-btn-row hidden" id="syncLoggedOutRow">
-          <button class="btn btn-sm" id="themeBtn3" type="button">Theme</button>
-          <button class="btn btn-sm" id="exportBtn2" type="button">Export</button>
-          <label class="btn btn-sm" style="cursor:pointer;">Import<input id="importInput2" type="file" accept="application/json" class="hidden" /></label>
+        <!-- logged-in state -->
+        <div class="hidden" id="syncLoggedInRow">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+            <button class="btn btn-sm" id="themeBtn2" type="button">Theme</button>
+            <button class="btn btn-sm btn-easy" id="syncSaveBtn" type="button">&#8593; Save</button>
+            <button class="btn btn-sm btn-doc" id="syncLoadBtn" type="button">&#8595; Load</button>
+            <button class="btn btn-sm" id="exportBtn" type="button">Export</button>
+            <label class="btn btn-sm" style="cursor:pointer;">Import<input id="importInput" type="file" accept="application/json" class="hidden" /></label>
+            <button class="btn btn-sm" id="syncLogoutBtn" type="button">Disconnect</button>
+          </div>
         </div>
       </div>
     </aside>
@@ -1168,10 +1169,7 @@
       });
     }
 
-    // ── GitHub Gist Sync ─────────────────────────────────────────────────
-    // CONFIG — filled in by user after Cloudflare Worker + OAuth App setup
-    const GITHUB_CLIENT_ID = "REPLACE_WITH_GITHUB_CLIENT_ID";
-    const CF_WORKER_URL    = "REPLACE_WITH_CLOUDFLARE_WORKER_URL"; // e.g. https://ccaf-auth.yourname.workers.dev
+    // ── GitHub Gist Sync (PAT-based, no server needed) ───────────────────
     const GIST_FILENAME    = "ccaf-progress.json";
     const GIST_DESCRIPTION = "CCA-F Study Hub Progress (auto-saved)";
 
@@ -1204,25 +1202,18 @@
 
     function renderSyncUI() {
       const loggedIn = !!ghToken;
-      document.getElementById("syncBtnRow").classList.toggle("hidden", true); // always hidden after init
       document.getElementById("syncLoggedInRow").classList.toggle("hidden", !loggedIn);
       document.getElementById("syncLoggedOutRow").classList.toggle("hidden", loggedIn);
       if (loggedIn && syncUser) {
         const avatarHtml = syncUser.avatar_url
           ? `<img src="${syncUser.avatar_url}" class="avatar-img" alt="${syncUser.login}" />`
           : "";
-        setSyncStatus(`${avatarHtml} ${syncUser.login}`, "ok");
-        // inject avatar into status
         const statusEl = document.getElementById("syncStatus");
         statusEl.innerHTML = `<span class="sync-dot ok"></span>${avatarHtml}<span>${syncUser.login} · synced via Gist</span>`;
       } else if (loggedIn) {
         setSyncStatus("Connected", "ok");
       } else {
         setSyncStatus("Not connected", "");
-        // show login button inline
-        document.getElementById("syncBtnRow").classList.remove("hidden");
-        document.getElementById("syncLoggedInRow").classList.add("hidden");
-        document.getElementById("syncLoggedOutRow").classList.add("hidden");
       }
     }
 
@@ -1293,34 +1284,12 @@
     }
 
     async function initGhSync() {
-      // Handle OAuth callback: ?code=xxx in URL
-      const params = new URLSearchParams(window.location.search);
-      const oauthCode = params.get("code");
-      if (oauthCode) {
-        history.replaceState({}, "", window.location.pathname);
-        setSyncStatus("Authenticating…", "saving");
-        try {
-          if (CF_WORKER_URL.startsWith("REPLACE")) throw new Error("Cloudflare Worker URL not configured yet");
-          const res = await fetch(`${CF_WORKER_URL}/exchange?code=${encodeURIComponent(oauthCode)}`);
-          const data = await res.json();
-          if (!data.access_token) throw new Error(data.error || "No token returned");
-          ghToken = data.access_token;
-          localStorage.setItem(TOKEN_KEY, ghToken);
-          showToast("GitHub connected!", "ok");
-        } catch (err) {
-          showToast("Auth failed: " + err.message, "error");
-          setSyncStatus("Auth failed", "error");
-        }
-      }
-
       if (ghToken) {
         try {
           syncUser = await getGhUser();
           renderSyncUI();
-          // Auto-load on first connect
-          if (oauthCode) await loadFromGist();
         } catch (err) {
-          // Token invalid/expired
+          // Token invalid/expired — clear it
           ghToken = null; gistId = null;
           localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(GIST_KEY);
           renderSyncUI();
@@ -1337,8 +1306,8 @@
       document.documentElement.setAttribute("data-theme", state.theme);
       saveState();
     }
+    document.getElementById("themeBtn").addEventListener("click", applyTheme);
     document.getElementById("themeBtn2") && document.getElementById("themeBtn2").addEventListener("click", applyTheme);
-    document.getElementById("themeBtn3") && document.getElementById("themeBtn3").addEventListener("click", applyTheme);
 
     // Mobile Drawer
     const sidebar = document.getElementById("sidebar");
@@ -1350,14 +1319,27 @@
     });
     overlay.addEventListener("click", closeDrawer);
 
-    // GitHub Login / Logout
-    document.getElementById("githubLoginBtn").addEventListener("click", () => {
-      if (GITHUB_CLIENT_ID.startsWith("REPLACE")) {
-        alert("GitHub Client ID not configured yet.\n\nSee the setup guide at: docs/SYNC_SETUP.md");
-        return;
-      }
-      const redirect = encodeURIComponent(window.location.href.split("?")[0]);
-      window.location.href = `https://github.com/login/oauth/authorize?client_id=${GITHUB_CLIENT_ID}&scope=gist&redirect_uri=${redirect}`;
+    // PAT Connect button
+    document.getElementById("syncConnectBtn").addEventListener("click", () => {
+      const token = prompt(
+        "Paste your GitHub Personal Access Token\n\n" +
+        "Need one? Go to:\n  github.com/settings/tokens → Generate new token (classic)\n  Tick the 'gist' scope → Generate → Copy\n\n" +
+        "Your token is stored only in this browser."
+      );
+      if (!token || !token.trim()) return;
+      ghToken = token.trim();
+      localStorage.setItem(TOKEN_KEY, ghToken);
+      setSyncStatus("Connecting…", "saving");
+      getGhUser().then(user => {
+        syncUser = user;
+        renderSyncUI();
+        showToast(`Connected as ${user.login}`, "ok");
+        loadFromGist();
+      }).catch(err => {
+        ghToken = null; localStorage.removeItem(TOKEN_KEY);
+        showToast("Invalid token: " + err.message, "error");
+        renderSyncUI();
+      });
     });
     document.getElementById("syncSaveBtn").addEventListener("click", saveToGist);
     document.getElementById("syncLoadBtn").addEventListener("click", loadFromGist);
@@ -1366,10 +1348,10 @@
       ghToken = null; gistId = null; syncUser = null;
       localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(GIST_KEY);
       renderSyncUI();
-      showToast("Logged out", "info");
+      showToast("Disconnected", "info");
     });
 
-    // Export / Import (both rows share the same logic)
+    // Export / Import
     function doExport() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
@@ -1388,9 +1370,7 @@
       reader.readAsText(file);
     }
     document.getElementById("exportBtn").addEventListener("click", doExport);
-    document.getElementById("exportBtn2").addEventListener("click", doExport);
     document.getElementById("importInput").addEventListener("change", e => doImport(e.target.files[0]));
-    document.getElementById("importInput2").addEventListener("change", e => doImport(e.target.files[0]));
 
     initGhSync();
 
