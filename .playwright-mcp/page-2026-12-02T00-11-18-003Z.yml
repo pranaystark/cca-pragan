@@ -1,0 +1,357 @@
+- generic [ref=f2e2]:
+  - complementary [ref=f2e3]:
+    - generic [ref=f2e4]:
+      - generic [ref=f2e5]: CCA-F / CCAR-F
+      - heading "Study Studio" [level=1] [ref=f2e6]
+      - generic [ref=f2e7]: 28 days to Dec 30
+    - generic [ref=f2e8]:
+      - generic [ref=f2e9]:
+        - strong [ref=f2e10]: 0 / 30
+        - text: Days Done
+      - generic [ref=f2e11]:
+        - strong [ref=f2e12]: 0 / 20
+        - text: Easy Lessons
+      - generic [ref=f2e13]:
+        - strong [ref=f2e14]: 0 / 36
+        - text: Flashcards
+      - generic [ref=f2e15]:
+        - strong [ref=f2e16]: 0 / 140
+        - text: Qs Mastered
+    - navigation [ref=f2e17]:
+      - button "Today's Workspace D1" [ref=f2e18] [cursor=pointer]:
+        - generic [ref=f2e19]: Today's Workspace
+        - generic [ref=f2e20]: D1
+      - button "Easy Lessons 20" [ref=f2e21] [cursor=pointer]:
+        - generic [ref=f2e22]: Easy Lessons
+        - generic [ref=f2e23]: "20"
+      - button "Flashcards 36 due" [ref=f2e24] [cursor=pointer]:
+        - generic [ref=f2e25]: Flashcards
+        - generic [ref=f2e26]: 36 due
+      - button "Exam Trainer 140 Qs" [ref=f2e27] [cursor=pointer]:
+        - generic [ref=f2e28]: Exam Trainer
+        - generic [ref=f2e29]: 140 Qs
+      - button "Hands-On Labs 6" [ref=f2e30] [cursor=pointer]:
+        - generic [ref=f2e31]: Hands-On Labs
+        - generic [ref=f2e32]: "6"
+      - button "Cheat Sheet & Checklist 0/26" [ref=f2e33] [cursor=pointer]:
+        - generic [ref=f2e34]: Cheat Sheet & Checklist
+        - generic [ref=f2e35]: 0/26
+      - button "Analytics 📊" [ref=f2e36] [cursor=pointer]:
+        - generic [ref=f2e37]: Analytics
+        - generic [ref=f2e38]: 📊
+      - button "Library & Repos 52" [ref=f2e39] [cursor=pointer]:
+        - generic [ref=f2e40]: Library & Repos
+        - generic [ref=f2e41]: "52"
+    - generic [ref=f2e42]: 30-Day Roadmap (Click Any Day)
+    - generic [ref=f2e43]:
+      - generic [ref=f2e44]: Week 1 · Core & D1–D2
+      - button "D1 Dec 1 · Baseline, Partner Check & The Golden Rule" [ref=f2e45] [cursor=pointer]:
+        - generic [ref=f2e47]: D1
+        - generic [ref=f2e48]: Dec 1 · Baseline, Partner Check & The Golden Rule
+      - button "D2 Dec 2 · Stateless API, Canonical Loop & stop_reason" [ref=f2e49] [cursor=pointer]:
+        - generic [ref=f2e51]: D2
+        - generic [ref=f2e52]: Dec 2 · Stateless API, Canonical Loop & stop_reason
+      - button "D3 Dec 3 · Hub-and-Spoke Multi-Agent Orchestration" [ref=f2e53] [cursor=pointer]:
+        - generic [ref=f2e55]: D3
+        - generic [ref=f2e56]: Dec 3 · Hub-and-Spoke Multi-Agent Orchestration
+      - button "D4 Dec 4 · Programmatic Gates, Hooks & Refund Lab" [ref=f2e57] [cursor=pointer]:
+        - generic [ref=f2e59]: D4
+        - generic [ref=f2e60]: Dec 4 · Programmatic Gates, Hooks & Refund Lab
+      - button "D5 Dec 5 · Tool Descriptions, 4-5 Tool Limit & tool_choice" [ref=f2e61] [cursor=pointer]:
+        - generic [ref=f2e63]: D5
+        - generic [ref=f2e64]: Dec 5 · Tool Descriptions, 4-5 Tool Limit & tool_choice
+      - button "D6 Dec 6 · Error Taxonomy & MCP Tools/Resources/Prompts" [ref=f2e65] [cursor=pointer]:
+        - generic [ref=f2e67]: D6
+        - generic [ref=f2e68]: Dec 6 · Error Taxonomy & MCP Tools/Resources/Prompts
+      - button "D7 Dec 7 · Week 1 Consolidation & D1-D2 Mini-Drill" [ref=f2e69] [cursor=pointer]:
+        - generic [ref=f2e71]: D7
+        - generic [ref=f2e72]: Dec 7 · Week 1 Consolidation & D1-D2 Mini-Drill
+      - generic [ref=f2e73]: Week 2 · D3–D4
+      - button "D8 Dec 8 · CLAUDE.md Hierarchy, Imports & Session Commands" [ref=f2e74] [cursor=pointer]:
+        - generic [ref=f2e76]: D8
+        - generic [ref=f2e77]: Dec 8 · CLAUDE.md Hierarchy, Imports & Session Commands
+      - 'button "D9 Dec 9 · Path Rules, Skills (context: fork) & Plan Mode" [ref=f2e78] [cursor=pointer]':
+        - generic [ref=f2e80]: D9
+        - generic [ref=f2e81]: "Dec 9 · Path Rules, Skills (context: fork) & Plan Mode"
+      - button "D10 Dec 10 · Claude Code Hooks & Headless CI Mode" [ref=f2e82] [cursor=pointer]:
+        - generic [ref=f2e84]: D10
+        - generic [ref=f2e85]: Dec 10 · Claude Code Hooks & Headless CI Mode
+      - 'button "D11 Dec 11 · Claude Code Deep Lab: Rules, Hooks & CI Passes" [ref=f2e86] [cursor=pointer]':
+        - generic [ref=f2e88]: D11
+        - generic [ref=f2e89]: "Dec 11 · Claude Code Deep Lab: Rules, Hooks & CI Passes"
+      - button "D12 Dec 12 · Explicit Criteria, Few-Shot Limits & Chaining" [ref=f2e90] [cursor=pointer]:
+        - generic [ref=f2e92]: D12
+        - generic [ref=f2e93]: Dec 12 · Explicit Criteria, Few-Shot Limits & Chaining
+      - button "D13 Dec 13 · Schema Design, Validation-Retry & Batch API" [ref=f2e94] [cursor=pointer]:
+        - generic [ref=f2e96]: D13
+        - generic [ref=f2e97]: Dec 13 · Schema Design, Validation-Retry & Batch API
+      - button "D14 Dec 14 · Week 2 Consolidation & Extraction Retry Lab" [ref=f2e98] [cursor=pointer]:
+        - generic [ref=f2e100]: D14
+        - generic [ref=f2e101]: Dec 14 · Week 2 Consolidation & Extraction Retry Lab
+      - generic [ref=f2e102]: Week 3 · D5 & Scenarios
+      - button "D15 Dec 15 · Lost-in-the-Middle, Scratchpads & Degradation" [ref=f2e103] [cursor=pointer]:
+        - generic [ref=f2e105]: D15
+        - generic [ref=f2e106]: Dec 15 · Lost-in-the-Middle, Scratchpads & Degradation
+      - button "D16 Dec 16 · Escalation Rules, Crash Recovery & Provenance" [ref=f2e107] [cursor=pointer]:
+        - generic [ref=f2e109]: D16
+        - generic [ref=f2e110]: Dec 16 · Escalation Rules, Crash Recovery & Provenance
+      - button "D17 Dec 17 · Stratified Sampling & Quality Beyond Averages" [ref=f2e111] [cursor=pointer]:
+        - generic [ref=f2e113]: D17
+        - generic [ref=f2e114]: Dec 17 · Stratified Sampling & Quality Beyond Averages
+      - 'button "D18 Dec 18 · Scenario Deep Dive: Support, Code Gen & Research" [ref=f2e115] [cursor=pointer]':
+        - generic [ref=f2e117]: D18
+        - generic [ref=f2e118]: "Dec 18 · Scenario Deep Dive: Support, Code Gen & Research"
+      - 'button "D19 Dec 19 · Scenario Deep Dive: Dev Prod, CI/CD & Extraction" [ref=f2e119] [cursor=pointer]':
+        - generic [ref=f2e121]: D19
+        - generic [ref=f2e122]: "Dec 19 · Scenario Deep Dive: Dev Prod, CI/CD & Extraction"
+      - button "D20 Dec 20 · 12 Worked Questions & Distractor Elimination Drill" [ref=f2e123] [cursor=pointer]:
+        - generic [ref=f2e125]: D20
+        - generic [ref=f2e126]: Dec 20 · 12 Worked Questions & Distractor Elimination Drill
+      - button "D21 Dec 21 · Critical Distinctions & 26-Item Checklist Audit" [ref=f2e127] [cursor=pointer]:
+        - generic [ref=f2e129]: D21
+        - generic [ref=f2e130]: Dec 21 · Critical Distinctions & 26-Item Checklist Audit
+      - generic [ref=f2e131]: Week 4 · Mocks & Polish
+      - 'button "D22 Dec 22 · Timed Mock 1: Full 30-Question Simulation" [ref=f2e132] [cursor=pointer]':
+        - generic [ref=f2e134]: D22
+        - generic [ref=f2e135]: "Dec 22 · Timed Mock 1: Full 30-Question Simulation"
+      - button "D23 Dec 23 · Deep Mistake Dissection from Mock 1" [ref=f2e136] [cursor=pointer]:
+        - generic [ref=f2e138]: D23
+        - generic [ref=f2e139]: Dec 23 · Deep Mistake Dissection from Mock 1
+      - 'button "D24 Dec 24 · Targeted Remediation: Weakest Domain" [ref=f2e140] [cursor=pointer]':
+        - generic [ref=f2e142]: D24
+        - generic [ref=f2e143]: "Dec 24 · Targeted Remediation: Weakest Domain"
+      - 'button "D25 Dec 25 · Targeted Remediation: 2nd Weakest Domain" [ref=f2e144] [cursor=pointer]':
+        - generic [ref=f2e146]: D25
+        - generic [ref=f2e147]: "Dec 25 · Targeted Remediation: 2nd Weakest Domain"
+      - button "D26 Dec 26 · Full Stamina Calibration (60-Q Timed Practice)" [ref=f2e148] [cursor=pointer]:
+        - generic [ref=f2e150]: D26
+        - generic [ref=f2e151]: Dec 26 · Full Stamina Calibration (60-Q Timed Practice)
+      - button "D27 Dec 27 · Mock 2 Error Dissection & Multi-Select Mastery" [ref=f2e152] [cursor=pointer]:
+        - generic [ref=f2e154]: D27
+        - generic [ref=f2e155]: Dec 27 · Mock 2 Error Dissection & Multi-Select Mastery
+      - button "D28 Dec 28 · Rapid-Fire Cheat Sheet, Traps & 6 Scenarios" [ref=f2e156] [cursor=pointer]:
+        - generic [ref=f2e158]: D28
+        - generic [ref=f2e159]: Dec 28 · Rapid-Fire Cheat Sheet, Traps & 6 Scenarios
+      - button "D29 Dec 29 · Light Review, Pearson VUE Check & Rest" [ref=f2e160] [cursor=pointer]:
+        - generic [ref=f2e162]: D29
+        - generic [ref=f2e163]: Dec 29 · Light Review, Pearson VUE Check & Rest
+      - button "D30 Dec 30 · Pass CCA-F (CCAR-F) — 120 Minutes, 60 Questions" [ref=f2e164] [cursor=pointer]:
+        - generic [ref=f2e166]: D30
+        - generic [ref=f2e167]: Dec 30 · Pass CCA-F (CCAR-F) — 120 Minutes, 60 Questions
+    - generic [ref=f2e168]:
+      - generic [ref=f2e169]: Not connected
+      - generic [ref=f2e172]:
+        - button "Theme" [ref=f2e173] [cursor=pointer]
+        - button "🔗 Sync via GitHub" [ref=f2e174] [cursor=pointer]
+  - main [ref=f2e175]:
+    - generic [ref=f2e178]:
+      - generic [ref=f2e179]:
+        - generic [ref=f2e180]:
+          - generic [ref=f2e181]:
+            - generic [ref=f2e182]: Day 1 of 30 · Dec 1
+            - generic [ref=f2e183]: Setup + Core
+          - heading "Baseline, Partner Check & The Golden Rule" [level=1] [ref=f2e184]
+        - generic [ref=f2e185]:
+          - button "← Prev Day" [disabled] [ref=f2e186]
+          - button "Next Day →" [ref=f2e187] [cursor=pointer]
+      - generic [ref=f2e188]:
+        - generic [ref=f2e189]:
+          - generic [ref=f2e190]: 40:00
+          - button "Start Timer" [ref=f2e191] [cursor=pointer]
+          - button "Reset" [ref=f2e192] [cursor=pointer]
+        - generic [ref=f2e193]:
+          - button "40m Study" [ref=f2e194] [cursor=pointer]
+          - button "50m Lab" [ref=f2e195] [cursor=pointer]
+          - button "20m Drill" [ref=f2e196] [cursor=pointer]
+          - button "10m Recap" [ref=f2e197] [cursor=pointer]
+      - generic [ref=f2e198]:
+        - generic [ref=f2e199]:
+          - generic [ref=f2e200] [cursor=pointer]:
+            - checkbox "Step 1 · Understand the Concept" [ref=f2e201]
+            - generic [ref=f2e202]: Step 1 · Understand the Concept
+          - generic [ref=f2e203]: 40 min
+        - paragraph [ref=f2e204]: Read Easy Lessons 1 & 2 first (plain English!), then skim Guide Intro, Exam Format, Golden Rule, 5 Mental Models, and 7 Anti-Patterns. Confirm your company email is in the Claude Partner Network.
+        - group [ref=f2e205]:
+          - 'generic "Easy Lesson 1: The Golden Rule (Programmatic Enforcement vs. Prompt Guidance) Read Inline" [ref=f2e206] [cursor=pointer]':
+            - generic [ref=f2e207]: "Easy Lesson 1: The Golden Rule (Programmatic Enforcement vs. Prompt Guidance)"
+            - generic [ref=f2e208]: Read Inline
+          - generic [ref=f2e209]:
+            - paragraph [ref=f2e210]:
+              - strong [ref=f2e211]: "Plain-English Summary:"
+              - text: A
+              - strong [ref=f2e212]: prompt
+              - text: is an instruction you write to Claude in plain English, like "Never delete files."
+              - strong [ref=f2e213]: Programmatic enforcement
+              - text: is real computer code (like a hook, schema, or
+              - code [ref=f2e214]: if
+              - text: "-statement) that physically blocks a bad action before it can happen. This matters because it is the #1 rule on the CCA-F exam: whenever a rule"
+              - emphasis [ref=f2e215]: must never be broken
+              - text: ", real code always beats a polite instruction."
+              - emphasis [ref=f2e216]: "Watch / Read:"
+              - link "Saurav GenAI CCA-F Full Course" [ref=f2e217] [cursor=pointer]:
+                - /url: https://www.youtube.com/watch?v=-shVeIyObJ0
+              - text: ·
+              - link "Claude Code Hooks Docs" [ref=f2e218] [cursor=pointer]:
+                - /url: https://code.claude.com/docs/en/hooks
+            - 'heading "1. The Core Difference: Prompt Guidance vs. Programmatic Enforcement" [level=3] [ref=f2e219]'
+            - list [ref=f2e220]:
+              - listitem [ref=f2e221]:
+                - strong [ref=f2e222]: "Weak / Common Way (Prompt Guidance):"
+                - text: You type
+                - code [ref=f2e223]: "\"ALWAYS check customer ID before refunding\""
+                - text: into the system prompt or
+                - code [ref=f2e224]: CLAUDE.md
+                - text: . Prompts are
+                - emphasis [ref=f2e225]: probabilistic
+                - text: (meaning Claude usually follows them, maybe 95% of the time, but can still forget when a chat gets long or confusing).
+              - listitem [ref=f2e226]:
+                - strong [ref=f2e227]: "Strong / Right Way (Programmatic Enforcement):"
+                - text: You put a
+                - strong [ref=f2e228]: hook
+                - text: (a script that automatically runs before a tool executes) or a code check in front of the action. Code is
+                - emphasis [ref=f2e229]: deterministic
+                - text: (meaning it runs the exact same way 100% of the time, with zero exceptions).
+              - listitem [ref=f2e230]:
+                - strong [ref=f2e231]: "Everyday Comparison:"
+                - text: A prompt is like taping a paper sign on a door that says
+                - emphasis [ref=f2e232]: "\"Please don't open.\""
+                - text: Programmatic enforcement is putting a deadbolt lock on that door.
+            - 'heading "2. Real-World Analogy: The Bank Vault Limit" [level=3] [ref=f2e233]'
+            - paragraph [ref=f2e234]:
+              - text: "Imagine a bank tells its clerks:"
+              - emphasis [ref=f2e235]: "\"Please never hand out more than $500 without a manager's signature.\""
+              - text: On a busy Friday afternoon, a tired clerk might forget and hand out $800 anyway. Now imagine the bank's computer physically locks the cash drawer on any payout over $500 until a manager swipes their badge. Even on the craziest day, the rule is impossible to break. On the exam, the paper memo is the system prompt, and the computer lock is a
+              - code [ref=f2e236]: PreToolUse
+              - text: hook or code gate.
+            - heading "3. How This Looks in Practice" [level=3] [ref=f2e237]
+            - table [ref=f2e238]:
+              - rowgroup [ref=f2e239]:
+                - row [ref=f2e240]:
+                  - columnheader "What You Need" [ref=f2e241]
+                  - columnheader "Weak Answer (Exam Trap)" [ref=f2e242]
+                  - columnheader "Winning Answer (Exam Correct)" [ref=f2e243]
+              - rowgroup [ref=f2e244]:
+                - row [ref=f2e245]:
+                  - cell "Block refunds over $500" [ref=f2e246]
+                  - cell [ref=f2e247]:
+                    - text: Add
+                    - code [ref=f2e248]: "\"Always escalate refunds > $500\""
+                    - text: to the system prompt
+                  - cell [ref=f2e249]:
+                    - text: Add a programmatic gate in code or a
+                    - code [ref=f2e250]: PreToolUse
+                    - text: hook that blocks
+                    - code [ref=f2e251]: process_refund
+                    - text: when
+                    - code [ref=f2e252]: amount > 500
+                - row [ref=f2e253]:
+                  - cell [ref=f2e254]:
+                    - text: Never run
+                    - code [ref=f2e255]: rm -rf
+                    - text: in Claude Code
+                  - cell [ref=f2e256]:
+                    - text: Write
+                    - code [ref=f2e257]: "\"Never run rm -rf\""
+                    - text: in
+                    - code [ref=f2e258]: CLAUDE.md
+                  - cell [ref=f2e259]:
+                    - text: Configure a committed project
+                    - code [ref=f2e260]: PreToolUse
+                    - text: hook on
+                    - code [ref=f2e261]: Bash
+                    - text: that exits with code
+                    - code [ref=f2e262]: "2"
+                    - text: (deny)
+                - row [ref=f2e263]:
+                  - cell "Always return valid JSON" [ref=f2e264]
+                  - cell [ref=f2e265]:
+                    - text: Tell Claude
+                    - code [ref=f2e266]: "\"Respond ONLY in valid JSON\""
+                  - cell "Use schema enforcement (Structured Outputs or schema-defined tool) plus validation" [ref=f2e267]
+                - row [ref=f2e268]:
+                  - cell "Stop a runaway agent loop" [ref=f2e269]
+                  - cell [ref=f2e270]:
+                    - text: Ask Claude
+                    - code [ref=f2e271]: "\"Please stop if you use too many tokens\""
+                  - cell [ref=f2e272]:
+                    - text: Track
+                    - code [ref=f2e273]: usage
+                    - text: tokens in your Python loop and
+                    - code [ref=f2e274]: break
+                    - text: programmatically at 100%
+                - row [ref=f2e275]:
+                  - cell "Enforce tool call order" [ref=f2e276]
+                  - cell "Add 5 few-shot examples showing tools in order" [ref=f2e277]
+                  - cell [ref=f2e278]:
+                    - text: Enforce the prerequisite in a
+                    - code [ref=f2e279]: PreToolUse
+                    - text: hook or orchestration state gate
+            - heading "The Exam Shortcut" [level=3] [ref=f2e280]
+            - paragraph [ref=f2e281]:
+              - strong [ref=f2e282]:
+                - text: Spot words like
+                - code [ref=f2e283]: "\"ALWAYS\""
+                - text: ","
+                - code [ref=f2e284]: "\"NEVER\""
+                - text: ","
+                - code [ref=f2e285]: "\"MUST\""
+                - text: ","
+                - code [ref=f2e286]: "\"zero exceptions\""
+                - text: ","
+                - code [ref=f2e287]: "\"guarantee\""
+                - text: ", or"
+                - code [ref=f2e288]: "\"compliance\""
+                - text: .
+              - text: Immediately cross out any option that says
+              - emphasis [ref=f2e289]: "\"update the system prompt\""
+              - text: ","
+              - emphasis [ref=f2e290]: "\"add a rule to CLAUDE.md\""
+              - text: ", or"
+              - emphasis [ref=f2e291]: "\"add more few-shot examples\""
+              - text: . Pick the option that uses a
+              - strong [ref=f2e292]: code mechanism
+              - text: (hook, gate, schema, or programmatic stop).
+        - group [ref=f2e293]:
+          - 'generic "Easy Lesson 2: Model Tiers (Haiku, Sonnet, Opus) & The 6 Production Scenarios Read Inline" [ref=f2e294] [cursor=pointer]':
+            - generic [ref=f2e295]: "Easy Lesson 2: Model Tiers (Haiku, Sonnet, Opus) & The 6 Production Scenarios"
+            - generic [ref=f2e296]: Read Inline
+        - generic [ref=f2e297]:
+          - button "Read Day 1 Guide Pack" [ref=f2e298] [cursor=pointer]
+          - button "Read Exam Glossary" [ref=f2e299] [cursor=pointer]
+          - link "Partner Network Check ↗" [ref=f2e300] [cursor=pointer]:
+            - /url: https://claude.com/partners
+          - link "Saurav YouTube Full Course ↗" [ref=f2e301] [cursor=pointer]:
+            - /url: https://www.youtube.com/watch?v=-shVeIyObJ0
+      - generic [ref=f2e302]:
+        - generic [ref=f2e303]:
+          - generic [ref=f2e304] [cursor=pointer]:
+            - checkbox "Step 2 · Build & Break Hands-On" [ref=f2e305]
+            - generic [ref=f2e306]: Step 2 · Build & Break Hands-On
+          - generic [ref=f2e307]: 50 min
+        - paragraph [ref=f2e308]: Read the Hands-On Labs Setup Guide & Glossary, verify python3/claude/uv in your terminal, and preview Refund Desk.
+        - generic [ref=f2e309]:
+          - generic [ref=f2e310]:
+            - text: "Lab A: Refund Desk —"
+            - code [ref=f2e311]: repos/claude-architect-labs/refund-desk
+          - generic [ref=f2e312]:
+            - button "Copy" [ref=f2e313] [cursor=pointer]
+            - code [ref=f2e315]: "cd repos/claude-architect-labs/refund-desk ./reset.sh claude # Try: \"I'm Priya Shah, priya.shah@example.com. Refund my laptop ORD-5002.\""
+        - generic [ref=f2e316]:
+          - button "Read Labs Setup Guide" [ref=f2e317] [cursor=pointer]
+          - 'button "Preview Lab A: Refund Desk" [ref=f2e318] [cursor=pointer]'
+      - generic [ref=f2e319]:
+        - generic [ref=f2e320]:
+          - generic [ref=f2e321] [cursor=pointer]:
+            - checkbox "Step 3 · Flashcards & Active Recall Drill" [ref=f2e322]
+            - generic [ref=f2e323]: Step 3 · Flashcards & Active Recall Drill
+          - generic [ref=f2e324]: 20 min
+        - paragraph [ref=f2e325]: Take a focused 5-question baseline (1 Q from each domain D1-D5) to diagnose your starting instincts.
+        - generic [ref=f2e326]:
+          - button "Flip Day 1 Flashcards (13)" [ref=f2e327] [cursor=pointer]
+          - 'button "Start Day 1 Baseline (5 Qs: 1/Domain) →" [ref=f2e328] [cursor=pointer]'
+      - generic [ref=f2e329]:
+        - generic [ref=f2e330]:
+          - generic [ref=f2e331] [cursor=pointer]: Step 4 · Lock It In (Mistake Log & Recap)
+          - generic [ref=f2e333]: 10 min
+        - textbox "What are my 2 weakest domains right now, and is my Partner Network company email confirmed?" [ref=f2e334]
+        - button "Complete Day 1 & Move to Day 2 →" [ref=f2e336] [cursor=pointer]

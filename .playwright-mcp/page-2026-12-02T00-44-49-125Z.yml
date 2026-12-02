@@ -1,0 +1,95 @@
+- generic [ref=f42e2]:
+  - banner [ref=f42e3]:
+    - link [ref=f42e5] [cursor=pointer]:
+      - /url: https://anthropic-partners.skilljar.com
+      - img "Go home" [ref=f42e6]
+    - generic [ref=f42e7]:
+      - generic "Header Navigation" [ref=f42e8]:
+        - link "Home" [ref=f42e9] [cursor=pointer]:
+          - /url: /
+        - button "Courses" [ref=f42e10]:
+          - text: Courses
+          - generic [ref=f42e12]: 
+        - button "Certifications and badges" [ref=f42e13]:
+          - text: Certifications and badges
+          - generic [ref=f42e15]: 
+        - link "Webinars" [ref=f42e16] [cursor=pointer]:
+          - /url: /page/webinars
+        - link "Partner Hub" [ref=f42e17] [cursor=pointer]:
+          - /url: https://partnerhub.claude.com
+      - generic:  
+      - link "Sign In" [ref=f42e19] [cursor=pointer]:
+        - /url: https://anthropic-partners.skilljar.com/auth/login?next=%2Fai-fluency-framework-and-foundations
+  - text:  
+  - generic [ref=f42e24]:
+    - paragraph [ref=f42e25]: Page not found
+    - heading "We couldn’t find that page" [level=1] [ref=f42e26]
+    - paragraph [ref=f42e27]: The address may have changed, or the page may have moved. These are good places to pick up again.
+    - paragraph [ref=f42e28]:
+      - link "Home" [ref=f42e29] [cursor=pointer]:
+        - /url: /
+      - link "Learning paths" [ref=f42e30] [cursor=pointer]:
+        - /url: /page/learning-paths
+      - link "All courses" [ref=f42e31] [cursor=pointer]:
+        - /url: /page/all-courses
+      - link "Certifications and badges" [ref=f42e32] [cursor=pointer]:
+        - /url: /page/partner-certifications
+  - contentinfo [ref=f42e33]:
+    - generic [ref=f42e35]:
+      - heading "Data and Privacy" [level=2] [ref=f42e36]
+      - generic [ref=f42e38]:
+        - generic [ref=f42e39]:
+          - checkbox "What is Skilljar and why am I logging into it?" [ref=f42e40] [cursor=pointer]: 
+          - generic [ref=f42e41] [cursor=pointer]: What is Skilljar and why am I logging into it?
+          - article:
+            - paragraph [ref=f42e46]: Skilljar is a learning management system that hosts our educational content. You're logging into it to access the Anthropic course materials. This separate platform allows us to provide interactive learning experiences, track your progress, and ensure you have access to all course resources in an organized way.
+        - generic [ref=f42e47]:
+          - checkbox "What information does Skilljar collect about my learning activity?" [ref=f42e48] [cursor=pointer]: 
+          - generic [ref=f42e49] [cursor=pointer]: What information does Skilljar collect about my learning activity?
+          - article:
+            - paragraph [ref=f42e54]:
+              - text: Skilljar collects basic learning analytics such as course progress, lesson completion status, quiz scores, and time spent on materials. This data helps us understand how you're progressing through the course and allows us to provide you with completion certificates. All data collection is focused on improving your learning experience, and is subject to
+              - link "Skilljar's Privacy Policy" [ref=f42e55] [cursor=pointer]:
+                - /url: https://www.skilljar.com/privacy
+              - text: .
+        - generic [ref=f42e56]:
+          - checkbox "How is my Skilljar data different from my Anthropic account data?" [ref=f42e57] [cursor=pointer]: 
+          - generic [ref=f42e58] [cursor=pointer]: How is my Skilljar data different from my Anthropic account data?
+          - article:
+            - paragraph [ref=f42e63]: Skilljar only tracks your learning progress within this course platform, while your Anthropic account manages your access to the Anthropic Console and/or Claude AI services.
+        - generic [ref=f42e64]:
+          - checkbox "Is Skilljar secure? Where is my data stored?" [ref=f42e65] [cursor=pointer]: 
+          - generic [ref=f42e66] [cursor=pointer]: Is Skilljar secure? Where is my data stored?
+          - article:
+            - paragraph [ref=f42e71]: Yes, Skilljar employs industry-standard security measures including data encryption, secure hosting, and regular security audits. Your learning data is stored on secure servers with appropriate access controls. Skilljar is SOC 2 compliant and follows best practices for data protection to ensure your information remains safe and private.
+        - generic [ref=f42e72]:
+          - checkbox "How do I delete my learning activity or Skilljar account?" [ref=f42e73] [cursor=pointer]: 
+          - generic [ref=f42e74] [cursor=pointer]: How do I delete my learning activity or Skilljar account?
+          - article:
+            - paragraph [ref=f42e79]:
+              - text: You can request deletion of your learning activity by emailing
+              - link "academy-support@anthropic.com" [ref=f42e80] [cursor=pointer]:
+                - /url: mailto:academy-support@anthropic.com
+              - text: or deletion of your entire Skilljar account by emailing
+              - link "support@skilljar.com" [ref=f42e81] [cursor=pointer]:
+                - /url: mailto:support@skilljar.com
+              - text: . Your request will be processed in accordance with applicable privacy laws and our data retention policies. Note that some data may need to be retained for legitimate business purposes, such as compliance or security, but we'll delete all personal information where legally permissible.
+        - generic [ref=f42e82]:
+          - checkbox "Do I need an Anthropic account to access the learning content?" [ref=f42e83] [cursor=pointer]: 
+          - generic [ref=f42e84] [cursor=pointer]: Do I need an Anthropic account to access the learning content?
+          - article:
+            - paragraph [ref=f42e89]: No, you don't need an Anthropic account to access this learning content. The course is hosted on Skilljar and only requires a Skilljar account for access. However, if you want to use Claude AI services after completing the course, you would need to create a separate Anthropic account at claude.ai.
+    - generic [ref=f42e90]:
+      - navigation [ref=f42e91]
+      - generic [ref=f42e97]:
+        - generic [ref=f42e98]: © 2026 Anthropic PBC
+        - list [ref=f42e99]:
+          - listitem [ref=f42e100]:
+            - link [ref=f42e101] [cursor=pointer]:
+              - /url: https://www.youtube.com/@anthropic-ai
+          - listitem [ref=f42e105]:
+            - link "Visit our LinkedIn page" [ref=f42e106] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/anthropicresearch
+          - listitem [ref=f42e110]:
+            - link "Visit our X (formerly Twitter) profile" [ref=f42e111] [cursor=pointer]:
+              - /url: https://x.com/AnthropicAI

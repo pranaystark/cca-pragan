@@ -1,0 +1,109 @@
+- generic [active] [ref=f20e1]:
+  - link "Skip to main content" [ref=f20e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f20e3]:
+    - navigation "Main" [ref=f20e4]:
+      - generic [ref=f20e7]:
+        - link "News" [ref=f20e8] [cursor=pointer]:
+          - /url: /news
+        - button "Research" [ref=f20e9] [cursor=pointer]
+        - button "Policy" [ref=f20e13] [cursor=pointer]
+        - button "Commitments" [ref=f20e17] [cursor=pointer]
+      - link "Anthropic" [ref=f20e22] [cursor=pointer]:
+        - /url: /
+        - img "Anthropic" [ref=f20e24]
+      - generic [ref=f20e36]:
+        - generic [ref=f20e38]:
+          - generic [ref=f20e40]:
+            - button "Company" [ref=f20e43] [cursor=pointer]
+            - button "Try Claude" [ref=f20e48] [cursor=pointer]
+          - search [ref=f20e53]:
+            - generic [ref=f20e54]:
+              - combobox "Search" [ref=f20e55]
+              - textbox [aria-hidden] [ref=f20e56]
+        - generic [ref=f20e57]:
+          - link "Search" [ref=f20e58] [cursor=pointer]:
+            - /url: /search
+          - button "Open menu" [ref=f20e62] [cursor=pointer]
+  - main [ref=f20e66]:
+    - generic [ref=f20e70]:
+      - text: A 404 poem by
+      - combobox "A 404 poem by" [ref=f20e71]:
+        - option "Claude Fable 5.2" [selected]
+        - option "Claude Opus 5.5"
+        - option "Claude Sonnet 5.5"
+        - option "Claude Haiku 5.5"
+  - contentinfo [ref=f20e76]:
+    - banner [ref=f20e77]:
+      - navigation [ref=f20e78]:
+        - generic [ref=f20e81]:
+          - link [ref=f20e82] [cursor=pointer]:
+            - /url: /news
+            - text: News
+          - button [ref=f20e83] [cursor=pointer]: Research
+          - button [ref=f20e87] [cursor=pointer]: Policy
+          - button [ref=f20e91] [cursor=pointer]: Commitments
+        - link [ref=f20e96] [cursor=pointer]:
+          - /url: /
+        - generic [ref=f20e110]:
+          - generic [ref=f20e112]:
+            - generic [ref=f20e114]:
+              - button [ref=f20e117] [cursor=pointer]: Company
+              - button [ref=f20e122] [cursor=pointer]: Try Claude
+            - search [ref=f20e127]:
+              - generic [ref=f20e128]:
+                - combobox [ref=f20e129]
+                - textbox [aria-hidden] [ref=f20e130]
+          - generic [ref=f20e131]:
+            - link [ref=f20e132] [cursor=pointer]:
+              - /url: /search
+            - button [ref=f20e136] [cursor=pointer]
+    - generic [ref=f20e140]:
+      - link "Anthropic home" [ref=f20e142] [cursor=pointer]:
+        - /url: /
+        - img "Anthropic" [ref=f20e143]
+      - generic [ref=f20e154]:
+        - heading [level=3] [ref=f20e156]:
+          - button "Research" [ref=f20e157] [cursor=pointer]
+        - heading [level=3] [ref=f20e163]:
+          - button "Policy" [ref=f20e164] [cursor=pointer]
+        - heading [level=3] [ref=f20e170]:
+          - button "Commitments" [ref=f20e171] [cursor=pointer]
+        - heading [level=3] [ref=f20e177]:
+          - button "Company" [ref=f20e178] [cursor=pointer]
+        - heading [level=3] [ref=f20e184]:
+          - button "Products" [ref=f20e185] [cursor=pointer]
+        - heading [level=3] [ref=f20e191]:
+          - button "Models" [ref=f20e192] [cursor=pointer]
+        - heading [level=3] [ref=f20e198]:
+          - button "Solutions" [ref=f20e199] [cursor=pointer]
+        - heading [level=3] [ref=f20e205]:
+          - button "Help and security" [ref=f20e206] [cursor=pointer]
+        - heading [level=3] [ref=f20e212]:
+          - button "Terms and policies" [ref=f20e213] [cursor=pointer]
+      - generic [ref=f20e218]:
+        - generic [ref=f20e219]:
+          - heading "Our mission" [level=3] [ref=f20e220]
+          - paragraph [ref=f20e222]: Anthropic is a Public Benefit Corporation. Our mission is the responsible development and maintenance of advanced AI for the long-term benefit of humanity.
+        - generic [ref=f20e223]:
+          - heading "Log in" [level=3] [ref=f20e224]
+          - list [ref=f20e226]:
+            - listitem [ref=f20e227]:
+              - link "Claude.ai" [ref=f20e228] [cursor=pointer]:
+                - /url: https://claude.ai/
+            - listitem [ref=f20e231]:
+              - link "Claude console" [ref=f20e232] [cursor=pointer]:
+                - /url: https://platform.claude.com/
+      - generic [ref=f20e236]:
+        - generic [ref=f20e237]: © 2026 Anthropic PBC
+        - list [ref=f20e238]:
+          - listitem [ref=f20e239]:
+            - link "Link to Anthropic's youtube account" [ref=f20e240] [cursor=pointer]:
+              - /url: https://www.youtube.com/@anthropic-ai
+          - listitem [ref=f20e243]:
+            - link "Link to Anthropic's x account" [ref=f20e244] [cursor=pointer]:
+              - /url: https://x.com/AnthropicAI
+          - listitem [ref=f20e247]:
+            - link "Link to Anthropic's linkedin account" [ref=f20e248] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/anthropicresearch
+  - alert [ref=f20e251]

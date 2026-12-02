@@ -1,0 +1,166 @@
+- generic [ref=f35e2]:
+  - banner [ref=f35e3]:
+    - generic [ref=f35e4]:
+      - text: 
+      - link [ref=f35e5] [cursor=pointer]:
+        - /url: https://anthropic-partners.skilljar.com
+        - img "Go home" [ref=f35e6]
+    - generic [ref=f35e7]:
+      - generic "Header Navigation" [ref=f35e8]:
+        - link "Home" [ref=f35e9] [cursor=pointer]:
+          - /url: /
+        - button "Courses" [ref=f35e10]:
+          - text: Courses
+          - generic [ref=f35e12]: 
+        - button "Certifications and badges" [ref=f35e13]:
+          - text: Certifications and badges
+          - generic [ref=f35e15]: 
+        - link "Webinars" [ref=f35e16] [cursor=pointer]:
+          - /url: /page/webinars
+        - link "Partner Hub" [ref=f35e17] [cursor=pointer]:
+          - /url: https://partnerhub.claude.com
+      - generic:  
+      - link "Sign In" [ref=f35e19] [cursor=pointer]:
+        - /url: https://anthropic-partners.skilljar.com/auth/login?next=%2Fclaude-code-in-action
+  - text:  
+  - generic [ref=f35e21]:
+    - generic [ref=f35e23]:
+      - generic [ref=f35e24]:
+        - generic [ref=f35e25]:
+          - link "Anthropic Academy" [ref=f35e26] [cursor=pointer]:
+            - /url: /
+          - text: /
+          - link "Courses" [ref=f35e27] [cursor=pointer]:
+            - /url: /
+        - heading "Claude Code in Action" [level=1] [ref=f35e28]
+        - paragraph [ref=f35e29]:
+          - text: Run long, hands-off
+          - link "Claude Code" [ref=f35e30] [cursor=pointer]:
+            - /url: https://claude.com/product/claude-code
+          - text: "sessions you can trust: steer, configure, automate, and verify"
+        - generic [ref=f35e31]:
+          - link "Enroll in Course" [ref=f35e32] [cursor=pointer]:
+            - /url: https://anthropic-partners.skilljar.com/checkout/2t4o1sqjryjih
+          - generic [ref=f35e33]: FREE
+        - generic [ref=f35e34]:
+          - text: Already registered?
+          - link "Sign In" [ref=f35e35] [cursor=pointer]:
+            - /url: /auth/login?next=%2Fclaude-code-in-action
+        - generic [ref=f35e36]:
+          - link "Share on X" [ref=f35e37] [cursor=pointer]:
+            - /url: "#"
+          - link "Share on LinkedIn" [ref=f35e41] [cursor=pointer]:
+            - /url: "#"
+      - generic [ref=f35e49]:
+        - generic [ref=f35e50]:
+          - generic [ref=f35e51]: "9"
+          - generic [ref=f35e52]: lectures
+        - generic [ref=f35e53]:
+          - generic [ref=f35e54]: ✓
+          - generic [ref=f35e55]: Certificate of completion
+    - generic [ref=f35e56]:
+      - generic [ref=f35e58]:
+        - heading "About this course" [level=2] [ref=f35e59]
+        - paragraph [ref=f35e60]:
+          - text: Claude Code in Action teaches you to run
+          - link "Claude Code" [ref=f35e61] [cursor=pointer]:
+            - /url: https://claude.com/product/claude-code
+          - text: past the quick task and trust the result. You will scope and steer long sessions, write instructions Claude actually follows, enforce the rules that cannot be skipped, hand off work to hands-off and scheduled runs, and verify what came back when no one was watching. By the end you can point Claude at hours of work, walk away, and check what it did with confidence.
+        - heading "Learning objectives" [level=3] [ref=f35e62]
+        - paragraph [ref=f35e63]: "By the end of this course, you'll be able to:"
+        - list [ref=f35e64]:
+          - listitem [ref=f35e65]: Scope work with plan mode, direct compaction so summaries keep what matters, and course-correct with the rewind menu
+          - listitem [ref=f35e66]: Run autonomous sessions with goal and loop, and parallel agents safely with worktrees
+          - listitem [ref=f35e67]: Write a lean CLAUDE.md Claude actually follows, with each rule on the right instruction surface
+          - listitem [ref=f35e68]: Package repeated procedures as skills, starting with a verification skill that checks Claude's work
+          - listitem [ref=f35e69]: Match the right permission mode to each job, from hands-on review to unattended pipelines
+          - listitem [ref=f35e70]: Enforce unskippable rules with hooks, using permission-decision JSON and exit codes to control the loop
+          - listitem [ref=f35e71]: Schedule prompts as routines, run headless jobs with structured output, and wire Claude into pull requests with managed code review and the GitHub action
+          - listitem [ref=f35e72]: Verify unsupervised runs in proportion to how little you watched them, and share a setup you trust as a plugin your team can install
+        - heading "Prerequisites" [level=3] [ref=f35e73]
+        - list [ref=f35e74]:
+          - listitem [ref=f35e75]: You already use Claude Code for single prompts
+          - listitem [ref=f35e76]: Basic familiarity with Git and the command line
+        - heading "Who this course is for" [level=3] [ref=f35e77]
+        - paragraph [ref=f35e78]: Developers who already use Claude Code for single prompts and want to move to longer, less supervised, team-wide workflows
+      - generic [ref=f35e79]:
+        - heading "Course sections" [level=2] [ref=f35e80]
+        - generic [ref=f35e81]:
+          - generic [ref=f35e83]:
+            - heading "Steer the Work" [level=3] [ref=f35e84]
+            - text: 1 lesson
+          - paragraph [ref=f35e85]: Learn to keep Claude on track across a long session. You will scope work with plan mode, direct compaction so summaries keep what matters, use the rewind menu to course-correct, and choose between hands-on steering and autonomous goal and loop runs.
+        - generic [ref=f35e86]:
+          - generic [ref=f35e88]:
+            - heading "Configure Claude" [level=3] [ref=f35e89]
+            - text: 4 lessons
+          - paragraph [ref=f35e90]: Set up the three instruction surfaces so Claude behaves the way your project needs. You will write a lean CLAUDE.md Claude actually follows, package repeated procedures as skills, pick the right permission mode for each job, and enforce the non-negotiable rules with hooks.
+        - generic [ref=f35e91]:
+          - generic [ref=f35e93]:
+            - heading "Automate Repeat Work" [level=3] [ref=f35e94]
+            - text: 2 lessons
+          - paragraph [ref=f35e95]: Stop doing by hand the tasks you already trust. You will schedule prompts as routines on Anthropic infrastructure, drop to headless mode when a job needs your own pipeline, and wire Claude into pull requests with managed code review and the GitHub action.
+        - generic [ref=f35e96]:
+          - generic [ref=f35e98]:
+            - heading "Verify and Share" [level=3] [ref=f35e99]
+            - text: 2 lessons
+          - paragraph [ref=f35e100]: Make hands-off work safe and portable. You will verify unsupervised runs in proportion to how little you watched them, gate turns on real test results with hooks, and package a setup you trust as a plugin your whole team can install.
+  - contentinfo [ref=f35e101]:
+    - generic [ref=f35e103]:
+      - heading "Data and Privacy" [level=2] [ref=f35e104]
+      - generic [ref=f35e106]:
+        - generic [ref=f35e107]:
+          - checkbox "What is Skilljar and why am I logging into it?" [ref=f35e108] [cursor=pointer]: 
+          - generic [ref=f35e109] [cursor=pointer]: What is Skilljar and why am I logging into it?
+          - article:
+            - paragraph [ref=f35e114]: Skilljar is a learning management system that hosts our educational content. You're logging into it to access the Anthropic course materials. This separate platform allows us to provide interactive learning experiences, track your progress, and ensure you have access to all course resources in an organized way.
+        - generic [ref=f35e115]:
+          - checkbox "What information does Skilljar collect about my learning activity?" [ref=f35e116] [cursor=pointer]: 
+          - generic [ref=f35e117] [cursor=pointer]: What information does Skilljar collect about my learning activity?
+          - article:
+            - paragraph [ref=f35e122]:
+              - text: Skilljar collects basic learning analytics such as course progress, lesson completion status, quiz scores, and time spent on materials. This data helps us understand how you're progressing through the course and allows us to provide you with completion certificates. All data collection is focused on improving your learning experience, and is subject to
+              - link "Skilljar's Privacy Policy" [ref=f35e123] [cursor=pointer]:
+                - /url: https://www.skilljar.com/privacy
+              - text: .
+        - generic [ref=f35e124]:
+          - checkbox "How is my Skilljar data different from my Anthropic account data?" [ref=f35e125] [cursor=pointer]: 
+          - generic [ref=f35e126] [cursor=pointer]: How is my Skilljar data different from my Anthropic account data?
+          - article:
+            - paragraph [ref=f35e131]: Skilljar only tracks your learning progress within this course platform, while your Anthropic account manages your access to the Anthropic Console and/or Claude AI services.
+        - generic [ref=f35e132]:
+          - checkbox "Is Skilljar secure? Where is my data stored?" [ref=f35e133] [cursor=pointer]: 
+          - generic [ref=f35e134] [cursor=pointer]: Is Skilljar secure? Where is my data stored?
+          - article:
+            - paragraph [ref=f35e139]: Yes, Skilljar employs industry-standard security measures including data encryption, secure hosting, and regular security audits. Your learning data is stored on secure servers with appropriate access controls. Skilljar is SOC 2 compliant and follows best practices for data protection to ensure your information remains safe and private.
+        - generic [ref=f35e140]:
+          - checkbox "How do I delete my learning activity or Skilljar account?" [ref=f35e141] [cursor=pointer]: 
+          - generic [ref=f35e142] [cursor=pointer]: How do I delete my learning activity or Skilljar account?
+          - article:
+            - paragraph [ref=f35e147]:
+              - text: You can request deletion of your learning activity by emailing
+              - link "academy-support@anthropic.com" [ref=f35e148] [cursor=pointer]:
+                - /url: mailto:academy-support@anthropic.com
+              - text: or deletion of your entire Skilljar account by emailing
+              - link "support@skilljar.com" [ref=f35e149] [cursor=pointer]:
+                - /url: mailto:support@skilljar.com
+              - text: . Your request will be processed in accordance with applicable privacy laws and our data retention policies. Note that some data may need to be retained for legitimate business purposes, such as compliance or security, but we'll delete all personal information where legally permissible.
+        - generic [ref=f35e150]:
+          - checkbox "Do I need an Anthropic account to access the learning content?" [ref=f35e151] [cursor=pointer]: 
+          - generic [ref=f35e152] [cursor=pointer]: Do I need an Anthropic account to access the learning content?
+          - article:
+            - paragraph [ref=f35e157]: No, you don't need an Anthropic account to access this learning content. The course is hosted on Skilljar and only requires a Skilljar account for access. However, if you want to use Claude AI services after completing the course, you would need to create a separate Anthropic account at claude.ai.
+    - generic [ref=f35e158]:
+      - navigation [ref=f35e159]
+      - generic [ref=f35e165]:
+        - generic [ref=f35e166]: © 2026 Anthropic PBC
+        - list [ref=f35e167]:
+          - listitem [ref=f35e168]:
+            - link [ref=f35e169] [cursor=pointer]:
+              - /url: https://www.youtube.com/@anthropic-ai
+          - listitem [ref=f35e173]:
+            - link "Visit our LinkedIn page" [ref=f35e174] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/anthropicresearch
+          - listitem [ref=f35e178]:
+            - link "Visit our X (formerly Twitter) profile" [ref=f35e179] [cursor=pointer]:
+              - /url: https://x.com/AnthropicAI

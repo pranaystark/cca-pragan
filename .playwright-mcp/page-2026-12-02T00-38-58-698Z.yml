@@ -1,0 +1,788 @@
+- generic [ref=f13e2]:
+  - link "Skip to main content" [ref=f13e3] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f13e4]:
+    - generic [ref=f13e5]:
+      - link [ref=f13e6] [cursor=pointer]:
+        - /url: /
+        - img "Claude" [ref=f13e7]
+      - generic [ref=f13e10]:
+        - navigation "Main" [ref=f13e11]:
+          - button "Product" [ref=f13e14] [cursor=pointer]
+          - button "Developers" [ref=f13e20] [cursor=pointer]
+          - button "Enterprise" [ref=f13e26] [cursor=pointer]
+          - button "Resources" [ref=f13e32] [cursor=pointer]
+          - button "Pricing" [ref=f13e38] [cursor=pointer]
+          - link "Login" [ref=f13e42] [cursor=pointer]:
+            - /url: https://claude.ai/login
+        - generic [ref=f13e43]:
+          - link "Contact sales" [ref=f13e44] [cursor=pointer]:
+            - /url: /contact-sales
+          - link "Try Claude" [ref=f13e45] [cursor=pointer]:
+            - /url: https://claude.ai
+    - navigation "Breadcrumb" [ref=f13e46]:
+      - generic [ref=f13e47]:
+        - list [ref=f13e48]:
+          - listitem [ref=f13e49]:
+            - link "Partners" [ref=f13e50] [cursor=pointer]:
+              - /url: /partners
+            - text: /
+          - listitem [ref=f13e51]: Powered by Claude
+        - button "Explore here" [ref=f13e55] [cursor=pointer]
+  - main [ref=f13e60]:
+    - generic [ref=f13e61]:
+      - generic [ref=f13e65]:
+        - generic [ref=f13e66]:
+          - heading "Powered by Claude" [level=1] [ref=f13e67]
+          - paragraph [ref=f13e68]: A curated list of businesses that use Claude to build better, faster, and safer.
+          - group [ref=f13e70]:
+            - link "Build with Claude" [ref=f13e71] [cursor=pointer]:
+              - /url: /platform/api
+        - img "Two stylized hands forming a connected node pair gesture, rendered in cream and dark colors, symbolizing network connection or partnership." [ref=f13e73]
+      - generic [ref=f13e81]:
+        - complementary [ref=f13e82]:
+          - generic [ref=f13e83]: Filter
+          - group [ref=f13e85]:
+            - generic "Usecase" [ref=f13e86] [cursor=pointer]
+        - generic [ref=f13e90]:
+          - status [ref=f13e91]: 66 partners
+          - generic [ref=f13e92]:
+            - link [ref=f13e93] [cursor=pointer]:
+              - /url: https://anything.com
+              - img "Anything" [ref=f13e96]
+              - generic [ref=f13e97]:
+                - paragraph [ref=f13e98]: Anything is the AI product engineer for the next wave of entrepreneurs. It is a conversational coding platform that turns plain English into real, production-ready apps, handling mobile, web, design, AI, backend, databases, auth, hosting, and payments.
+                - generic [ref=f13e99]: See solution
+            - link [ref=f13e103] [cursor=pointer]:
+              - /url: http://arcticwolf.com
+              - img "Artic Wolf" [ref=f13e106]
+              - generic [ref=f13e107]:
+                - paragraph [ref=f13e108]: The Arctic Wolf AI Security Assistant provides customers with self-guided access to deeper security insights within the Aurora Platform. It streamlines investigations and alert comprehension by delivering instant answers, contextual enrichment, and actionable summaries—combining the scale of the platform’s data lake with expertise from Arctic Wolf’s global SOCs.
+                - generic [ref=f13e109]: See solution
+            - link [ref=f13e113] [cursor=pointer]:
+              - /url: https://www.attention.com/
+              - img "Attention" [ref=f13e116]
+              - generic [ref=f13e117]:
+                - paragraph [ref=f13e118]: Attention is an AI-powered sales agent platform that automates post-call activities, scores conversations and opportunities, and enables intelligent search across customer interactions. The integrated AI agents handle CRM updates, provide revenue leaders with real-time sales visibility, and generate accurate enablement content and reports in minutes rather than days.
+                - generic [ref=f13e119]: See solution
+            - link [ref=f13e123] [cursor=pointer]:
+              - /url: https://augmentcode.com/
+              - img "Augment Code" [ref=f13e126]
+              - generic [ref=f13e127]:
+                - paragraph [ref=f13e128]: Augment Code provides AI-powered coding assistance and development tools that help developers write better code faster with intelligent suggestions and automation.
+                - generic [ref=f13e129]: See solution
+            - link [ref=f13e133] [cursor=pointer]:
+              - /url: https://base44.com/
+              - img "Base44" [ref=f13e136]
+              - generic [ref=f13e137]:
+                - paragraph [ref=f13e138]: Base44 is a platform that enables organizations to rapidly build secure, AI-powered web applications while maintaining scalability, security, and control.
+                - generic [ref=f13e139]: See solution
+            - link [ref=f13e143] [cursor=pointer]:
+              - /url: https://blitzy.com/
+              - img "Blitzy" [ref=f13e146]
+              - generic [ref=f13e147]:
+                - paragraph [ref=f13e148]: Blitzy is the first autonomous software development platform built for large, complex enterprise codebases. It ingests millions of lines of code, maps every dependency, then orchestrates thousands of specialized agents to plan, build, and validate production-ready code. Claude powers the core of this process, from relationally mapping entire codebases to writing, refining, and testing code before handing it back to engineers. ‍
+                - generic [ref=f13e149]: See solution
+            - link [ref=f13e153] [cursor=pointer]:
+              - /url: https://bolt.new/
+              - img "Bolt" [ref=f13e156]
+              - generic [ref=f13e157]:
+                - paragraph [ref=f13e158]: Bolt.new creates apps and websites through AI chat.
+                - generic [ref=f13e159]: See solution
+            - link [ref=f13e163] [cursor=pointer]:
+              - /url: https://www.brainlabsdigital.com/
+              - img "Brainlabs" [ref=f13e166]
+              - generic [ref=f13e167]:
+                - paragraph [ref=f13e168]: "Brainlabs is an independent, AI-native media agency spanning strategy and planning, paid search, paid social, SEO, influencer, creative, and data. Brainlabs uses Claude to run marketing workflows end to end: auditing brand narrative and buyer journeys, prioritizing and refreshing content from live AI-visibility data, and building client-ready decks and campaign assets. ‍"
+                - generic [ref=f13e169]: See solution
+            - link [ref=f13e173] [cursor=pointer]:
+              - /url: https://bubble.io/
+              - img "Bubble" [ref=f13e176]
+              - generic [ref=f13e177]:
+                - paragraph [ref=f13e178]: Bubble is an AI app development platform that combines the speed of AI with the control of visual development so that anyone can launch powerful, scalable web and mobile apps without code.
+                - generic [ref=f13e179]: See solution
+            - link [ref=f13e183] [cursor=pointer]:
+              - /url: https://www.builder.io/
+              - img "Builder.io" [ref=f13e186]
+              - generic [ref=f13e187]:
+                - paragraph [ref=f13e188]: Builder.io is a visual development platform that transforms design into production-ready code using AI. It integrates with Figma, any Git provider, and your backend through MCP and native integrations. Leveraging Anthropic, it helps teams generate and edit UI components, accelerating how they build, iterate, and ship digital experiences.
+                - generic [ref=f13e189]: See solution
+            - link [ref=f13e193] [cursor=pointer]:
+              - /url: https://circleci.com
+              - img "Circleci" [ref=f13e196]
+              - generic [ref=f13e197]:
+                - paragraph [ref=f13e198]: Ship trusted code at AI speed with the world’s first autonomous validation platform.
+                - generic [ref=f13e199]: See solution
+            - link [ref=f13e203] [cursor=pointer]:
+              - /url: https://clay.com/
+              - img "Clay" [ref=f13e206]
+              - generic [ref=f13e207]:
+                - paragraph [ref=f13e208]: Clay is a GTM development environment that helps companies turn any growth idea into reality through AI-powered data enrichment and automated workflows.
+                - generic [ref=f13e209]: See solution
+            - link [ref=f13e213] [cursor=pointer]:
+              - /url: https://www.coderabbit.ai/
+              - img "CodeRabbit" [ref=f13e216]
+              - generic [ref=f13e217]:
+                - paragraph [ref=f13e218]: CodeRabbit is an industry's leading AI code review platform that cuts review time and bugs in half. CodeRabbit delivers context-aware, automated code reviews that fix even difficult to identify bugs, and frees up developer time.
+                - generic [ref=f13e219]: See solution
+            - link [ref=f13e223] [cursor=pointer]:
+              - /url: https://cogent.com
+              - img "Cogent" [ref=f13e226]
+              - generic [ref=f13e227]:
+                - paragraph [ref=f13e228]: Cogent is the world’s first AI Taskforce for enterprise cybersecurity teams that fully automates the Vulnerability Management lifecycle.
+                - generic [ref=f13e229]: See solution
+            - link [ref=f13e233] [cursor=pointer]:
+              - /url: https://cursor.sh/
+              - img "Cursor" [ref=f13e236]
+              - generic [ref=f13e237]:
+                - paragraph [ref=f13e238]: Cursor is an AI-powered code editor built by Anysphere that provides intelligent code completion, generation, and editing capabilities to accelerate software development.
+                - generic [ref=f13e239]: See solution
+            - link [ref=f13e243] [cursor=pointer]:
+              - /url: https://databricks.com/
+              - img "Databricks" [ref=f13e246]
+              - generic [ref=f13e247]:
+                - paragraph [ref=f13e248]: Databricks provides a unified analytics platform for big data and machine learning, enabling organizations to process, analyze, and derive insights from large datasets.
+                - generic [ref=f13e249]: See solution
+            - link [ref=f13e253] [cursor=pointer]:
+              - /url: https://day.ai/
+              - img "Day.ai" [ref=f13e256]
+              - generic [ref=f13e257]:
+                - paragraph [ref=f13e258]: Day.ai is an AI-native CRM that brings the voice of the customer into every decision. Its product combines a meeting assistant, CRM and knowledge base into a single unified solution.
+                - generic [ref=f13e259]: See solution
+            - link [ref=f13e263] [cursor=pointer]:
+              - /url: https://devin.ai/
+              - img "Devin" [ref=f13e266]
+              - generic [ref=f13e267]:
+                - paragraph [ref=f13e268]: Devin is an autonomous AI software engineer that can write, run and test code - helping ambitious engineering teams crush their backlogs and build better software faster.
+                - generic [ref=f13e269]: See solution
+            - link [ref=f13e273] [cursor=pointer]:
+              - /url: https://dust.tt/
+              - img "Dust" [ref=f13e276]
+              - generic [ref=f13e277]:
+                - paragraph [ref=f13e278]: Dust is building AI assistants for work that help teams be more productive by automating workflows and providing intelligent insights across various business functions.
+                - generic [ref=f13e279]: See solution
+            - link [ref=f13e283] [cursor=pointer]:
+              - /url: https://elastic.co
+              - img "Elastic Search" [ref=f13e286]
+              - generic [ref=f13e287]:
+                - paragraph [ref=f13e288]: Elastic is the Search AI company helping organizations turn unstructured data into real-time results through a unified platform for search, observability, and security built on Elasticsearch. More than half of the Fortune 500 rely on Elastic’s distributed, open, cloud-ready solutions to build smarter, AI-powered applications. Elastic Attack Discovery leverages Claude to analyze alerts in customer's environment and identify threats.
+                - generic [ref=f13e289]: See solution
+            - link [ref=f13e293] [cursor=pointer]:
+              - /url: https://ellipsis.dev
+              - img "Ellipsis" [ref=f13e296]
+              - generic [ref=f13e297]:
+                - paragraph [ref=f13e298]: Ellipsis is an AI software developer that reviews code, fixes bugs, tracks engineering productivity, and automates workflows. Installed in over 67,000 repositories, Ellipsis increases engineering velocity by an average of 20%.
+                - generic [ref=f13e299]: See solution
+            - link [ref=f13e303] [cursor=pointer]:
+              - /url: https://emergent.ai
+              - img "Emergent.sh" [ref=f13e306]
+              - generic [ref=f13e307]:
+                - paragraph [ref=f13e308]: "Emergent is an AI app builder that turns ideas into monetizable software. Emergent builds autonomous coding agents that replace traditional software development by generating, testing, and deploying production applications directly from plain-language intent. The platform solves the hard part of AI-driven software creation: correctness, reliability, security, and scale in real production systems. 6M+ users across 190+ countries have built 6M+ applications on Emergent. ‍"
+                - generic [ref=f13e309]: See solution
+            - link [ref=f13e313] [cursor=pointer]:
+              - /url: https://factory.ai/
+              - img "Factory" [ref=f13e316]
+              - generic [ref=f13e317]:
+                - paragraph [ref=f13e318]: Factory is building AI-powered software development agents that automate coding tasks and help engineering teams ship products faster.
+                - generic [ref=f13e319]: See solution
+            - link [ref=f13e323] [cursor=pointer]:
+              - /url: http://finout.io
+              - img "Finout" [ref=f13e326]
+              - generic [ref=f13e327]:
+                - paragraph [ref=f13e328]: In the agentic era, infrastructure and spend change faster than teams can track. Finout makes FinOps work at that scale by turning complex, shared spend into reliable ownership, allocation, unit economics, and planning. With Finout's Claude integration, teams automatically ingest cost and usage data via Claude's Admin API, gaining visibility across models, tokens, service tiers, and workspaces—all alongside other cloud and SaaS spend in one unified view..
+                - generic [ref=f13e329]: See solution
+            - link [ref=f13e333] [cursor=pointer]:
+              - /url: https://gamma.app
+              - img "Gamma" [ref=f13e336]
+              - generic [ref=f13e337]:
+                - paragraph [ref=f13e338]: Gamma is an AI design partner for creating presentations, websites, social media, and documents. Over 50 million users create 700,000 presentations and assets daily.
+                - generic [ref=f13e339]: See solution
+            - link [ref=f13e343] [cursor=pointer]:
+              - /url: https://gc.ai/
+              - img "GC AI" [ref=f13e346]
+              - generic [ref=f13e347]:
+                - paragraph [ref=f13e348]: GC AI is a legal platform built on Claude, tailored for in-house legal teams. We use Claude to power contract analysis, redlining, and legal research workflows with domain-specific prompting, system-level context, and enterprise-grade guardrails delivering faster and more accurate legal outcomes. ‍
+                - generic [ref=f13e349]: See solution
+            - link [ref=f13e353] [cursor=pointer]:
+              - /url: http://genspark.ai/
+              - img "Genspark" [ref=f13e356]
+              - generic [ref=f13e357]:
+                - paragraph [ref=f13e358]: Genspark is the all-in-one AI workspace powering the future of work. AI Slides, AI Sheets, AI Docs, and more AI tools enable effortless "vibe working." Any office work can be done with a simple prompt now. The 3-day workweek is Genspark's vision.
+                - generic [ref=f13e359]: See solution
+            - link [ref=f13e363] [cursor=pointer]:
+              - /url: https://greptile.com/
+              - img "Greptile" [ref=f13e366]
+              - generic [ref=f13e367]:
+                - paragraph [ref=f13e368]: Greptile is an AI-powered code review and repository analysis tool that helps developers understand large codebases by providing intelligent code search and analysis.
+                - generic [ref=f13e369]: See solution
+            - link [ref=f13e373] [cursor=pointer]:
+              - /url: https://www.hackerone.com
+              - img "HackerOne" [ref=f13e376]
+              - generic [ref=f13e377]:
+                - paragraph [ref=f13e378]: Hai is HackerOne’s coordinated team of AI agents built to eliminate vulnerabilities at scale. It analyzes findings, prioritizes validated risk, generates actionable guidance, and mobilizes fixes across workflows so enterprises shift from managing vulnerabilities to achieving risk reduction with confidence.
+                - generic [ref=f13e379]: See solution
+            - link [ref=f13e383] [cursor=pointer]:
+              - /url: https://www.harvey.ai/
+              - img "Harvey" [ref=f13e386]
+              - generic [ref=f13e387]:
+                - paragraph [ref=f13e388]: Harvey is domain-specific AI for legal and professional services, streamlining workflows in contract analysis, due diligence, compliance, and litigation. Global law firms and Fortune 500 enterprises use Harvey to drive efficiency, value, and faster, smarter decision-making across their operations.
+                - generic [ref=f13e389]: See solution
+            - link [ref=f13e393] [cursor=pointer]:
+              - /url: https://highlightai.com
+              - img "Highlight AI" [ref=f13e396]
+              - generic [ref=f13e397]:
+                - paragraph [ref=f13e398]: Highlight AI is a context-aware desktop assistant that automatically detects meetings and tasks, transcribes calls, and helps with writing and research.
+                - generic [ref=f13e399]: See solution
+            - link [ref=f13e403] [cursor=pointer]:
+              - /url: https://www.hostinger.com/horizons
+              - img "Hostinger" [ref=f13e406]
+              - generic [ref=f13e407]:
+                - paragraph [ref=f13e408]: Hostinger is a world-leading web hosting provider dedicated to helping millions succeed online. They offer services including AI-powered Hostinger Horizons, designed to make online presence creation fast, affordable, and accessible for individuals and businesses worldwide.
+                - generic [ref=f13e409]: See solution
+            - link [ref=f13e413] [cursor=pointer]:
+              - /url: https://interop.io/
+              - img "Interop.io" [ref=f13e416]
+              - generic [ref=f13e417]:
+                - paragraph [ref=f13e418]: Interop.io provides enterprise integration platform and connectivity solutions, enabling seamless data flow and interoperability between different applications and systems.
+                - generic [ref=f13e419]: See solution
+            - link [ref=f13e423] [cursor=pointer]:
+              - /url: https://invideo.io/
+              - img "Invideo" [ref=f13e426]
+              - generic [ref=f13e427]:
+                - paragraph [ref=f13e428]: InVideo is an AI-powered video creation platform that helps users create professional videos quickly with AI-driven editing, templates, and automated workflows.
+                - generic [ref=f13e429]: See solution
+            - link [ref=f13e433] [cursor=pointer]:
+              - /url: http://www.iverify.io
+              - img "iVerify" [ref=f13e436]
+              - generic [ref=f13e437]:
+                - paragraph [ref=f13e438]: iVerify leads in mobile EDR, offering robust protection against mobile threats like fileless malware, smishing, malicious apps, ransomware, and credential theft on both iOS and Android. Its security platform spans consumer, enterprise, and government sectors, securing all workplace devices with privacy-focused BYOD and enterprise-grade solutions.
+                - generic [ref=f13e439]: See solution
+            - link [ref=f13e443] [cursor=pointer]:
+              - /url: https://www.jetbrains.com/
+              - img "Jetbrains" [ref=f13e446]
+              - generic [ref=f13e447]:
+                - paragraph [ref=f13e448]: JetBrains develops professional software development tools and IDEs, including IntelliJ IDEA, PyCharm, and other productivity tools for developers.
+                - generic [ref=f13e449]: See solution
+            - link [ref=f13e453] [cursor=pointer]:
+              - /url: https://julius.ai
+              - img "Julius AI" [ref=f13e456]
+              - generic [ref=f13e457]:
+                - paragraph [ref=f13e458]: Julius AI is an AI Data Analyst that lets anyone analyze data, get insights and create visualizations within seconds.
+                - generic [ref=f13e459]: See solution
+            - link [ref=f13e463] [cursor=pointer]:
+              - /url: https://lovable.dev/
+              - img "Lovable" [ref=f13e466]
+              - generic [ref=f13e467]:
+                - paragraph [ref=f13e468]: Lovable is an AI-powered development platform that helps teams build and deploy applications faster with intelligent code generation and automated workflows.
+                - generic [ref=f13e469]: See solution
+            - link [ref=f13e473] [cursor=pointer]:
+              - /url: https://www.magicschool.ai/?&utm_medium=referral&utm_campaign=anthropic
+              - img "Magic School" [ref=f13e476]
+              - generic [ref=f13e477]:
+                - paragraph [ref=f13e478]: MagicSchool is the trusted AI platform built for K–12, used by over 6 million educators. MagicSchool helps teachers save time and reduce burnout while improving student outcomes. With curriculum-aligned tools, district-level safety, and AI literacy for students, MagicSchool empowers schools to adopt AI responsibly and effectively.
+                - generic [ref=f13e479]: See solution
+            - link [ref=f13e483] [cursor=pointer]:
+              - /url: https://www.mintlify.com/
+              - img "Mintlify" [ref=f13e486]
+              - generic [ref=f13e487]:
+                - paragraph [ref=f13e488]: Mintlify is an AI‑native documentation platform that helps teams create, maintain, and scale beautiful documentation sites built for people and LLMs. Trusted by leading startups and enterprises, Mintlify streamlines authoring with modern workflows and AI tools.
+                - generic [ref=f13e489]: See solution
+            - link [ref=f13e493] [cursor=pointer]:
+              - /url: https://mirage.app/
+              - img "Mirage" [ref=f13e496]
+              - generic [ref=f13e497]:
+                - paragraph [ref=f13e498]: "Mirage is unlocking a new era of creative possibility. The Company offers two products: Captions, for generating and editing short-form videos, and Mirage Studio, for scaling video production. Powered by Mirage's foundation models, they allow creators, teams, and brands to ship more often, with higher-quality content. ‍"
+                - generic [ref=f13e499]: See solution
+            - link [ref=f13e503] [cursor=pointer]:
+              - /url: https://www.ninjatech.ai/
+              - img "NinjaTech AI" [ref=f13e506]
+              - generic [ref=f13e507]:
+                - paragraph [ref=f13e508]: SuperNinja, from NinjaTech AI, is a powerful AI agent for work—with its own virtual computer, it rapidly completes complex workflows from deep research to coding.
+                - generic [ref=f13e509]: See solution
+            - link [ref=f13e513] [cursor=pointer]:
+              - /url: https://notability.com/
+              - img "Notability" [ref=f13e516]
+              - generic [ref=f13e517]:
+                - paragraph [ref=f13e518]: Notability provides a toolkit for note-taking with innovative study features, helping users learn their content quicker and more efficiently.
+                - generic [ref=f13e519]: See solution
+            - link [ref=f13e523] [cursor=pointer]:
+              - /url: https://otter.ai/
+              - img "Otter" [ref=f13e526]
+              - generic [ref=f13e527]:
+                - paragraph [ref=f13e528]: Otter.ai provides AI-powered transcription and meeting notes services, automatically converting speech to text and generating summaries for meetings and conversations.
+                - generic [ref=f13e529]: See solution
+            - link [ref=f13e533] [cursor=pointer]:
+              - /url: https://parcha.ai
+              - img "Parch" [ref=f13e536]
+              - generic [ref=f13e537]:
+                - paragraph [ref=f13e538]: Parcha's AI agents helps fintechs and banks carry out financial crime compliance more efficiently and accurately. Companies like Airwallex, Pipe, Flutterwave and IG user Parcha's AI agents to carry out business due diligence, reduce false positives in AML screening and verify documentary evidence in real-time.
+                - generic [ref=f13e539]: See solution
+            - link [ref=f13e543] [cursor=pointer]:
+              - /url: https://www.qodo.ai/
+              - img "Qodo" [ref=f13e546]
+              - generic [ref=f13e547]:
+                - paragraph [ref=f13e548]: Qodo provides a unified platform for organizations to deploy and govern custom agents across the entire SDLC, from initial coding to advanced, agentic code review.
+                - generic [ref=f13e549]: See solution
+            - link [ref=f13e553] [cursor=pointer]:
+              - /url: https://replit.com/
+              - img "Replit" [ref=f13e556]
+              - generic [ref=f13e557]:
+                - paragraph [ref=f13e558]: With Replit, anyone—technical or non-technical—can build and deploy fully-functional, full-stack apps directly from their browser, without any installation, setup, or configuration.
+                - generic [ref=f13e559]: See solution
+            - link [ref=f13e563] [cursor=pointer]:
+              - /url: https://rork.com
+              - img "Rork" [ref=f13e566]
+              - generic [ref=f13e567]:
+                - paragraph [ref=f13e568]: Rork enables users to build a real mobile app using plain English, publish to the App Store in three clicks, and start a business.
+                - generic [ref=f13e569]: See solution
+            - link [ref=f13e573] [cursor=pointer]:
+              - /url: https://semgrep.dev
+              - img "Semgrep" [ref=f13e576]
+              - generic [ref=f13e577]:
+                - paragraph [ref=f13e578]: Semgrep Assistant provides recommendations to review, triage, and remediate security findings. Its Autotriage reduces backlogs up to 60% by eliminating false positives, and suggests which findings can be deferred or ignored. Assistant’s remediation guidance helps security teams scale by giving developers code suggestions to fix issues, right in their workflow.
+                - generic [ref=f13e579]: See solution
+            - link [ref=f13e583] [cursor=pointer]:
+              - /url: https://www.snowflake.com/en/product/features/cortex/
+              - img "Snowflake" [ref=f13e586]
+              - generic [ref=f13e587]:
+                - paragraph [ref=f13e588]: Snowflake powers the end-to-end data lifecycle - from ingesting and processing data to analyzing and modeling it, to building and sharing data and AI applications - helping engineers, analysts and leaders innovate faster and achieve more with their data.
+                - generic [ref=f13e589]: See solution
+            - link [ref=f13e593] [cursor=pointer]:
+              - /url: http://snyk.io
+              - img "Snyk" [ref=f13e596]
+              - generic [ref=f13e597]:
+                - paragraph [ref=f13e598]: Snyk’s AI Trust Platform helps manage and enhance enterprise security by providing an AI Bill of Materials (AI BoM) for visibility into models embedded in software. It also helps measure and mitigate novel risks like model jailbreaking through its AI model risk registry and strategic partnerships.
+                - generic [ref=f13e599]: See solution
+            - link [ref=f13e603] [cursor=pointer]:
+              - /url: https://socket.dev
+              - img "Socket Inc" [ref=f13e606]
+              - generic [ref=f13e607]:
+                - paragraph [ref=f13e608]: Socket's malicious package detection combines LLM-based code analysis with human expertise from our internal research team. This hybrid approach leverages automated AI analysis at scale alongside expert investigation, aided by LLM-powered tools, to identify malicious code and typosquatted packages, delivering continuous monitoring of open-source software packages.
+                - generic [ref=f13e609]: See solution
+            - link [ref=f13e613] [cursor=pointer]:
+              - /url: http://www.solveintelligence.com
+              - img "Solve Intelligence" [ref=f13e616]
+              - generic [ref=f13e617]:
+                - paragraph [ref=f13e618]: Solve Intelligence is the leading AI patent solution for IP teams and legal professionals globally. Over 400 IP teams across 6 continents use Solve Intelligence’s AI patent software for patent application drafting, prosecution, claim charts, and invention harvesting. Our AI assistant puts patent attorneys in the driving seat — generating first drafts of applications, crafting office action responses, analyzing prior art, and streamlining invention capture. ‍
+                - generic [ref=f13e619]: See solution
+            - link [ref=f13e623] [cursor=pointer]:
+              - /url: https://www.sonarsource.com
+              - img "SonarSource" [ref=f13e626]
+              - generic [ref=f13e627]:
+                - paragraph [ref=f13e628]: Sonar’s platform, SonarQube, provides AI code verification, helping developers automatically detect and fix quality, reliability, and security issues. Claude powers Sonar’s AI features across CI, IDEs, and AI agents. Sonar's solutions guide agentic development, verify agentic output, and solve identified issues via automated remediation.
+                - generic [ref=f13e629]: See solution
+            - link [ref=f13e633] [cursor=pointer]:
+              - /url: https://www.striderintel.com/
+              - img "Strider Technologies" [ref=f13e636]
+              - generic [ref=f13e637]:
+                - paragraph [ref=f13e638]: Strider’s AI-driven Strategic Intelligence Platform fuses proprietary and customer data to deliver unmatched insights on nation-state risks and competitive threats across an organizations ecosystem. By accelerating detection and response, the platform enables corporations and governments to outpace adversaries, mitigate risks, and protect critical technologies and assets.
+                - generic [ref=f13e639]: See solution
+            - link [ref=f13e643] [cursor=pointer]:
+              - /url: https://studyfetch.com/
+              - img "StudyFetch" [ref=f13e646]
+              - generic [ref=f13e647]:
+                - paragraph [ref=f13e648]: StudyFetch is an AI-powered learning platform that helps students create interactive study materials, flashcards, and quizzes from their course content.
+                - generic [ref=f13e649]: See solution
+            - link [ref=f13e653] [cursor=pointer]:
+              - /url: http://www.synack.com
+              - img "Synack" [ref=f13e656]
+              - generic [ref=f13e657]:
+                - paragraph [ref=f13e658]: Sara (Synack Autonomous Red Agent) enhances Synack’s Penetration Testing as a Service (PTaaS) platform by fusing autonomous AI capabilities with human-in-the-loop analysis, to deliver proactive, risk-based security validation.
+                - generic [ref=f13e659]: See solution
+            - link [ref=f13e663] [cursor=pointer]:
+              - /url: http://tabnine.com
+              - img "Tabnine" [ref=f13e666]
+              - generic [ref=f13e667]:
+                - paragraph [ref=f13e668]: Tabnine is an enterprise software company building AI infrastructure for modern development teams. Its platform embeds trusted, context-aware AI directly into the software development lifecycle, giving organizations the control, security, and governance required to run AI at scale in production environments.
+                - generic [ref=f13e669]: See solution
+            - link [ref=f13e673] [cursor=pointer]:
+              - /url: https://www.trailofbits.com/
+              - img "Trail of Bits" [ref=f13e676]
+              - generic [ref=f13e677]:
+                - paragraph [ref=f13e678]: Trail of Bits uses Claude to enhance program analysis for security and vulnerability research in source code. We develop custom tools targeting specific vulnerabilities and improve traditional security tools like fuzzing, rules-based analysis, and secure software configurations. Claude is ideal for rapid prototyping and exploring security-related ideas. ‍
+                - generic [ref=f13e679]: See solution
+            - link [ref=f13e683] [cursor=pointer]:
+              - /url: https://triplewhale.com
+              - img "Triple Whale" [ref=f13e686]
+              - generic [ref=f13e687]:
+                - paragraph [ref=f13e688]: Triple Whale is the agent-powered intelligence platform for faster, more confident decisions across your business.
+                - generic [ref=f13e689]: See solution
+            - link [ref=f13e693] [cursor=pointer]:
+              - /url: https://www.uptycs.com/
+              - img "Uptycs" [ref=f13e696]
+              - generic [ref=f13e697]:
+                - paragraph [ref=f13e698]: Uptycs delivers a Claude-powered AI security assistant that transforms security operations. By unifying CNAPP and XDR through a centralized security data lake, the intelligent platform enables natural conversation-driven investigations. Security teams detect threats faster, investigate deeper, and respond confidently—transforming hours of manual analysis into minutes.
+                - generic [ref=f13e699]: See solution
+            - link [ref=f13e703] [cursor=pointer]:
+              - /url: https://www.vanta.com/
+              - img "Vanta" [ref=f13e706]
+              - generic [ref=f13e707]:
+                - paragraph [ref=f13e708]: Vanta integrates with Claude via the Model Context Protocol to provide a natural language interface for compliance data. Users can query audits, controls, and evidence directly, automate reporting, and accelerate audits—making trust management faster, more transparent, and accessible to both technical and non-technical stakeholders.
+                - generic [ref=f13e709]: See solution
+            - link [ref=f13e713] [cursor=pointer]:
+              - /url: https://www.workato.com
+              - img "Workato" [ref=f13e716]
+              - generic [ref=f13e717]:
+                - paragraph [ref=f13e718]: Workato is the leading enterprise orchestration platform, connecting thousands of applications so businesses can automate workflows, integrate systems, and safely deploy AI agents to take real action with enterprise-grade governance, security, and control built in from the start.
+                - generic [ref=f13e719]: See solution
+            - link [ref=f13e723] [cursor=pointer]:
+              - /url: https://zapier.com/
+              - img "Zapier" [ref=f13e726]
+              - generic [ref=f13e727]:
+                - paragraph [ref=f13e728]: "Zapier uses Claude to power natural language workflow creation, autonomous AI agents, and an embedded copilot across its 9000+ connected apps: Claude's reasoning enables businesses to describe what they need in plain language, while Zapier's action layer executes it across CRMs, databases, communication tools, and more."
+                - generic [ref=f13e729]: See solution
+            - link [ref=f13e733] [cursor=pointer]:
+              - /url: https://zed.dev/
+              - img "Zed" [ref=f13e736]
+              - generic [ref=f13e737]:
+                - paragraph [ref=f13e738]: Zed is a next-generation code editor designed for high-performance collaboration with humans and AI.
+                - generic [ref=f13e739]: See solution
+            - link [ref=f13e743] [cursor=pointer]:
+              - /url: https://zencoder.ai/
+              - img "Zencoder" [ref=f13e746]
+              - generic [ref=f13e747]:
+                - paragraph [ref=f13e748]: Zencoder is an AI coding agent that enables developers to ship high-quality software faster by leveraging advanced reasoning to automate complex coding workflows, enhance accuracy, and dramatically improve productivity and reliability.
+                - generic [ref=f13e749]: See solution
+  - contentinfo [ref=f13e753]:
+    - generic [ref=f13e754]:
+      - generic [ref=f13e755]:
+        - generic [ref=f13e756]:
+          - generic [ref=f13e757]:
+            - link [ref=f13e758] [cursor=pointer]:
+              - /url: /
+              - img "Claude" [ref=f13e759]
+            - generic [ref=f13e763]:
+              - textbox "Ask Claude" [ref=f13e764]:
+                - /placeholder: How can I help you today?
+              - button "Submit" [ref=f13e765] [cursor=pointer]
+          - generic [ref=f13e770]:
+            - img "Anthropic" [ref=f13e771]
+            - paragraph [ref=f13e781]: © 2026 Anthropic PBC
+        - generic [ref=f13e783]:
+          - generic [ref=f13e784]:
+            - generic [ref=f13e785]:
+              - heading "Products" [level=2] [ref=f13e786]
+              - list [ref=f13e787]:
+                - listitem [ref=f13e788]:
+                  - link "Claude" [ref=f13e789] [cursor=pointer]:
+                    - /url: /product/overview
+                - listitem [ref=f13e790]:
+                  - link "Claude Code" [ref=f13e791] [cursor=pointer]:
+                    - /url: /product/claude-code
+                - listitem [ref=f13e792]:
+                  - link "Claude Cowork" [ref=f13e793] [cursor=pointer]:
+                    - /url: /product/cowork
+                - listitem [ref=f13e794]:
+                  - link "Claude Duet" [ref=f13e795] [cursor=pointer]:
+                    - /url: /product/claude-duet
+                - listitem [ref=f13e796]:
+                  - link "Claude Tag" [ref=f13e797] [cursor=pointer]:
+                    - /url: /product/tag
+                - listitem [ref=f13e798]:
+                  - link "Claude Science" [ref=f13e799] [cursor=pointer]:
+                    - /url: /product/claude-science
+                - listitem [ref=f13e800]:
+                  - link "Claude Security" [ref=f13e801] [cursor=pointer]:
+                    - /url: /product/claude-security
+                - listitem [ref=f13e802]:
+                  - link "Claude Ship" [ref=f13e803] [cursor=pointer]:
+                    - /url: /product/claude-ship
+                - listitem [ref=f13e804]:
+                  - link "Code Review" [ref=f13e805] [cursor=pointer]:
+                    - /url: /product/code-review
+                - listitem [ref=f13e806]:
+                  - link "Download app" [ref=f13e807] [cursor=pointer]:
+                    - /url: /download
+                - listitem [ref=f13e808]:
+                  - link "Pricing" [ref=f13e809] [cursor=pointer]:
+                    - /url: /pricing
+                - listitem [ref=f13e810]:
+                  - link "Log in" [ref=f13e811] [cursor=pointer]:
+                    - /url: https://claude.ai/login
+            - generic [ref=f13e812]:
+              - heading "Capabilities" [level=2] [ref=f13e813]
+              - list [ref=f13e814]:
+                - listitem [ref=f13e815]:
+                  - link "Artifacts" [ref=f13e816] [cursor=pointer]:
+                    - /url: /features/artifacts
+                - listitem [ref=f13e817]:
+                  - link "Design" [ref=f13e818] [cursor=pointer]:
+                    - /url: /product/design
+                - listitem [ref=f13e819]:
+                  - link "Connectors" [ref=f13e820] [cursor=pointer]:
+                    - /url: /marketplace/connectors-plugins
+                - listitem [ref=f13e821]:
+                  - link "Plugins" [ref=f13e822] [cursor=pointer]:
+                    - /url: /marketplace/plugins
+                - listitem [ref=f13e823]:
+                  - link "Skills" [ref=f13e824] [cursor=pointer]:
+                    - /url: /skills
+            - generic [ref=f13e825]:
+              - heading "Extensions" [level=2] [ref=f13e826]
+              - list [ref=f13e827]:
+                - listitem [ref=f13e828]:
+                  - link "Claude in Chrome" [ref=f13e829] [cursor=pointer]:
+                    - /url: /claude-in-chrome
+                - listitem [ref=f13e830]:
+                  - link "Claude for Google Workspace" [ref=f13e831] [cursor=pointer]:
+                    - /url: /claude-for-google-workspace
+                - listitem [ref=f13e832]:
+                  - link "Claude for Microsoft 365" [ref=f13e833] [cursor=pointer]:
+                    - /url: /claude-for-microsoft-365
+            - generic [ref=f13e834]:
+              - heading "Models" [level=2] [ref=f13e835]
+              - list [ref=f13e836]:
+                - listitem [ref=f13e837]:
+                  - link "Mythos (including Fable)" [ref=f13e838] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/claude/mythos
+                - listitem [ref=f13e839]:
+                  - link "Opus" [ref=f13e840] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/claude/opus
+                - listitem [ref=f13e841]:
+                  - link "Sonnet" [ref=f13e842] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/claude/sonnet
+                - listitem [ref=f13e843]:
+                  - link "Haiku" [ref=f13e844] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/claude/haiku
+          - generic [ref=f13e845]:
+            - generic [ref=f13e846]:
+              - heading "Enterprise" [level=2] [ref=f13e847]
+              - list [ref=f13e848]:
+                - listitem [ref=f13e849]:
+                  - link "Overview" [ref=f13e850] [cursor=pointer]:
+                    - /url: /solutions/enterprise
+                - listitem [ref=f13e851]:
+                  - link "Claude Code for Enterprise" [ref=f13e852] [cursor=pointer]:
+                    - /url: /product/claude-code/enterprise
+            - generic [ref=f13e853]:
+              - heading "Departments" [level=2] [ref=f13e854]
+              - list [ref=f13e855]:
+                - listitem [ref=f13e856]:
+                  - link "Customer support" [ref=f13e857] [cursor=pointer]:
+                    - /url: /solutions/customer-support
+                - listitem [ref=f13e858]:
+                  - link "Cybersecurity" [ref=f13e859] [cursor=pointer]:
+                    - /url: /solutions/cybersecurity
+                - listitem [ref=f13e860]:
+                  - link "Legal" [ref=f13e861] [cursor=pointer]:
+                    - /url: /solutions/legal
+                - listitem [ref=f13e862]:
+                  - link "Sales" [ref=f13e863] [cursor=pointer]:
+                    - /url: /solutions/sales
+            - generic [ref=f13e864]:
+              - heading "Industries" [level=2] [ref=f13e865]
+              - list [ref=f13e866]:
+                - listitem [ref=f13e867]:
+                  - link "Financial advisors" [ref=f13e868] [cursor=pointer]:
+                    - /url: /solutions/financial-advisors
+                - listitem [ref=f13e869]:
+                  - link "Financial services" [ref=f13e870] [cursor=pointer]:
+                    - /url: /solutions/financial-services
+                - listitem [ref=f13e871]:
+                  - link "Government" [ref=f13e872] [cursor=pointer]:
+                    - /url: /solutions/government
+                - listitem [ref=f13e873]:
+                  - link "Healthcare" [ref=f13e874] [cursor=pointer]:
+                    - /url: /solutions/healthcare
+                - listitem [ref=f13e875]:
+                  - link "Higher education" [ref=f13e876] [cursor=pointer]:
+                    - /url: /solutions/education
+                - listitem [ref=f13e877]:
+                  - link "K-12 teachers" [ref=f13e878] [cursor=pointer]:
+                    - /url: /solutions/teachers
+                - listitem [ref=f13e879]:
+                  - link "Life sciences" [ref=f13e880] [cursor=pointer]:
+                    - /url: /solutions/life-sciences
+                - listitem [ref=f13e881]:
+                  - link "Manufacturing" [ref=f13e882] [cursor=pointer]:
+                    - /url: /solutions/manufacturing
+                - listitem [ref=f13e883]:
+                  - link "Nonprofits" [ref=f13e884] [cursor=pointer]:
+                    - /url: /solutions/nonprofits
+                - listitem [ref=f13e885]:
+                  - link "Small business" [ref=f13e886] [cursor=pointer]:
+                    - /url: /solutions/small-business
+            - generic [ref=f13e887]:
+              - heading "Programs" [level=2] [ref=f13e888]
+              - list [ref=f13e889]:
+                - listitem [ref=f13e890]:
+                  - link "Campus" [ref=f13e891] [cursor=pointer]:
+                    - /url: /programs/campus
+                - listitem [ref=f13e892]:
+                  - link "Frontier Academy" [ref=f13e893] [cursor=pointer]:
+                    - /url: /programs/frontier-academy
+                - listitem [ref=f13e894]:
+                  - link "Scientists" [ref=f13e895] [cursor=pointer]:
+                    - /url: /programs/team-plan-for-scientists
+                - listitem [ref=f13e896]:
+                  - link "Startups" [ref=f13e897] [cursor=pointer]:
+                    - /url: /programs/startups
+          - generic [ref=f13e898]:
+            - generic [ref=f13e899]:
+              - heading "Developers" [level=2] [ref=f13e900]
+              - list [ref=f13e901]:
+                - listitem [ref=f13e902]:
+                  - link "Developer docs" [ref=f13e903] [cursor=pointer]:
+                    - /url: https://code.claude.com/docs/en/overview
+                - listitem [ref=f13e904]:
+                  - link "Developer blog" [ref=f13e905] [cursor=pointer]:
+                    - /url: https://claude.dev
+                - listitem [ref=f13e906]:
+                  - link "Community" [ref=f13e907] [cursor=pointer]:
+                    - /url: /community
+                - listitem [ref=f13e908]:
+                  - link "Console" [ref=f13e909] [cursor=pointer]:
+                    - /url: https://platform.claude.com/docs/en/home
+                - listitem [ref=f13e910]:
+                  - link "Engineering at Anthropic" [ref=f13e911] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/engineering
+            - generic [ref=f13e912]:
+              - heading "Platform" [level=2] [ref=f13e913]
+              - list [ref=f13e914]:
+                - listitem [ref=f13e915]:
+                  - link "Overview" [ref=f13e916] [cursor=pointer]:
+                    - /url: /platform/api
+                - listitem [ref=f13e917]:
+                  - link "Marketplace" [ref=f13e918] [cursor=pointer]:
+                    - /url: /marketplace
+                - listitem [ref=f13e919]:
+                  - link "Claude on AWS" [ref=f13e920] [cursor=pointer]:
+                    - /url: /partners/claude-on-aws
+                - listitem [ref=f13e921]:
+                  - link "Google Cloud" [ref=f13e922] [cursor=pointer]:
+                    - /url: /partners/google-cloud
+                - listitem [ref=f13e923]:
+                  - link "Microsoft Foundry" [ref=f13e924] [cursor=pointer]:
+                    - /url: /partners/microsoft-foundry
+                - listitem [ref=f13e925]:
+                  - link "Managed Agents" [ref=f13e926] [cursor=pointer]:
+                    - /url: /platform/claude-managed-agents
+            - generic [ref=f13e927]:
+              - heading "Resources" [level=2] [ref=f13e928]
+              - list [ref=f13e929]:
+                - listitem [ref=f13e930]:
+                  - link "Overview" [ref=f13e931] [cursor=pointer]:
+                    - /url: /resources
+                - listitem [ref=f13e932]:
+                  - link "Articles" [ref=f13e933] [cursor=pointer]:
+                    - /url: /resources/articles
+                - listitem [ref=f13e934]:
+                  - link "Webinars" [ref=f13e935] [cursor=pointer]:
+                    - /url: /resources/webinars
+                - listitem [ref=f13e936]:
+                  - link "Claude partner network" [ref=f13e937] [cursor=pointer]:
+                    - /url: /partners
+                - listitem [ref=f13e938]:
+                  - link "Claude Academy" [ref=f13e939] [cursor=pointer]:
+                    - /url: https://academy.claude.com/
+                - listitem [ref=f13e940]:
+                  - link "Customer stories" [ref=f13e941] [cursor=pointer]:
+                    - /url: /customers
+                - listitem [ref=f13e942]:
+                  - link "Events" [ref=f13e943] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/events
+                - listitem [ref=f13e944]:
+                  - link "Powered by Claude" [ref=f13e945] [cursor=pointer]:
+                    - /url: /partners/powered-by-claude
+                - listitem [ref=f13e946]:
+                  - link "Service partners" [ref=f13e947] [cursor=pointer]:
+                    - /url: /marketplace/service-partners
+            - generic [ref=f13e948]:
+              - heading "Help and security" [level=2] [ref=f13e949]
+              - list [ref=f13e950]:
+                - listitem [ref=f13e951]:
+                  - link "Availability" [ref=f13e952] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/legal/supported-regions
+                - listitem [ref=f13e953]:
+                  - link "Check files" [ref=f13e954] [cursor=pointer]:
+                    - /url: /check-files
+                - listitem [ref=f13e955]:
+                  - link "Regional compliance" [ref=f13e956] [cursor=pointer]:
+                    - /url: /regional-compliance
+                - listitem [ref=f13e957]:
+                  - link "Report abuse" [ref=f13e958] [cursor=pointer]:
+                    - /url: /form/anthropic-content-reporting
+                - listitem [ref=f13e959]:
+                  - link "Security and compliance" [ref=f13e960] [cursor=pointer]:
+                    - /url: https://trust.anthropic.com/
+                - listitem [ref=f13e961]:
+                  - link "Status" [ref=f13e962] [cursor=pointer]:
+                    - /url: https://status.anthropic.com/
+                - listitem [ref=f13e963]:
+                  - link "Support center" [ref=f13e964] [cursor=pointer]:
+                    - /url: https://support.claude.com/en/
+          - generic [ref=f13e965]:
+            - generic [ref=f13e966]:
+              - heading "Company" [level=2] [ref=f13e967]
+              - list [ref=f13e968]:
+                - listitem [ref=f13e969]:
+                  - link "Anthropic" [ref=f13e970] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/
+                - listitem [ref=f13e971]:
+                  - link "Careers" [ref=f13e972] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/careers
+                - listitem [ref=f13e973]:
+                  - link "Policy" [ref=f13e974] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/policy
+                - listitem [ref=f13e975]:
+                  - link "Research" [ref=f13e976] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/research
+                - listitem [ref=f13e977]:
+                  - link "Anthropic news" [ref=f13e978] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/news
+                - listitem [ref=f13e979]:
+                  - link "Policy on the AI Exponential" [ref=f13e980] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/policy-on-the-ai-exponential
+                - listitem [ref=f13e981]:
+                  - link "Responsible Scaling Policy" [ref=f13e982] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy
+                - listitem [ref=f13e983]:
+                  - link "Transparency" [ref=f13e984] [cursor=pointer]:
+                    - /url: https://anthropic.com/transparency
+            - generic [ref=f13e985]:
+              - heading "Terms and policies" [level=2] [ref=f13e986]
+              - list [ref=f13e987]:
+                - listitem [ref=f13e988]:
+                  - button "Privacy choices" [ref=f13e989] [cursor=pointer]
+                - listitem [ref=f13e990]:
+                  - link "Privacy policy" [ref=f13e991] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/legal/privacy
+                - listitem [ref=f13e992]:
+                  - link "Responsible disclosure policy" [ref=f13e993] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/responsible-disclosure-policy
+                - listitem [ref=f13e994]:
+                  - 'link "Terms of service: Commercial" [ref=f13e995] [cursor=pointer]':
+                    - /url: https://www.anthropic.com/legal/commercial-terms
+                - listitem [ref=f13e996]:
+                  - 'link "Terms of service: Consumer" [ref=f13e997] [cursor=pointer]':
+                    - /url: https://www.anthropic.com/legal/consumer-terms
+                - listitem [ref=f13e998]:
+                  - 'link "Terms of Service: US K-12" [ref=f13e999] [cursor=pointer]':
+                    - /url: https://anthropic.com/legal/k12-terms
+                - listitem [ref=f13e1000]:
+                  - 'link "Data Processing Agreement: US K-12" [ref=f13e1001] [cursor=pointer]':
+                    - /url: https://anthropic.com/legal/k12-dpa
+                - listitem [ref=f13e1002]:
+                  - link "Usage Policy" [ref=f13e1003] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/legal/aup
+      - generic [ref=f13e1004]:
+        - separator [ref=f13e1005]
+        - generic [ref=f13e1006]:
+          - generic [ref=f13e1007]:
+            - generic [ref=f13e1008]:
+              - link "X (Twitter)" [ref=f13e1009] [cursor=pointer]:
+                - /url: https://x.com/claudeai
+              - link "Threads" [ref=f13e1012] [cursor=pointer]:
+                - /url: https://www.threads.com/@claudeai
+              - link "LinkedIn" [ref=f13e1015] [cursor=pointer]:
+                - /url: https://www.linkedin.com/showcase/claude/
+              - link "YouTube" [ref=f13e1018] [cursor=pointer]:
+                - /url: https://www.youtube.com/@anthropic-ai
+              - link "Instagram" [ref=f13e1021] [cursor=pointer]:
+                - /url: https://www.instagram.com/claudeai
+            - link [ref=f13e1025] [cursor=pointer]:
+              - /url: https://www.google.com/preferences/source?q=claude.com
+              - img "Google" [ref=f13e1026]
+              - text: Add to Preferred Sources
+          - 'button "Language: English" [ref=f13e1030] [cursor=pointer]':
+            - generic [ref=f13e1034]: English

@@ -1,0 +1,180 @@
+- generic [ref=f38e2]:
+  - banner [ref=f38e3]:
+    - generic [ref=f38e4]:
+      - text: 
+      - link [ref=f38e5] [cursor=pointer]:
+        - /url: https://anthropic-partners.skilljar.com
+        - img "Go home" [ref=f38e6]
+    - generic [ref=f38e7]:
+      - generic "Header Navigation" [ref=f38e8]:
+        - link "Home" [ref=f38e9] [cursor=pointer]:
+          - /url: /
+        - button "Courses" [ref=f38e10]:
+          - text: Courses
+          - generic [ref=f38e12]: 
+        - button "Certifications and badges" [ref=f38e13]:
+          - text: Certifications and badges
+          - generic [ref=f38e15]: 
+        - link "Webinars" [ref=f38e16] [cursor=pointer]:
+          - /url: /page/webinars
+        - link "Partner Hub" [ref=f38e17] [cursor=pointer]:
+          - /url: https://partnerhub.claude.com
+      - generic:  
+      - link "Sign In" [ref=f38e19] [cursor=pointer]:
+        - /url: https://anthropic-partners.skilljar.com/auth/login?next=%2Fintroduction-to-model-context-protocol
+  - text:  
+  - generic [ref=f38e21]:
+    - generic [ref=f38e23]:
+      - generic [ref=f38e24]:
+        - generic [ref=f38e25]:
+          - link "Anthropic Academy" [ref=f38e26] [cursor=pointer]:
+            - /url: /
+          - text: /
+          - link "Courses" [ref=f38e27] [cursor=pointer]:
+            - /url: /
+        - heading "Introduction to Model Context Protocol" [level=1] [ref=f38e28]
+        - paragraph [ref=f38e29]: Learn how to build modular AI applications using MCP to connect Claude with external tools and data sources
+        - generic [ref=f38e30]:
+          - link "Enroll in Course" [ref=f38e31] [cursor=pointer]:
+            - /url: https://anthropic-partners.skilljar.com/checkout/1ntflg5se2veg
+          - generic [ref=f38e32]: FREE
+        - generic [ref=f38e33]:
+          - text: Already registered?
+          - link "Sign In" [ref=f38e34] [cursor=pointer]:
+            - /url: /auth/login?next=%2Fintroduction-to-model-context-protocol
+        - generic [ref=f38e35]:
+          - link "Share on X" [ref=f38e36] [cursor=pointer]:
+            - /url: "#"
+          - link "Share on LinkedIn" [ref=f38e40] [cursor=pointer]:
+            - /url: "#"
+      - generic [ref=f38e44]:
+        - generic [ref=f38e48]:
+          - application "Video Player - 001 - Welcome to the Course.mp4" [ref=f38e50]:
+            - generic [ref=f38e52]:
+              - generic [ref=f38e54] [cursor=pointer]
+              - generic [ref=f38e56]: 0 seconds of 1 minute, 4 secondsVolume 90%
+              - generic:
+                - button "Play" [ref=f38e57] [cursor=pointer]
+                - text: /
+          - text: 
+        - generic [ref=f38e59]:
+          - generic [ref=f38e60]:
+            - generic [ref=f38e61]: "16"
+            - generic [ref=f38e62]: lectures
+          - generic [ref=f38e63]:
+            - generic [ref=f38e64]: "1"
+            - generic [ref=f38e65]: hour of video
+          - generic [ref=f38e66]:
+            - generic [ref=f38e67]: "1"
+            - generic [ref=f38e68]: quiz
+          - generic [ref=f38e69]:
+            - generic [ref=f38e70]: ✓
+            - generic [ref=f38e71]: Certificate of completion
+    - generic [ref=f38e72]:
+      - generic [ref=f38e74]:
+        - heading "About this course" [level=2] [ref=f38e75]
+        - paragraph [ref=f38e76]: This course covers MCP, a protocol for connecting Claude to external services and data sources without manually writing tool schemas. You'll learn to build both MCP servers that expose tools, resources, and prompts, and MCP clients that consume them. The course includes a hands-on project where you implement a document management system using MCP.
+        - heading "Learning objectives" [level=3] [ref=f38e77]
+        - paragraph [ref=f38e78]: "By the end of this course, you'll be able to:"
+        - list [ref=f38e79]:
+          - listitem [ref=f38e80]: Understand MCP architecture and the client-server communication model
+          - listitem [ref=f38e81]: Build MCP servers that expose tools using the Python SDK
+          - listitem [ref=f38e82]: Implement MCP clients to connect your applications to MCP servers
+          - listitem [ref=f38e83]: Create resources for exposing data and prompts for pre-defined workflows
+          - listitem [ref=f38e84]: Test and debug MCP servers using the MCP Inspector
+          - listitem [ref=f38e85]: Choose between tools, resources, and prompts based on control patterns
+          - listitem [ref=f38e86]: Handle resource cleanup and async communication in MCP implementations
+        - heading "Prerequisites" [level=3] [ref=f38e87]
+        - list [ref=f38e88]:
+          - listitem [ref=f38e89]: Basic Python programming experience
+          - listitem [ref=f38e90]: Understanding of async/await patterns
+          - listitem [ref=f38e91]: Familiarity with API concepts
+        - heading "Who this course is for" [level=3] [ref=f38e92]
+        - paragraph [ref=f38e93]: Engineers who want to integrate Claude with external tools and services without writing tons of boilerplate integration code
+      - generic [ref=f38e94]:
+        - heading "Course sections" [level=2] [ref=f38e95]
+        - generic [ref=f38e96]:
+          - generic [ref=f38e98]:
+            - heading "MCP fundamentals & server development" [level=3] [ref=f38e99]
+            - text: 8 lessons
+          - paragraph [ref=f38e100]: Start with understanding MCP's architecture and why it exists. Build your first MCP server with tools using the Python SDK, then test it with the built-in inspector.
+          - generic [ref=f38e101]: Course preview images
+          - generic [ref=f38e102]:
+            - generic [ref=f38e103]:
+              - img "MCP architecture diagram showing client-server communication"
+            - generic [ref=f38e104]:
+              - img "Python code showing MCP server tool definitions"
+            - generic [ref=f38e105]:
+              - img "MCP Inspector interface testing tools"
+        - generic [ref=f38e106]:
+          - generic [ref=f38e108]:
+            - heading "MCP client implementation & advanced features" [level=3] [ref=f38e109]
+            - text: 8 lessons
+          - paragraph [ref=f38e110]: Build the client side to communicate with MCP servers. Implement resources for direct data access and prompts for pre-built instructions. See how everything connects in a complete application flow.
+          - generic [ref=f38e111]: Course preview images
+          - generic [ref=f38e112]:
+            - generic [ref=f38e113]:
+              - img "Client implementation code with session management"
+            - generic [ref=f38e114]:
+              - img "Resource and prompt implementation examples"
+            - generic [ref=f38e115]:
+              - img "Complete application flow diagram with MCP integration"
+  - contentinfo [ref=f38e116]:
+    - generic [ref=f38e118]:
+      - heading "Data and Privacy" [level=2] [ref=f38e119]
+      - generic [ref=f38e121]:
+        - generic [ref=f38e122]:
+          - checkbox "What is Skilljar and why am I logging into it?" [ref=f38e123] [cursor=pointer]: 
+          - generic [ref=f38e124] [cursor=pointer]: What is Skilljar and why am I logging into it?
+          - article:
+            - paragraph [ref=f38e129]: Skilljar is a learning management system that hosts our educational content. You're logging into it to access the Anthropic course materials. This separate platform allows us to provide interactive learning experiences, track your progress, and ensure you have access to all course resources in an organized way.
+        - generic [ref=f38e130]:
+          - checkbox "What information does Skilljar collect about my learning activity?" [ref=f38e131] [cursor=pointer]: 
+          - generic [ref=f38e132] [cursor=pointer]: What information does Skilljar collect about my learning activity?
+          - article:
+            - paragraph [ref=f38e137]:
+              - text: Skilljar collects basic learning analytics such as course progress, lesson completion status, quiz scores, and time spent on materials. This data helps us understand how you're progressing through the course and allows us to provide you with completion certificates. All data collection is focused on improving your learning experience, and is subject to
+              - link "Skilljar's Privacy Policy" [ref=f38e138] [cursor=pointer]:
+                - /url: https://www.skilljar.com/privacy
+              - text: .
+        - generic [ref=f38e139]:
+          - checkbox "How is my Skilljar data different from my Anthropic account data?" [ref=f38e140] [cursor=pointer]: 
+          - generic [ref=f38e141] [cursor=pointer]: How is my Skilljar data different from my Anthropic account data?
+          - article:
+            - paragraph [ref=f38e146]: Skilljar only tracks your learning progress within this course platform, while your Anthropic account manages your access to the Anthropic Console and/or Claude AI services.
+        - generic [ref=f38e147]:
+          - checkbox "Is Skilljar secure? Where is my data stored?" [ref=f38e148] [cursor=pointer]: 
+          - generic [ref=f38e149] [cursor=pointer]: Is Skilljar secure? Where is my data stored?
+          - article:
+            - paragraph [ref=f38e154]: Yes, Skilljar employs industry-standard security measures including data encryption, secure hosting, and regular security audits. Your learning data is stored on secure servers with appropriate access controls. Skilljar is SOC 2 compliant and follows best practices for data protection to ensure your information remains safe and private.
+        - generic [ref=f38e155]:
+          - checkbox "How do I delete my learning activity or Skilljar account?" [ref=f38e156] [cursor=pointer]: 
+          - generic [ref=f38e157] [cursor=pointer]: How do I delete my learning activity or Skilljar account?
+          - article:
+            - paragraph [ref=f38e162]:
+              - text: You can request deletion of your learning activity by emailing
+              - link "academy-support@anthropic.com" [ref=f38e163] [cursor=pointer]:
+                - /url: mailto:academy-support@anthropic.com
+              - text: or deletion of your entire Skilljar account by emailing
+              - link "support@skilljar.com" [ref=f38e164] [cursor=pointer]:
+                - /url: mailto:support@skilljar.com
+              - text: . Your request will be processed in accordance with applicable privacy laws and our data retention policies. Note that some data may need to be retained for legitimate business purposes, such as compliance or security, but we'll delete all personal information where legally permissible.
+        - generic [ref=f38e165]:
+          - checkbox "Do I need an Anthropic account to access the learning content?" [ref=f38e166] [cursor=pointer]: 
+          - generic [ref=f38e167] [cursor=pointer]: Do I need an Anthropic account to access the learning content?
+          - article:
+            - paragraph [ref=f38e172]: No, you don't need an Anthropic account to access this learning content. The course is hosted on Skilljar and only requires a Skilljar account for access. However, if you want to use Claude AI services after completing the course, you would need to create a separate Anthropic account at claude.ai.
+    - generic [ref=f38e173]:
+      - navigation [ref=f38e174]
+      - generic [ref=f38e180]:
+        - generic [ref=f38e181]: © 2026 Anthropic PBC
+        - list [ref=f38e182]:
+          - listitem [ref=f38e183]:
+            - link [ref=f38e184] [cursor=pointer]:
+              - /url: https://www.youtube.com/@anthropic-ai
+          - listitem [ref=f38e188]:
+            - link "Visit our LinkedIn page" [ref=f38e189] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/anthropicresearch
+          - listitem [ref=f38e193]:
+            - link "Visit our X (formerly Twitter) profile" [ref=f38e194] [cursor=pointer]:
+              - /url: https://x.com/AnthropicAI

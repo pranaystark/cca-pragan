@@ -1,0 +1,276 @@
+- generic [ref=f33e2]:
+  - banner [ref=f33e3]:
+    - generic [ref=f33e4]:
+      - text:    
+      - link [ref=f33e5] [cursor=pointer]:
+        - /url: https://anthropic-partners.skilljar.com
+        - img "Go home" [ref=f33e6]
+    - generic [ref=f33e7]:
+      - generic "Header Navigation" [ref=f33e8]:
+        - link "Home" [ref=f33e9] [cursor=pointer]:
+          - /url: /
+        - button "Courses" [ref=f33e10]:
+          - text: Courses
+          - generic [ref=f33e12]: 
+        - button "Certifications and badges" [ref=f33e13]:
+          - text: Certifications and badges
+          - generic [ref=f33e15]: 
+        - link "Webinars" [ref=f33e16] [cursor=pointer]:
+          - /url: /page/webinars
+        - link "Partner Hub" [ref=f33e17] [cursor=pointer]:
+          - /url: https://partnerhub.claude.com
+      - generic:  
+      - search [ref=f33e18]:
+        - generic [ref=f33e19]:
+          - textbox "Search" [ref=f33e20]
+          - text:  
+      - link "Sign In" [ref=f33e22] [cursor=pointer]:
+        - /url: https://anthropic-partners.skilljar.com/auth/login?next=%2Fpage%2Fpartner-certifications
+  - text:  
+  - navigation [ref=f33e23]:
+    - generic:   
+  - generic [ref=f33e25]:
+    - text:             
+    - generic [ref=f33e27]:
+      - region "Certification exams update" [ref=f33e28]:
+        - generic [ref=f33e32]:
+          - paragraph [ref=f33e33]: Certification exams update on December 7, 2026
+          - paragraph [ref=f33e34]: Updated exam guides are available now for the Associate – Foundations, Developer – Foundations, and Architect – Professional exams. Exams taken on or after December 7 will include updated content, so prepare with the guide that matches your exam date.
+          - link "View exam guides" [ref=f33e35] [cursor=pointer]:
+            - /url: /page/partner-certifications#sj-cert-table-section
+        - button "Dismiss" [ref=f33e36] [cursor=pointer]: ✕
+      - generic [ref=f33e37]:
+        - radiogroup "Page language" [ref=f33e42]:
+          - radio "English" [checked] [ref=f33e44] [cursor=pointer]
+          - radio "日本語" [ref=f33e45] [cursor=pointer]
+        - generic [ref=f33e46]:
+          - generic [ref=f33e47]:
+            - heading "Earn your Claude certification" [level=1] [ref=f33e48]
+            - paragraph [ref=f33e49]: Earn the credential built exclusively for Anthropic Partners. Validate the skills behind designing, advising, and delivering Claude solutions. Choose from three roles — Associate, Developer, and Architect — then prepare with free courses on the Anthropic Partner Academy.
+            - generic [ref=f33e50]:
+              - generic [ref=f33e51]:
+                - heading "Registering for an exam?" [level=2] [ref=f33e52]
+                - paragraph [ref=f33e53]: Find your exam and register from its page.
+                - link "Browse certifications" [ref=f33e54] [cursor=pointer]:
+                  - /url: "#sj-cert-table-section"
+              - generic [ref=f33e55]:
+                - heading "Already registered?" [level=2] [ref=f33e56]
+                - paragraph [ref=f33e57]: Sign in to the Partner Academy to access your Pearson account.
+                - link "Sign in to Partner Academy" [ref=f33e58] [cursor=pointer]:
+                  - /url: /auth/login?next=%2Fpage%2Fpartner-certifications
+            - paragraph [ref=f33e59]:
+              - text: New here?
+              - link "Start preparing →" [ref=f33e60] [cursor=pointer]:
+                - /url: https://anthropic-partners.skilljar.com/page/claude-certification-exam-prep-courses
+            - paragraph [ref=f33e61]:
+              - text: Not an Anthropic partner?
+              - link "Apply to become one →" [ref=f33e62] [cursor=pointer]:
+                - /url: https://claude.com/partners
+          - img "Certification illustration" [ref=f33e64]
+        - generic [ref=f33e65]:
+          - generic [ref=f33e66]:
+            - heading "Choose your role" [level=2] [ref=f33e67]
+            - paragraph [ref=f33e68]: Each certification maps to the work you already do. Start at Foundations, then advance to Professional where available.
+          - generic [ref=f33e69]:
+            - generic [ref=f33e70]:
+              - img "Associate" [ref=f33e72]
+              - heading "Associate" [level=3] [ref=f33e73]
+              - paragraph [ref=f33e74]: For consultants, sellers, and delivery leads who guide customers toward the right Claude use cases and set engagements up for success.
+              - link [ref=f33e76] [cursor=pointer]:
+                - /url: https://anthropic-partners.skilljar.com/claude-certified-associate-foundations-certification
+                - text: Associate – Foundations
+                - emphasis [ref=f33e78]: 
+              - generic [ref=f33e79]:
+                - emphasis [ref=f33e80]: 
+                - text: Does not count toward Claude Partner Network tier eligibility.
+            - generic [ref=f33e81]:
+              - img "Developer" [ref=f33e83]
+              - heading "Developer" [level=3] [ref=f33e84]
+              - paragraph [ref=f33e85]: For engineers who build with the Claude API, Claude Code, and Model Context Protocol — from first integration to production agents.
+              - generic [ref=f33e86]:
+                - link [ref=f33e87] [cursor=pointer]:
+                  - /url: https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification
+                  - text: Developer – Foundations
+                  - emphasis [ref=f33e89]: 
+                - link [ref=f33e90] [cursor=pointer]:
+                  - /url: /claude-certified-developer-professional-certification
+                  - text: Developer – Professional
+                  - emphasis [ref=f33e92]: 
+            - generic [ref=f33e93]:
+              - img "Architect" [ref=f33e95]
+              - heading "Architect" [level=3] [ref=f33e96]
+              - paragraph [ref=f33e97]: For partners who design Claude solutions end to end — choosing deployment platforms, shaping agentic architectures, and planning for evaluation, cost, and safety.
+              - generic [ref=f33e98]:
+                - link [ref=f33e99] [cursor=pointer]:
+                  - /url: https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification
+                  - text: Architect – Foundations
+                  - emphasis [ref=f33e101]: 
+                - link [ref=f33e102] [cursor=pointer]:
+                  - /url: https://anthropic-partners.skilljar.com/claude-certified-architect-professional-certification
+                  - text: Architect – Professional
+                  - emphasis [ref=f33e104]: 
+        - generic [ref=f33e105]:
+          - heading "All certifications" [level=2] [ref=f33e106]
+          - paragraph [ref=f33e107]: Three exams update on December 7, 2026. Use the guide that matches your exam date.
+          - generic [ref=f33e108]:
+            - generic [ref=f33e109]:
+              - generic [ref=f33e110]: Certification
+              - generic [ref=f33e111]: Language
+              - generic [ref=f33e112]: Price
+              - generic [ref=f33e113]: Prep courses
+              - generic [ref=f33e114]: Exam guide, testing through Dec 6
+              - generic [ref=f33e115]: Exam guide, testing Dec 7 or later
+              - generic [ref=f33e116]: Register
+            - generic [ref=f33e117]:
+              - generic [ref=f33e118]: Claude Certified Associate – Foundations
+              - generic [ref=f33e119]: English, Japanese
+              - generic [ref=f33e120]: $99 USD
+              - link [ref=f33e121] [cursor=pointer]:
+                - /url: https://anthropic-partners.skilljar.com/path/claude-certified-associate-foundations
+                - text: Prep courses
+                - emphasis [ref=f33e122]: 
+              - link [ref=f33e123] [cursor=pointer]:
+                - /url: https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946524/Claude_Certified_Associate_-_Foundations_Exam_Guide.pdf
+                - text: For exams through Dec 6
+                - emphasis [ref=f33e124]: 
+              - link [ref=f33e125] [cursor=pointer]:
+                - /url: https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf
+                - text: For exams from Dec 7
+                - emphasis [ref=f33e126]: 
+              - link "Register" [ref=f33e127] [cursor=pointer]:
+                - /url: https://anthropic-partners.skilljar.com/claude-certified-associate-foundations-certification
+            - generic [ref=f33e128]:
+              - generic [ref=f33e129]: Claude Certified Developer – Foundations
+              - generic [ref=f33e130]: English, Japanese
+              - generic [ref=f33e131]: $125 USD
+              - link [ref=f33e132] [cursor=pointer]:
+                - /url: https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations
+                - text: Prep courses
+                - emphasis [ref=f33e133]: 
+              - link [ref=f33e134] [cursor=pointer]:
+                - /url: https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf
+                - text: For exams through Dec 6
+                - emphasis [ref=f33e135]: 
+              - link [ref=f33e136] [cursor=pointer]:
+                - /url: https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf
+                - text: For exams from Dec 7
+                - emphasis [ref=f33e137]: 
+              - link "Register" [ref=f33e138] [cursor=pointer]:
+                - /url: https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification
+            - generic [ref=f33e139]:
+              - generic [ref=f33e140]: Claude Certified Developer – Professional
+              - generic [ref=f33e141]: English, Japanese
+              - generic [ref=f33e142]: $175 USD
+              - link [ref=f33e143] [cursor=pointer]:
+                - /url: /path/claude-certified-developer-professional
+                - text: Prep courses
+                - emphasis [ref=f33e144]: 
+              - link [ref=f33e145] [cursor=pointer]:
+                - /url: https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794947325/Claude_Certified_Developer-Professional_Exam_Guide.pdf
+                - text: Exam guide
+                - emphasis [ref=f33e146]: 
+              - generic [ref=f33e147]: Same guide
+              - link "Register" [ref=f33e148] [cursor=pointer]:
+                - /url: /claude-certified-developer-professional-certification
+            - generic [ref=f33e149]:
+              - generic [ref=f33e150]: Claude Certified Architect – Foundations
+              - generic [ref=f33e151]: English, Japanese
+              - generic [ref=f33e152]: $125 USD
+              - link [ref=f33e153] [cursor=pointer]:
+                - /url: https://anthropic-partners.skilljar.com/page/claude-certified-architect-foundations-prep-courses
+                - text: Prep courses
+                - emphasis [ref=f33e154]: 
+              - link [ref=f33e155] [cursor=pointer]:
+                - /url: https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf
+                - text: Exam guide
+                - emphasis [ref=f33e156]: 
+              - generic [ref=f33e157]: Same guide
+              - link "Register" [ref=f33e158] [cursor=pointer]:
+                - /url: https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification
+            - generic [ref=f33e159]:
+              - generic [ref=f33e160]: Claude Certified Architect – Professional
+              - generic [ref=f33e161]: English, Japanese
+              - generic [ref=f33e162]: $175 USD
+              - link [ref=f33e163] [cursor=pointer]:
+                - /url: https://anthropic-partners.skilljar.com/path/claude-certified-architect-professional
+                - text: Prep courses
+                - emphasis [ref=f33e164]: 
+              - link [ref=f33e165] [cursor=pointer]:
+                - /url: https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf
+                - text: For exams through Dec 6
+                - emphasis [ref=f33e166]: 
+              - link [ref=f33e167] [cursor=pointer]:
+                - /url: https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf
+                - text: For exams from Dec 7
+                - emphasis [ref=f33e168]: 
+              - link "Register" [ref=f33e169] [cursor=pointer]:
+                - /url: https://anthropic-partners.skilljar.com/claude-certified-architect-professional-certification
+          - paragraph [ref=f33e170]: Register once for either language. You choose your exam language when you schedule.
+        - generic [ref=f33e172]:
+          - generic [ref=f33e173]:
+            - heading "Help shape Claude certifications" [level=3] [ref=f33e174]
+            - paragraph [ref=f33e175]: We're building the assessments that validate Claude skills and knowledge, and we want hands-on Claude experts involved in shaping them. Join our SME network to help define what gets tested, review questions, or set passing standards. Signing up takes five minutes and doesn't commit you to anything. We'll reach out when a project fits your background.
+          - link [ref=f33e176] [cursor=pointer]:
+            - /url: https://docs.google.com/forms/d/e/1FAIpQLSd5c4S22qfUwxRBBQEqrbnTfktRr-hobdf8MJ787wstoyXdlw/viewform
+            - text: Join the SME network
+            - emphasis [ref=f33e177]: 
+    - text: 
+  - contentinfo [ref=f33e178]:
+    - generic [ref=f33e180]:
+      - heading "Data and Privacy" [level=2] [ref=f33e181]
+      - generic [ref=f33e183]:
+        - generic [ref=f33e184]:
+          - checkbox "What is Skilljar and why am I logging into it?" [ref=f33e185] [cursor=pointer]: 
+          - generic [ref=f33e186] [cursor=pointer]: What is Skilljar and why am I logging into it?
+          - article:
+            - paragraph [ref=f33e191]: Skilljar is a learning management system that hosts our educational content. You're logging into it to access the Anthropic course materials. This separate platform allows us to provide interactive learning experiences, track your progress, and ensure you have access to all course resources in an organized way.
+        - generic [ref=f33e192]:
+          - checkbox "What information does Skilljar collect about my learning activity?" [ref=f33e193] [cursor=pointer]: 
+          - generic [ref=f33e194] [cursor=pointer]: What information does Skilljar collect about my learning activity?
+          - article:
+            - paragraph [ref=f33e199]:
+              - text: Skilljar collects basic learning analytics such as course progress, lesson completion status, quiz scores, and time spent on materials. This data helps us understand how you're progressing through the course and allows us to provide you with completion certificates. All data collection is focused on improving your learning experience, and is subject to
+              - link "Skilljar's Privacy Policy" [ref=f33e200] [cursor=pointer]:
+                - /url: https://www.skilljar.com/privacy
+              - text: .
+        - generic [ref=f33e201]:
+          - checkbox "How is my Skilljar data different from my Anthropic account data?" [ref=f33e202] [cursor=pointer]: 
+          - generic [ref=f33e203] [cursor=pointer]: How is my Skilljar data different from my Anthropic account data?
+          - article:
+            - paragraph [ref=f33e208]: Skilljar only tracks your learning progress within this course platform, while your Anthropic account manages your access to the Anthropic Console and/or Claude AI services.
+        - generic [ref=f33e209]:
+          - checkbox "Is Skilljar secure? Where is my data stored?" [ref=f33e210] [cursor=pointer]: 
+          - generic [ref=f33e211] [cursor=pointer]: Is Skilljar secure? Where is my data stored?
+          - article:
+            - paragraph [ref=f33e216]: Yes, Skilljar employs industry-standard security measures including data encryption, secure hosting, and regular security audits. Your learning data is stored on secure servers with appropriate access controls. Skilljar is SOC 2 compliant and follows best practices for data protection to ensure your information remains safe and private.
+        - generic [ref=f33e217]:
+          - checkbox "How do I delete my learning activity or Skilljar account?" [ref=f33e218] [cursor=pointer]: 
+          - generic [ref=f33e219] [cursor=pointer]: How do I delete my learning activity or Skilljar account?
+          - article:
+            - paragraph [ref=f33e224]:
+              - text: You can request deletion of your learning activity by emailing
+              - link "academy-support@anthropic.com" [ref=f33e225] [cursor=pointer]:
+                - /url: mailto:academy-support@anthropic.com
+              - text: or deletion of your entire Skilljar account by emailing
+              - link "support@skilljar.com" [ref=f33e226] [cursor=pointer]:
+                - /url: mailto:support@skilljar.com
+              - text: . Your request will be processed in accordance with applicable privacy laws and our data retention policies. Note that some data may need to be retained for legitimate business purposes, such as compliance or security, but we'll delete all personal information where legally permissible.
+        - generic [ref=f33e227]:
+          - checkbox "Do I need an Anthropic account to access the learning content?" [ref=f33e228] [cursor=pointer]: 
+          - generic [ref=f33e229] [cursor=pointer]: Do I need an Anthropic account to access the learning content?
+          - article:
+            - paragraph [ref=f33e234]: No, you don't need an Anthropic account to access this learning content. The course is hosted on Skilljar and only requires a Skilljar account for access. However, if you want to use Claude AI services after completing the course, you would need to create a separate Anthropic account at claude.ai.
+    - generic [ref=f33e235]:
+      - navigation [ref=f33e236]
+      - generic [ref=f33e242]:
+        - generic [ref=f33e243]: © 2026 Anthropic PBC
+        - list [ref=f33e244]:
+          - listitem [ref=f33e245]:
+            - link [ref=f33e246] [cursor=pointer]:
+              - /url: https://www.youtube.com/@anthropic-ai
+          - listitem [ref=f33e250]:
+            - link "Visit our LinkedIn page" [ref=f33e251] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/anthropicresearch
+          - listitem [ref=f33e255]:
+            - link "Visit our X (formerly Twitter) profile" [ref=f33e256] [cursor=pointer]:
+              - /url: https://x.com/AnthropicAI

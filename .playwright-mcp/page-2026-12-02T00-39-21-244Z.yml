@@ -1,0 +1,1078 @@
+- generic [active] [ref=f19e1]:
+  - generic [ref=f19e3]:
+    - banner [ref=f19e4]:
+      - link "Claude Platform Docs Home" [ref=f19e5] [cursor=pointer]:
+        - /url: /docs/en/home
+        - generic [ref=f19e6]: Claude Platform Docs
+      - navigation [ref=f19e12]:
+        - list [ref=f19e13]:
+          - listitem [ref=f19e14]:
+            - link "Messages" [ref=f19e15] [cursor=pointer]:
+              - /url: /docs/en/intro
+          - listitem [ref=f19e16]:
+            - link "Managed Agents" [ref=f19e17] [cursor=pointer]:
+              - /url: /docs/en/managed-agents/overview
+          - listitem [ref=f19e18]:
+            - link "Admin" [ref=f19e19] [cursor=pointer]:
+              - /url: /docs/en/manage-claude/administering-claude
+          - listitem [ref=f19e20]:
+            - button "Resources" [ref=f19e24] [cursor=pointer]:
+              - text: Resources
+              - generic [aria-hidden] [ref=f19e25]: 
+      - generic [ref=f19e27]:
+        - link [ref=f19e28] [cursor=pointer]:
+          - /url: /docs/en/api/overview
+          - generic [ref=f19e31]:
+            - generic [aria-hidden] [ref=f19e32]: 
+            - text: API reference
+        - separator [aria-hidden] [ref=f19e33]
+        - generic [ref=f19e34]:
+          - 'button "Color theme: System" [ref=f19e35] [cursor=pointer]':
+            - generic [aria-hidden] [ref=f19e39]: 
+          - 'button "Language: English" [ref=f19e40] [cursor=pointer]':
+            - generic [ref=f19e43]:
+              - text: English
+              - generic [aria-hidden] [ref=f19e44]: 
+        - link [ref=f19e45] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f19e48]:
+            - generic [aria-hidden] [ref=f19e49]: 
+            - text: Console
+        - link "Log in" [ref=f19e50] [cursor=pointer]:
+          - /url: /login?returnTo=%2Fdocs%2Fen%2Fbuild-with-claude%2Foverview
+    - generic [ref=f19e55]:
+      - complementary "Docs navigation" [ref=f19e56]:
+        - button "Search documentation" [ref=f19e59] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f19e60]: 
+          - generic [ref=f19e61]: Search
+          - generic [ref=f19e63]:
+            - generic [ref=f19e64]: ⌘
+            - generic [ref=f19e65]: K
+        - generic [ref=f19e70]:
+          - generic [ref=f19e71]:
+            - generic [ref=f19e72]: First steps
+            - link "Intro to Claude" [ref=f19e73] [cursor=pointer]:
+              - /url: /docs/en/intro
+            - link "Quickstart" [ref=f19e75] [cursor=pointer]:
+              - /url: /docs/en/get-started
+            - link "Connect to the API" [ref=f19e79] [cursor=pointer]:
+              - /url: /docs/en/manage-claude/authentication
+          - generic [ref=f19e81]:
+            - generic [ref=f19e82]: Building with Claude
+            - link "Features overview" [ref=f19e83] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/overview
+            - link "Using the Messages API" [ref=f19e85] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/working-with-messages
+            - link "Stop reasons and fallback" [ref=f19e87] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/handling-stop-reasons
+            - link "Refusals and fallback" [ref=f19e89] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/refusals-and-fallback
+            - link "Fallback credit" [ref=f19e91] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/fallback-credit
+            - link "Text watermark" [ref=f19e93] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/text-watermark
+          - generic [ref=f19e95]:
+            - generic [ref=f19e96]: Model capabilities
+            - link "Task budgets (beta)" [ref=f19e97] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/task-budgets
+            - link "Fast mode" [ref=f19e99] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/fast-mode
+            - link "Structured outputs" [ref=f19e101] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/structured-outputs
+            - link "Citations" [ref=f19e103] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/citations
+            - link "Streaming Messages" [ref=f19e105] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/streaming
+            - link "Batch processing" [ref=f19e107] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/batch-processing
+            - link "Search results" [ref=f19e109] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/search-results
+            - link "Streaming refusals" [ref=f19e111] [cursor=pointer]:
+              - /url: /docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals
+            - link "Multilingual support" [ref=f19e113] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/multilingual-support
+            - link "Embeddings" [ref=f19e115] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/embeddings
+            - link "Effort" [ref=f19e119] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/effort
+            - link "Thinking" [ref=f19e123] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/thinking
+          - generic [ref=f19e125]:
+            - generic [ref=f19e126]: Tools
+            - link "Overview" [ref=f19e127] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/overview
+            - link "How tool use works" [ref=f19e129] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/how-tool-use-works
+            - 'link "Tutorial: Build a tool-using agent" [ref=f19e131] [cursor=pointer]':
+              - /url: /docs/en/agents-and-tools/tool-use/build-a-tool-using-agent
+            - link "Define tools" [ref=f19e133] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/define-tools
+            - link "Handle tool calls" [ref=f19e135] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/handle-tool-calls
+            - link "Parallel tool use" [ref=f19e137] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/parallel-tool-use
+            - link "Tool runner (SDK)" [ref=f19e139] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/tool-runner
+            - link "Strict tool use" [ref=f19e141] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/strict-tool-use
+            - link "Server tools" [ref=f19e143] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/server-tools
+            - link "Web search tool" [ref=f19e145] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/web-search-tool
+            - link "Web fetch tool" [ref=f19e147] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/web-fetch-tool
+            - link "Code execution tool" [ref=f19e149] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/code-execution-tool
+            - link "Advisor tool" [ref=f19e151] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/advisor-tool
+            - link "Tool search tool" [ref=f19e153] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/tool-search-tool
+            - link "Memory tool" [ref=f19e155] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/memory-tool
+            - link "Bash tool" [ref=f19e157] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/bash-tool
+            - link "Text editor tool" [ref=f19e159] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/text-editor-tool
+            - link "Browser and computer use (SDK)" [ref=f19e161] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/browser-use-sdk
+            - link "Computer use tool" [ref=f19e163] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/computer-use-tool
+            - link "Browser use tool" [ref=f19e165] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/browser-use-tool
+            - link "Troubleshooting" [ref=f19e167] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/troubleshooting-tool-use
+          - generic [ref=f19e169]:
+            - generic [ref=f19e170]: Tool infrastructure
+            - link "Tool reference" [ref=f19e171] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/tool-reference
+            - link "Manage tool context" [ref=f19e173] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/manage-tool-context
+            - link "Tool combinations" [ref=f19e175] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/tool-combinations
+            - link "Tool use with prompt caching" [ref=f19e177] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching
+            - link "Programmatic tool calling" [ref=f19e179] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/programmatic-tool-calling
+            - link "Fine-grained tool streaming" [ref=f19e181] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming
+          - generic [ref=f19e183]:
+            - generic [ref=f19e184]: Context management
+            - link "Context windows" [ref=f19e185] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/context-windows
+            - link "Context editing" [ref=f19e187] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/context-editing
+            - link "Prompt caching" [ref=f19e189] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/prompt-caching
+            - link "Message threads" [ref=f19e191] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/message-threads
+            - link "Mid-conversation messages" [ref=f19e193] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/mid-conversation-system-messages
+            - link "Build an orchestration mode" [ref=f19e195] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/mid-conversation-effort-example
+            - link "Cache diagnostics" [ref=f19e197] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/cache-diagnostics
+            - link "Token counting" [ref=f19e199] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/token-counting
+            - link "Compaction" [ref=f19e203] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/compaction
+          - generic [ref=f19e205]:
+            - generic [ref=f19e206]: Working with files
+            - link "Files API" [ref=f19e207] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/files
+            - link "PDF support" [ref=f19e209] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/pdf-support
+            - link "Images and vision" [ref=f19e213] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/vision
+          - generic [ref=f19e215]:
+            - generic [ref=f19e216]: Skills
+            - link "Overview" [ref=f19e217] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/agent-skills/overview
+            - link "Quickstart" [ref=f19e219] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/agent-skills/quickstart
+            - link "Best practices" [ref=f19e221] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/agent-skills/best-practices
+            - link "Skills for enterprise" [ref=f19e223] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/agent-skills/enterprise
+            - link "Skills in the API" [ref=f19e225] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/skills-guide
+          - generic [ref=f19e227]:
+            - generic [ref=f19e228]: MCP
+            - link "Remote MCP servers" [ref=f19e229] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/remote-mcp-servers
+            - link "MCP connector" [ref=f19e231] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/mcp-connector
+            - link "MCP tunnels" [ref=f19e235] [cursor=pointer]:
+              - /url: /docs/en/agents-and-tools/mcp-tunnels/overview
+          - generic [ref=f19e237]:
+            - generic [ref=f19e238]: OpenTelemetry
+            - link "Overview" [ref=f19e239] [cursor=pointer]:
+              - /url: /docs/en/manage-claude/opentelemetry
+            - link "Get Anthropic SDK spans" [ref=f19e241] [cursor=pointer]:
+              - /url: /docs/en/manage-claude/opentelemetry/sdk
+            - link "Get Claude API spans" [ref=f19e243] [cursor=pointer]:
+              - /url: /docs/en/manage-claude/opentelemetry/api
+          - generic [ref=f19e245]:
+            - generic [ref=f19e246]: Claude on cloud platforms
+            - link "Amazon Bedrock (mantle)" [ref=f19e247] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/claude-in-amazon-bedrock
+            - link "Amazon Bedrock (runtime)" [ref=f19e249] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/claude-on-amazon-bedrock-legacy
+            - link "Claude Platform on AWS" [ref=f19e251] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/claude-platform-on-aws
+            - link "Microsoft Foundry" [ref=f19e253] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/claude-in-microsoft-foundry
+            - link "Google Cloud" [ref=f19e257] [cursor=pointer]:
+              - /url: /docs/en/build-with-claude/claude-models-on-google-cloud/overview
+      - main [ref=f19e260]:
+        - generic [ref=f19e262]:
+          - article [ref=f19e263]:
+            - generic [ref=f19e264]:
+              - generic [ref=f19e265]:
+                - generic [ref=f19e267]:
+                  - link "Messages" [ref=f19e268] [cursor=pointer]:
+                    - /url: /docs/en/intro
+                  - generic [aria-hidden] [ref=f19e269]: 
+                  - generic [ref=f19e270]: Building with Claude
+                - generic [ref=f19e271]:
+                  - heading "Features overview" [level=1] [ref=f19e272]
+                  - generic [ref=f19e274]:
+                    - group "Copy page" [ref=f19e276]:
+                      - button [ref=f19e279] [cursor=pointer]:
+                        - generic [ref=f19e282]:
+                          - generic [aria-hidden] [ref=f19e283]: 
+                          - text: Copy page
+                      - button "More options" [ref=f19e287] [cursor=pointer]:
+                        - generic [aria-hidden] [ref=f19e291]: 
+                    - status [ref=f19e292]
+                - paragraph [ref=f19e294]: Explore Claude’s advanced features and capabilities.
+              - paragraph [ref=f19e295]:
+                - text: For each feature’s eligibility under zero data retention (ZDR) and HIPAA readiness, see
+                - link "API and data retention" [ref=f19e296] [cursor=pointer]:
+                  - /url: /docs/en/manage-claude/api-and-data-retention#feature-eligibility
+                - text: .
+              - paragraph [ref=f19e297]:
+                - text: For administration and governance, see the
+                - link "Admin API" [ref=f19e298] [cursor=pointer]:
+                  - /url: /docs/en/manage-claude/admin-api
+                - text: ", the"
+                - link "Usage and Cost Analytics API" [ref=f19e299] [cursor=pointer]:
+                  - /url: /docs/en/manage-claude/usage-cost-analytics-api
+                - text: ", and the"
+                - link "Compliance API" [ref=f19e300] [cursor=pointer]:
+                  - /url: /docs/en/manage-claude/compliance-api
+                - text: .
+              - heading "Platform features" [level=2] [ref=f19e301]
+              - paragraph [ref=f19e302]: Features of the Claude Platform that work across its APIs. Each feature’s page says where you can use it.
+              - note [ref=f19e303]:
+                - generic [aria-hidden] [ref=f19e305]: 
+                - paragraph [ref=f19e307]:
+                  - text: You can discover which capabilities a model supports programmatically. The
+                  - link "Models API" [ref=f19e308] [cursor=pointer]:
+                    - /url: /docs/en/api/models/list
+                  - generic [ref=f19e309]: Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.
+                  - text: returns
+                  - code [ref=f19e310]: max_input_tokens
+                  - text: ","
+                  - code [ref=f19e311]: max_tokens
+                  - text: ", and a"
+                  - code [ref=f19e312]: capabilities
+                  - text: object for every available model.
+              - table [ref=f19e316]:
+                - rowgroup [ref=f19e317]:
+                  - row [ref=f19e318]:
+                    - columnheader "Feature" [ref=f19e319]
+                    - columnheader "Description" [ref=f19e320]
+                - rowgroup [ref=f19e321]:
+                  - row [ref=f19e322]:
+                    - cell [ref=f19e323]:
+                      - link "Advisor tool" [ref=f19e325] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/tool-use/advisor-tool
+                    - cell "Lets a faster executor model consult a more capable advisor model mid-generation for a plan or a course correction." [ref=f19e326]
+                  - row [ref=f19e327]:
+                    - cell [ref=f19e328]:
+                      - link "Agent Skills" [ref=f19e330] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/agent-skills/overview
+                    - cell "Reusable packages of instructions, metadata and optional scripts that Claude uses automatically when they are relevant to a task." [ref=f19e331]
+                  - row [ref=f19e332]:
+                    - 'cell "Part of Agent Skills: Custom Skills" [ref=f19e333]':
+                      - generic [ref=f19e334]:
+                        - generic [aria-hidden] [ref=f19e335]: 
+                        - generic [ref=f19e336]: "Part of Agent Skills:"
+                        - link "Custom Skills" [ref=f19e337] [cursor=pointer]:
+                          - /url: /docs/en/build-with-claude/skills-guide#managing-custom-skills
+                    - cell "Skills you write and upload to your workspace." [ref=f19e338]
+                  - row [ref=f19e339]:
+                    - 'cell "Part of Agent Skills: Pre-built Agent Skills" [ref=f19e340]':
+                      - generic [ref=f19e341]:
+                        - generic [aria-hidden] [ref=f19e342]: 
+                        - generic [ref=f19e343]: "Part of Agent Skills:"
+                        - link "Pre-built Agent Skills" [ref=f19e344] [cursor=pointer]:
+                          - /url: /docs/en/agents-and-tools/agent-skills/overview#pre-built-agent-skills
+                    - cell "Anthropic’s pre-built skills for PowerPoint, Excel, Word and PDF files." [ref=f19e345]
+                  - row [ref=f19e346]:
+                    - cell [ref=f19e347]:
+                      - link "Batch processing" [ref=f19e349] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/batch-processing
+                    - cell "Processes many Messages API requests asynchronously in one batch, at half the standard price." [ref=f19e350]
+                  - row [ref=f19e351]:
+                    - cell [ref=f19e352]:
+                      - link "Browser and computer use SDK toolsets" [ref=f19e354] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/tool-use/browser-use-sdk
+                    - cell "Classes in the Python and TypeScript SDKs that connect the browser use or computer use tool to a browser or desktop that you supply." [ref=f19e355]
+                  - row [ref=f19e356]:
+                    - cell [ref=f19e357]:
+                      - link "Browser use tool" [ref=f19e359] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/tool-use/browser-use-tool
+                    - cell "Lets Claude navigate, read, and interact with webpages in your own browser environment." [ref=f19e360]
+                  - row [ref=f19e361]:
+                    - cell [ref=f19e362]:
+                      - link "Citations" [ref=f19e364] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/citations
+                    - cell "Claude’s answers about your documents cite the exact passages that support each claim." [ref=f19e365]
+                  - row [ref=f19e366]:
+                    - cell [ref=f19e367]:
+                      - link "Classifier refusals" [ref=f19e369] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/refusals-and-fallback
+                    - cell "Safety classifiers on some models can decline a request; the decline comes back as a normal response, not an error." [ref=f19e370]
+                  - row [ref=f19e371]:
+                    - 'cell "Part of Classifier refusals: Client-side fallback" [ref=f19e372]':
+                      - generic [ref=f19e373]:
+                        - generic [aria-hidden] [ref=f19e374]: 
+                        - generic [ref=f19e375]: "Part of Classifier refusals:"
+                        - link "Client-side fallback" [ref=f19e376] [cursor=pointer]:
+                          - /url: /docs/en/build-with-claude/refusals-and-fallback#client-side-fallback
+                    - cell "A middleware in the Anthropic SDKs that retries a refused request on the fallback models you list." [ref=f19e377]
+                  - row [ref=f19e378]:
+                    - 'cell "Part of Classifier refusals: Fallback credit" [ref=f19e379]':
+                      - generic [ref=f19e380]:
+                        - generic [aria-hidden] [ref=f19e381]: 
+                        - generic [ref=f19e382]: "Part of Classifier refusals:"
+                        - link "Fallback credit" [ref=f19e383] [cursor=pointer]:
+                          - /url: /docs/en/build-with-claude/fallback-credit
+                    - cell "Bills a retry of a refused request on another model as if the conversation had been on that model from the start, so you do not pay the prompt-cache write twice." [ref=f19e384]
+                  - row [ref=f19e385]:
+                    - 'cell "Part of Classifier refusals: Server-side fallback" [ref=f19e386]':
+                      - generic [ref=f19e387]:
+                        - generic [aria-hidden] [ref=f19e388]: 
+                        - generic [ref=f19e389]: "Part of Classifier refusals:"
+                        - link "Server-side fallback" [ref=f19e390] [cursor=pointer]:
+                          - /url: /docs/en/build-with-claude/refusals-and-fallback#server-side-fallback
+                    - cell "The API retries a refused request on a fallback model within the same call and returns one response." [ref=f19e391]
+                  - row [ref=f19e392]:
+                    - cell [ref=f19e393]:
+                      - link "Computer use tool" [ref=f19e395] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/tool-use/computer-use-tool
+                    - cell "Gives Claude screenshot, mouse, and keyboard control of a desktop environment." [ref=f19e396]
+                  - row [ref=f19e397]:
+                    - cell [ref=f19e398]:
+                      - link "Custom tools" [ref=f19e400] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/tool-use/define-tools
+                    - cell "Tools you define with a name, description and input schema. Claude asks to call them; your code runs them and returns the result." [ref=f19e401]
+                  - row [ref=f19e402]:
+                    - cell [ref=f19e403]:
+                      - link "Data residency" [ref=f19e405] [cursor=pointer]:
+                        - /url: /docs/en/manage-claude/data-residency
+                    - cell "Controls for where model inference runs (inference geo) and where data is stored at rest (workspace geo)." [ref=f19e406]
+                  - row [ref=f19e407]:
+                    - cell [ref=f19e408]:
+                      - link "Effort" [ref=f19e410] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/effort
+                    - cell "A setting that controls how many tokens Claude spends on a response, trading thoroughness for token efficiency." [ref=f19e411]
+                  - row [ref=f19e412]:
+                    - 'cell "Part of Effort: Per-message effort" [ref=f19e413]':
+                      - generic [ref=f19e414]:
+                        - generic [aria-hidden] [ref=f19e415]: 
+                        - generic [ref=f19e416]: "Part of Effort:"
+                        - link "Per-message effort" [ref=f19e417] [cursor=pointer]:
+                          - /url: /docs/en/build-with-claude/effort-per-message
+                    - cell [ref=f19e418]:
+                      - text: Changing the effort level for later turns of a conversation with a per-message
+                      - code [ref=f19e419]: output_config
+                      - text: ", which keeps the prompt cache."
+                  - row [ref=f19e420]:
+                    - cell [ref=f19e421]:
+                      - link "Fast mode" [ref=f19e423] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/fast-mode
+                    - cell "Up to 2.5 times more output tokens per second from supported models, at premium pricing." [ref=f19e424]
+                  - row [ref=f19e425]:
+                    - cell [ref=f19e426]:
+                      - link "Files API" [ref=f19e428] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/files
+                    - cell [ref=f19e429]:
+                      - text: Upload a file once and refer to it by
+                      - code [ref=f19e430]: file_id
+                      - text: in later requests, and download files that skills or the code execution tool create.
+                  - row [ref=f19e431]:
+                    - cell [ref=f19e432]:
+                      - link "MCP connector" [ref=f19e434] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/mcp-connector
+                    - cell "Connect Claude to remote MCP servers so it can call their tools, without running your own MCP client." [ref=f19e435]
+                  - row [ref=f19e436]:
+                    - 'cell "Part of MCP connector: Client-side MCP helpers" [ref=f19e437]':
+                      - generic [ref=f19e438]:
+                        - generic [aria-hidden] [ref=f19e439]: 
+                        - generic [ref=f19e440]: "Part of MCP connector:"
+                        - link "Client-side MCP helpers" [ref=f19e441] [cursor=pointer]:
+                          - /url: /docs/en/agents-and-tools/mcp-connector#client-side-mcp-helpers
+                    - cell "SDK helpers that convert between MCP types and Claude API types, for when you run your own MCP client, for example for local servers, prompts or resources." [ref=f19e442]
+                  - row [ref=f19e443]:
+                    - cell [ref=f19e444]:
+                      - link "MCP tunnels" [ref=f19e446] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/mcp-tunnels/overview
+                    - cell "Connect Claude to MCP servers inside your private network over an outbound-only connection, with no inbound ports open." [ref=f19e447]
+                  - row [ref=f19e448]:
+                    - cell [ref=f19e449]:
+                      - link "Mid-conversation system messages" [ref=f19e451] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/mid-conversation-system-messages
+                    - cell "A system instruction added partway through a conversation, without changing the top-level system prompt or the cached prefix before it." [ref=f19e452]
+                  - row [ref=f19e453]:
+                    - 'cell "Part of Mid-conversation system messages: Mid-conversation tool changes" [ref=f19e454]':
+                      - generic [ref=f19e455]:
+                        - generic [aria-hidden] [ref=f19e456]: 
+                        - generic [ref=f19e457]: "Part of Mid-conversation system messages:"
+                        - link "Mid-conversation tool changes" [ref=f19e458] [cursor=pointer]:
+                          - /url: /docs/en/build-with-claude/mid-conversation-system-messages#mid-conversation-tool-changes
+                    - cell "Offer or withdraw tools partway through a conversation without changing the tools array, so the cached prefix stays valid." [ref=f19e459]
+                  - row [ref=f19e460]:
+                    - 'cell "Part of Mid-conversation system messages: Turn-scoped system messages" [ref=f19e461]':
+                      - generic [ref=f19e462]:
+                        - generic [aria-hidden] [ref=f19e463]: 
+                        - generic [ref=f19e464]: "Part of Mid-conversation system messages:"
+                        - link "Turn-scoped system messages" [ref=f19e465] [cursor=pointer]:
+                          - /url: /docs/en/build-with-claude/mid-conversation-system-messages#turn-scoped-system-messages
+                    - cell "A mid-conversation system message that applies only until the next user message, then stays in the history but renders nothing and costs no input tokens." [ref=f19e466]
+                  - row [ref=f19e467]:
+                    - cell [ref=f19e468]:
+                      - link "Multilingual support" [ref=f19e470] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/multilingual-support
+                    - cell "Claude works in many languages, with strong performance relative to English." [ref=f19e471]
+                  - row [ref=f19e472]:
+                    - cell [ref=f19e473]:
+                      - link "OpenTelemetry" [ref=f19e475] [cursor=pointer]:
+                        - /url: /docs/en/manage-claude/opentelemetry
+                    - cell "Traces your Messages API requests, tool uses, and Managed Agents sessions with OpenTelemetry spans from the Anthropic SDK and the Claude API." [ref=f19e476]
+                  - row [ref=f19e477]:
+                    - 'cell "Part of OpenTelemetry: API tracing" [ref=f19e478]':
+                      - generic [ref=f19e479]:
+                        - generic [aria-hidden] [ref=f19e480]: 
+                        - generic [ref=f19e481]: "Part of OpenTelemetry:"
+                        - link "API tracing" [ref=f19e482] [cursor=pointer]:
+                          - /url: /docs/en/manage-claude/opentelemetry/api
+                    - cell "OpenTelemetry spans that the Claude API sends to your observability platform for each model request and tool use that it runs." [ref=f19e483]
+                  - row [ref=f19e484]:
+                    - 'cell "Part of OpenTelemetry: SDK tracing" [ref=f19e485]':
+                      - generic [ref=f19e486]:
+                        - generic [aria-hidden] [ref=f19e487]: 
+                        - generic [ref=f19e488]: "Part of OpenTelemetry:"
+                        - link "SDK tracing" [ref=f19e489] [cursor=pointer]:
+                          - /url: /docs/en/manage-claude/opentelemetry/sdk
+                    - cell "OpenTelemetry spans that the Anthropic SDK emits in your application for each request it sends and each tool that its tool runner runs." [ref=f19e490]
+                  - row [ref=f19e491]:
+                    - cell [ref=f19e492]:
+                      - link "Parallel tool use" [ref=f19e494] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/tool-use/parallel-tool-use
+                    - cell "Claude can call several tools in one response." [ref=f19e495]
+                  - row [ref=f19e496]:
+                    - cell [ref=f19e497]:
+                      - link "PDF support" [ref=f19e499] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/pdf-support
+                    - cell "Send PDFs to Claude so it can read the text, pictures, charts and tables in them." [ref=f19e500]
+                  - row [ref=f19e501]:
+                    - cell [ref=f19e502]:
+                      - link "Programmatic tool calling" [ref=f19e504] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/tool-use/programmatic-tool-calling
+                    - cell "Lets Claude call your tools from code in the code execution container, instead of one model round trip for each call." [ref=f19e505]
+                  - row [ref=f19e506]:
+                    - cell [ref=f19e507]:
+                      - link "Prompt caching" [ref=f19e509] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/prompt-caching
+                    - cell "Reuses a cached prompt prefix from a recent request to reduce processing time and cost." [ref=f19e510]
+                  - row [ref=f19e511]:
+                    - 'cell "Part of Prompt caching: 1-hour duration" [ref=f19e512]':
+                      - generic [ref=f19e513]:
+                        - generic [aria-hidden] [ref=f19e514]: 
+                        - generic [ref=f19e515]: "Part of Prompt caching:"
+                        - link "1-hour duration" [ref=f19e516] [cursor=pointer]:
+                          - /url: /docs/en/build-with-claude/prompt-caching#1-hour-cache-duration
+                    - cell "A 1-hour prompt cache lifetime, for a higher cache write price than the 5-minute default." [ref=f19e517]
+                  - row [ref=f19e518]:
+                    - 'cell "Part of Prompt caching: 5-minute duration (default)" [ref=f19e519]':
+                      - generic [ref=f19e520]:
+                        - generic [aria-hidden] [ref=f19e521]: 
+                        - generic [ref=f19e522]: "Part of Prompt caching:"
+                        - link "5-minute duration (default)" [ref=f19e523] [cursor=pointer]:
+                          - /url: /docs/en/build-with-claude/prompt-caching#how-prompt-caching-works
+                    - cell "The default prompt cache lifetime. Each use of the cached content refreshes it at no extra cost." [ref=f19e524]
+                  - row [ref=f19e525]:
+                    - 'cell "Part of Prompt caching: Automatic caching" [ref=f19e526]':
+                      - generic [ref=f19e527]:
+                        - generic [aria-hidden] [ref=f19e528]: 
+                        - generic [ref=f19e529]: "Part of Prompt caching:"
+                        - link "Automatic caching" [ref=f19e530] [cursor=pointer]:
+                          - /url: /docs/en/build-with-claude/prompt-caching#automatic-caching
+                    - cell [ref=f19e531]:
+                      - text: Prompt caching with one top-level
+                      - code [ref=f19e532]: cache_control
+                      - text: "field: the cache breakpoint goes on the last cacheable block and moves forward as the conversation grows."
+                  - row [ref=f19e533]:
+                    - 'cell "Part of Prompt caching: Cache diagnostics" [ref=f19e534]':
+                      - generic [ref=f19e535]:
+                        - generic [aria-hidden] [ref=f19e536]: 
+                        - generic [ref=f19e537]: "Part of Prompt caching:"
+                        - link "Cache diagnostics" [ref=f19e538] [cursor=pointer]:
+                          - /url: /docs/en/build-with-claude/cache-diagnostics
+                    - cell "Compares a request with your previous one and reports where the prompt prefix changed, to explain cache misses." [ref=f19e539]
+                  - row [ref=f19e540]:
+                    - 'cell "Part of Prompt caching: Explicit cache breakpoints" [ref=f19e541]':
+                      - generic [ref=f19e542]:
+                        - generic [aria-hidden] [ref=f19e543]: 
+                        - generic [ref=f19e544]: "Part of Prompt caching:"
+                        - link "Explicit cache breakpoints" [ref=f19e545] [cursor=pointer]:
+                          - /url: /docs/en/build-with-claude/prompt-caching#explicit-cache-breakpoints
+                    - cell [ref=f19e546]:
+                      - text: Prompt caching with
+                      - code [ref=f19e547]: cache_control
+                      - text: on individual content blocks, to choose exactly what is cached.
+                  - row [ref=f19e548]:
+                    - cell [ref=f19e549]:
+                      - link "SDK middleware" [ref=f19e551] [cursor=pointer]:
+                        - /url: /docs/en/cli-sdks-libraries/middleware
+                    - cell "A hook in the Anthropic SDKs that runs your code before each request is sent and after its response is received." [ref=f19e552]
+                  - row [ref=f19e553]:
+                    - cell [ref=f19e554]:
+                      - link "Search results" [ref=f19e556] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/search-results
+                    - cell "Content blocks that hold your own search results, with a source and title, so Claude can cite them the same way it cites web search results." [ref=f19e557]
+                  - row [ref=f19e558]:
+                    - cell [ref=f19e559]:
+                      - link "Service tiers" [ref=f19e561] [cursor=pointer]:
+                        - /url: /docs/en/api/service-tiers
+                    - cell "Lets a request use your organization’s Priority Tier capacity." [ref=f19e562]
+                  - row [ref=f19e563]:
+                    - cell [ref=f19e564]:
+                      - link "Session budgets" [ref=f19e566] [cursor=pointer]:
+                        - /url: /docs/en/managed-agents/budgets
+                    - cell "A hard spending limit in US dollars on one session, measured at public list prices." [ref=f19e567]
+                  - row [ref=f19e568]:
+                    - cell [ref=f19e569]:
+                      - link "Streaming refusals" [ref=f19e571] [cursor=pointer]:
+                        - /url: /docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals
+                    - cell [ref=f19e572]:
+                      - text: A streamed response ends with
+                      - code [ref=f19e573]: stop_reason
+                      - code [ref=f19e574]: "\"refusal\""
+                      - text: when streaming classifiers stop it for a possible policy violation.
+                  - row [ref=f19e575]:
+                    - cell [ref=f19e576]:
+                      - link "Structured outputs" [ref=f19e578] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/structured-outputs
+                    - cell "Constrains Claude’s response to a JSON schema that you give, so the output is valid and parseable." [ref=f19e579]
+                  - row [ref=f19e580]:
+                    - cell [ref=f19e581]:
+                      - link "Task budgets" [ref=f19e583] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/task-budgets
+                    - cell "Tells Claude how many tokens it has for a full agentic loop, so it can plan its work and finish before the budget runs out." [ref=f19e584]
+                  - row [ref=f19e585]:
+                    - cell [ref=f19e586]:
+                      - link "Thinking" [ref=f19e588] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/thinking
+                    - cell "Claude works through a problem in thinking blocks before it writes its answer." [ref=f19e589]
+                  - row [ref=f19e590]:
+                    - 'cell "Part of Thinking: Adaptive thinking" [ref=f19e591]':
+                      - generic [ref=f19e592]:
+                        - generic [aria-hidden] [ref=f19e593]: 
+                        - generic [ref=f19e594]: "Part of Thinking:"
+                        - link "Adaptive thinking" [ref=f19e595] [cursor=pointer]:
+                          - /url: /docs/en/build-with-claude/thinking-steering-and-cost
+                    - cell "Thinking mode in which Claude decides, for each request, whether to think and how much." [ref=f19e596]
+                  - row [ref=f19e597]:
+                    - 'cell "Part of Thinking: Extended thinking" [ref=f19e598]':
+                      - generic [ref=f19e599]:
+                        - generic [aria-hidden] [ref=f19e600]: 
+                        - generic [ref=f19e601]: "Part of Thinking:"
+                        - link "Extended thinking" [ref=f19e602] [cursor=pointer]:
+                          - /url: /docs/en/build-with-claude/extended-thinking
+                    - cell [ref=f19e603]:
+                      - text: Manual thinking mode in which you set a fixed thinking token budget (
+                      - code [ref=f19e604]: budget_tokens
+                      - text: ) on each request.
+                  - row [ref=f19e605]:
+                    - 'cell "Part of Thinking: Preserved thinking" [ref=f19e606]':
+                      - generic [ref=f19e607]:
+                        - generic [aria-hidden] [ref=f19e608]: 
+                        - generic [ref=f19e609]: "Part of Thinking:"
+                        - link "Preserved thinking" [ref=f19e610] [cursor=pointer]:
+                          - /url: /docs/en/build-with-claude/preserved-thinking
+                    - cell "Claude uses thinking blocks from earlier turns only if the current model can read them and nothing before them (system prompt, tools, earlier messages) has changed." [ref=f19e611]
+                  - row [ref=f19e612]:
+                    - cell [ref=f19e613]:
+                      - link "Threshold compaction" [ref=f19e615] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/compaction-threshold
+                    - 'cell "Automatic compaction: when a conversation reaches a token threshold, the API summarizes older context inside the request." [ref=f19e616]'
+                  - row [ref=f19e617]:
+                    - cell [ref=f19e618]:
+                      - link "Token counting" [ref=f19e620] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/token-counting
+                    - cell "Counts the tokens in a message before you send it to Claude." [ref=f19e621]
+                  - row [ref=f19e622]:
+                    - cell [ref=f19e623]:
+                      - link "Tool runner" [ref=f19e625] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/tool-use/tool-runner
+                    - 'cell "An SDK helper that runs the tool-use loop for you: it runs your tools when Claude calls them and sends the results back." [ref=f19e626]'
+                  - row [ref=f19e627]:
+                    - cell [ref=f19e628]:
+                      - link "Tool search tool" [ref=f19e630] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/tool-use/tool-search-tool
+                    - cell "Lets Claude search your tool catalog and load only the tool definitions it needs." [ref=f19e631]
+                  - row [ref=f19e632]:
+                    - cell [ref=f19e633]:
+                      - link "Vision (images)" [ref=f19e635] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/vision
+                    - cell "Claude can read and analyze images that you send to it." [ref=f19e636]
+                  - row [ref=f19e637]:
+                    - cell [ref=f19e638]:
+                      - link "Web domain restrictions" [ref=f19e640] [cursor=pointer]:
+                        - /url: /docs/en/managed-agents/tools-web-restrictions
+                    - cell "Lists of allowed or blocked domains that control which sites the web search and web fetch tools can reach." [ref=f19e641]
+                  - row [ref=f19e642]:
+                    - cell [ref=f19e643]:
+                      - link "Web fetch tool" [ref=f19e645] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/tool-use/web-fetch-tool
+                    - cell "A server tool that lets Claude get the full content of web pages and PDF documents at given URLs." [ref=f19e646]
+                  - row [ref=f19e647]:
+                    - cell [ref=f19e648]:
+                      - link "Web search tool" [ref=f19e650] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/tool-use/web-search-tool
+                    - cell "A server tool that lets Claude search the web for current information." [ref=f19e651]
+              - heading "Messages API features" [level=2] [ref=f19e652]
+              - table [ref=f19e656]:
+                - rowgroup [ref=f19e657]:
+                  - row [ref=f19e658]:
+                    - columnheader "Feature" [ref=f19e659]
+                    - columnheader "Description" [ref=f19e660]
+                - rowgroup [ref=f19e661]:
+                  - row [ref=f19e662]:
+                    - cell [ref=f19e663]:
+                      - link "Apple Foundation Models" [ref=f19e665] [cursor=pointer]:
+                        - /url: /docs/en/cli-sdks-libraries/libraries/apple-foundation-models
+                    - cell "A Swift package that makes Claude available as a language model in Apple’s Foundation Models framework." [ref=f19e666]
+                  - row [ref=f19e667]:
+                    - cell [ref=f19e668]:
+                      - link "Bash tool" [ref=f19e670] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/tool-use/bash-tool
+                    - cell "Lets Claude request shell commands, which run in a bash session that keeps its state between commands." [ref=f19e671]
+                  - row [ref=f19e672]:
+                    - cell [ref=f19e673]:
+                      - link "Code execution tool" [ref=f19e675] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/tool-use/code-execution-tool
+                    - cell "Lets Claude run Python and Bash code in a sandboxed container." [ref=f19e676]
+                  - row [ref=f19e677]:
+                    - cell [ref=f19e678]:
+                      - link "Context editing" [ref=f19e680] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/context-editing
+                    - cell "Clears selected content, such as old tool results or old thinking blocks, from the conversation history as it grows." [ref=f19e681]
+                  - row [ref=f19e682]:
+                    - cell [ref=f19e683]:
+                      - link "Enterprise Frontier Safeguards" [ref=f19e685] [cursor=pointer]:
+                        - /url: /docs/en/manage-claude/enterprise-frontier-safeguards/overview
+                    - cell "Zero Data Retention (ZDR) for eligible organizations that use Claude’s most capable models. Sealed Safety Data, the encrypted copies of your prompts and responses, is written to storage that you own. Anthropic Human Review is always off, so your own team reviews flagged cases that automated safety monitoring finds." [ref=f19e686]
+                  - row [ref=f19e687]:
+                    - cell [ref=f19e688]:
+                      - link "Forced tool use" [ref=f19e690] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use
+                    - cell "Makes Claude call a tool, or one specific tool, instead of answering directly." [ref=f19e691]
+                  - row [ref=f19e692]:
+                    - cell [ref=f19e693]:
+                      - link "Linked billing" [ref=f19e695] [cursor=pointer]:
+                        - /url: /docs/en/manage-claude/oauth-apps/linked-billing
+                    - cell "Lets your customers pay for the Claude usage in your product through their own Claude organization." [ref=f19e696]
+                  - row [ref=f19e697]:
+                    - cell [ref=f19e698]:
+                      - link "Memory tool" [ref=f19e700] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/tool-use/memory-tool
+                    - cell "Lets Claude store and read information across conversations in a directory of memory files." [ref=f19e701]
+                  - row [ref=f19e702]:
+                    - 'cell "Part of Memory tool: Memory tool helpers" [ref=f19e703]':
+                      - generic [ref=f19e704]:
+                        - generic [aria-hidden] [ref=f19e705]: 
+                        - generic [ref=f19e706]: "Part of Memory tool:"
+                        - link "Memory tool helpers" [ref=f19e707] [cursor=pointer]:
+                          - /url: /docs/en/agents-and-tools/tool-use/memory-tool#implement-the-memory-handler
+                    - cell "SDK helpers that handle the memory tool’s interface and tool-use loop, so your code supplies only the storage." [ref=f19e708]
+                  - row [ref=f19e709]:
+                    - cell [ref=f19e710]:
+                      - link "Message streaming" [ref=f19e712] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/streaming
+                    - cell "Receiving a Messages API response incrementally, as server-sent events, while it is generated." [ref=f19e713]
+                  - row [ref=f19e714]:
+                    - 'cell "Part of Message streaming: Fine-grained tool streaming" [ref=f19e715]':
+                      - generic [ref=f19e716]:
+                        - generic [aria-hidden] [ref=f19e717]: 
+                        - generic [ref=f19e718]: "Part of Message streaming:"
+                        - link "Fine-grained tool streaming" [ref=f19e719] [cursor=pointer]:
+                          - /url: /docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming
+                    - cell "Streams a tool’s input to your client as Claude writes it, without the server first buffering and checking the JSON." [ref=f19e720]
+                  - row [ref=f19e721]:
+                    - cell [ref=f19e722]:
+                      - link "Message threads" [ref=f19e724] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/message-threads
+                    - cell "Give long-running agents a faster time to first token, especially in long conversations, by sending only the new messages on each request." [ref=f19e725]
+                  - row [ref=f19e726]:
+                    - cell [ref=f19e727]:
+                      - link "On-demand compaction" [ref=f19e729] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/compaction-on-demand
+                    - cell "Replaces the earlier messages of a conversation with a summary that Claude writes when your application asks for it." [ref=f19e730]
+                  - row [ref=f19e731]:
+                    - 'cell "Part of On-demand compaction: Background compaction" [ref=f19e732]':
+                      - generic [ref=f19e733]:
+                        - generic [aria-hidden] [ref=f19e734]: 
+                        - generic [ref=f19e735]: "Part of On-demand compaction:"
+                        - link "Background compaction" [ref=f19e736] [cursor=pointer]:
+                          - /url: /docs/en/build-with-claude/compaction-background
+                    - cell "Runs the on-demand compaction request while the conversation continues on its full history, then swaps in the summary when it arrives." [ref=f19e737]
+                  - row [ref=f19e738]:
+                    - 'cell "Part of On-demand compaction: Compaction and preserved thinking" [ref=f19e739]':
+                      - generic [ref=f19e740]:
+                        - generic [aria-hidden] [ref=f19e741]: 
+                        - generic [ref=f19e742]: "Part of On-demand compaction:"
+                        - link "Compaction and preserved thinking" [ref=f19e743] [cursor=pointer]:
+                          - /url: /docs/en/build-with-claude/compaction-thinking-blocks
+                    - cell "Thinking blocks in the turns you keep after on-demand compaction can stay valid, under stated conditions, on models with preserved thinking." [ref=f19e744]
+                  - row [ref=f19e745]:
+                    - 'cell "Part of On-demand compaction: Keep-tail compaction" [ref=f19e746]':
+                      - generic [ref=f19e747]:
+                        - generic [aria-hidden] [ref=f19e748]: 
+                        - generic [ref=f19e749]: "Part of On-demand compaction:"
+                        - link "Keep-tail compaction" [ref=f19e750] [cursor=pointer]:
+                          - /url: /docs/en/build-with-claude/compaction-keep-recent-turns
+                    - cell "On-demand compaction that summarizes the older turns and keeps the last few turns word for word after the summary." [ref=f19e751]
+                  - row [ref=f19e752]:
+                    - 'cell "Part of On-demand compaction: Tool runner compaction helper" [ref=f19e753]':
+                      - generic [ref=f19e754]:
+                        - generic [aria-hidden] [ref=f19e755]: 
+                        - generic [ref=f19e756]: "Part of On-demand compaction:"
+                        - link "Tool runner compaction helper" [ref=f19e757] [cursor=pointer]:
+                          - /url: /docs/en/build-with-claude/compaction-on-demand#compact-in-a-loop
+                    - cell "A method on the SDK tool runner that sends the compaction request for you once the current turn and its tool calls finish." [ref=f19e758]
+                  - row [ref=f19e759]:
+                    - cell [ref=f19e760]:
+                      - link "OpenAI SDK compatibility" [ref=f19e762] [cursor=pointer]:
+                        - /url: /docs/en/cli-sdks-libraries/libraries/openai-sdk
+                    - cell "A compatibility layer that lets you call the Claude API with the OpenAI SDK, meant for testing and comparing models." [ref=f19e763]
+                  - row [ref=f19e764]:
+                    - cell [ref=f19e765]:
+                      - link "Strict tool use" [ref=f19e767] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/tool-use/strict-tool-use
+                    - cell "Makes Claude’s tool inputs always match the tool’s JSON Schema." [ref=f19e768]
+                  - row [ref=f19e769]:
+                    - cell [ref=f19e770]:
+                      - link "Text editor tool" [ref=f19e772] [cursor=pointer]:
+                        - /url: /docs/en/agents-and-tools/tool-use/text-editor-tool
+                    - cell "Lets Claude view, create, and edit text files with an Anthropic-defined tool." [ref=f19e773]
+                  - row [ref=f19e774]:
+                    - cell [ref=f19e775]:
+                      - link "Typed structured output helpers" [ref=f19e777] [cursor=pointer]:
+                        - /url: /docs/en/build-with-claude/structured-outputs#usage
+                    - cell "SDK helpers that build the JSON schema from a type in your code and parse Claude’s response into that type." [ref=f19e778]
+              - heading "Managed Agents features" [level=2] [ref=f19e779]
+              - table [ref=f19e783]:
+                - rowgroup [ref=f19e784]:
+                  - row [ref=f19e785]:
+                    - columnheader "Feature" [ref=f19e786]
+                    - columnheader "Description" [ref=f19e787]
+                - rowgroup [ref=f19e788]:
+                  - row [ref=f19e789]:
+                    - cell [ref=f19e790]:
+                      - link "Agent configurations" [ref=f19e792] [cursor=pointer]:
+                        - /url: /docs/en/managed-agents/agent-setup
+                    - cell "A reusable, versioned configuration of the model, system prompt, tools, MCP servers and skills that a session runs." [ref=f19e793]
+                  - row [ref=f19e794]:
+                    - cell [ref=f19e795]:
+                      - link "Agent toolset" [ref=f19e797] [cursor=pointer]:
+                        - /url: /docs/en/managed-agents/tools
+                    - cell "A set of built-in tools (bash, read, write, edit, glob, grep, web fetch and web search) that the agent uses in its sandbox." [ref=f19e798]
+                  - row [ref=f19e799]:
+                    - cell [ref=f19e800]:
+                      - link "Cloud sandboxes" [ref=f19e802] [cursor=pointer]:
+                        - /url: /docs/en/managed-agents/environments
+                    - cell "Isolated Linux containers on Anthropic-managed infrastructure where a session’s tools and code run." [ref=f19e803]
+                  - row [ref=f19e804]:
+                    - cell [ref=f19e805]:
+                      - link "Console agent builder" [ref=f19e807] [cursor=pointer]:
+                        - /url: /docs/en/managed-agents/onboarding
+                    - cell "A visual interface in the Claude Console to create, configure and test agents." [ref=f19e808]
+                  - row [ref=f19e809]:
+                    - cell [ref=f19e810]:
+                      - link "Dreams" [ref=f19e812] [cursor=pointer]:
+                        - /url: /docs/en/managed-agents/dreams
+                    - cell "A job that reads a memory store and past session transcripts and writes a new, reorganized memory store." [ref=f19e813]
+                  - row [ref=f19e814]:
+                    - cell [ref=f19e815]:
+                      - link "Event deltas" [ref=f19e817] [cursor=pointer]:
+                        - /url: /docs/en/managed-agents/event-deltas
+                    - cell "Live previews of the agent’s response text on the session event stream while the model is still generating it." [ref=f19e818]
+                  - row [ref=f19e819]:
+                    - cell [ref=f19e820]:
+                      - link "GitHub access" [ref=f19e822] [cursor=pointer]:
+                        - /url: /docs/en/managed-agents/github
+                    - 'cell "Access to GitHub from a session: repositories mounted in the sandbox, and the GitHub MCP server for pull requests." [ref=f19e823]'
+                  - row [ref=f19e824]:
+                    - cell [ref=f19e825]:
+                      - link "Memory stores" [ref=f19e827] [cursor=pointer]:
+                        - /url: /docs/en/managed-agents/memory
+                    - cell "Collections of text documents that an agent reads and writes, so that information persists across sessions." [ref=f19e828]
+                  - row [ref=f19e829]:
+                    - cell [ref=f19e830]:
+                      - link "Multiagent orchestration" [ref=f19e832] [cursor=pointer]:
+                        - /url: /docs/en/managed-agents/multiagent-orchestration
+                    - cell "Lets the agent of a session hand work to other agents, as subagents or in workflows, and consult an advisor model." [ref=f19e833]
+                  - row [ref=f19e834]:
+                    - 'cell "Part of Multiagent orchestration: Dynamic workflows" [ref=f19e835]':
+                      - generic [ref=f19e836]:
+                        - generic [aria-hidden] [ref=f19e837]: 
+                        - generic [ref=f19e838]: "Part of Multiagent orchestration:"
+                        - link "Dynamic workflows" [ref=f19e839] [cursor=pointer]:
+                          - /url: /docs/en/managed-agents/workflow-runs
+                    - cell "Programs that an agent writes to run many agents in the background and combine their results." [ref=f19e840]
+                  - row [ref=f19e841]:
+                    - 'cell "Part of Multiagent orchestration: Session threads" [ref=f19e842]':
+                      - generic [ref=f19e843]:
+                        - generic [aria-hidden] [ref=f19e844]: 
+                        - generic [ref=f19e845]: "Part of Multiagent orchestration:"
+                        - link "Session threads" [ref=f19e846] [cursor=pointer]:
+                          - /url: /docs/en/managed-agents/session-threads
+                    - cell "The thread in which each agent of a multiagent session works, which you can list, stream, interrupt and archive." [ref=f19e847]
+                  - row [ref=f19e848]:
+                    - cell [ref=f19e849]:
+                      - link "Outcomes" [ref=f19e851] [cursor=pointer]:
+                        - /url: /docs/en/managed-agents/define-outcomes
+                    - cell "A target result for a session, with a rubric that a separate grader uses to check the agent’s work until the target is met." [ref=f19e852]
+                  - row [ref=f19e853]:
+                    - cell [ref=f19e854]:
+                      - link "Permission policies" [ref=f19e856] [cursor=pointer]:
+                        - /url: /docs/en/managed-agents/permission-policies
+                    - cell "Settings that control whether the agent’s built-in tools and MCP tools run automatically, wait for your approval, or are checked by the server on each call." [ref=f19e857]
+                  - row [ref=f19e858]:
+                    - cell [ref=f19e859]:
+                      - link "Scheduled deployments" [ref=f19e861] [cursor=pointer]:
+                        - /url: /docs/en/managed-agents/scheduled-deployments
+                    - cell "Runs an agent on a cron schedule, so that the agent starts sessions by itself." [ref=f19e862]
+                  - row [ref=f19e863]:
+                    - cell [ref=f19e864]:
+                      - link "Self-hosted Claude Managed Agents" [ref=f19e866] [cursor=pointer]:
+                        - /url: /docs/en/managed-agents/self-hosted
+                    - 'cell "The whole Managed Agents service on your own infrastructure: you host the API, the agent loop, the storage, and the sandboxes." [ref=f19e867]'
+                  - row [ref=f19e868]:
+                    - cell [ref=f19e869]:
+                      - link "Self-hosted sandboxes" [ref=f19e871] [cursor=pointer]:
+                        - /url: /docs/en/managed-agents/self-hosted-sandboxes
+                    - cell "Sandboxes on your own infrastructure that run the agent’s tool calls, while Claude still runs on Anthropic’s side." [ref=f19e872]
+                  - row [ref=f19e873]:
+                    - 'cell "Part of Self-hosted sandboxes: Memory stores in self-hosted sandboxes" [ref=f19e874]':
+                      - generic [ref=f19e875]:
+                        - generic [aria-hidden] [ref=f19e876]: 
+                        - generic [ref=f19e877]: "Part of Self-hosted sandboxes:"
+                        - link "Memory stores in self-hosted sandboxes" [ref=f19e878] [cursor=pointer]:
+                          - /url: /docs/en/managed-agents/self-hosted-sandboxes-memory
+                    - cell "Memory stores that your worker downloads into a self-hosted sandbox and syncs back to the store." [ref=f19e879]
+                  - row [ref=f19e880]:
+                    - 'cell "Part of Self-hosted sandboxes: Prebuilt self-hosted workers" [ref=f19e881]':
+                      - generic [ref=f19e882]:
+                        - generic [aria-hidden] [ref=f19e883]: 
+                        - generic [ref=f19e884]: "Part of Self-hosted sandboxes:"
+                        - link "Prebuilt self-hosted workers" [ref=f19e885] [cursor=pointer]:
+                          - /url: /docs/en/managed-agents/self-hosted-sandboxes-workers
+                    - cell [ref=f19e886]:
+                      - text: Workers in the
+                      - code [ref=f19e887]: ant
+                      - text: CLI and the Python, TypeScript, and Go SDKs that claim sessions from a self-hosted environment and run their tool calls.
+                  - row [ref=f19e888]:
+                    - cell [ref=f19e889]:
+                      - link "Session viewer" [ref=f19e891] [cursor=pointer]:
+                        - /url: /docs/en/managed-agents/session-observability
+                    - cell "A session viewer in the Claude Console and per-session usage totals, to see what an agent did and what it used." [ref=f19e892]
+                  - row [ref=f19e893]:
+                    - cell [ref=f19e894]:
+                      - link "Vaults" [ref=f19e896] [cursor=pointer]:
+                        - /url: /docs/en/managed-agents/vaults
+                    - cell "Stores of per-user credentials for third-party services that you register once and reference by ID when you create a session." [ref=f19e897]
+                  - row [ref=f19e898]:
+                    - cell [ref=f19e899]:
+                      - link "Webhooks" [ref=f19e901] [cursor=pointer]:
+                        - /url: /docs/en/managed-agents/webhooks
+                    - cell "Notifications to your HTTPS endpoint when events happen in your Managed Agents resources, such as a change in a session’s status." [ref=f19e902]
+            - generic [ref=f19e903]:
+              - paragraph [ref=f19e904]: Was this page helpful?
+              - generic [ref=f19e905]:
+                - button "Thumbs up" [ref=f19e906] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=f19e910]: 
+                - button "Thumbs down" [ref=f19e911] [cursor=pointer]:
+                  - generic [aria-hidden] [ref=f19e915]: 
+          - navigation "Table of contents" [ref=f19e917]:
+            - list [ref=f19e920]:
+              - listitem [ref=f19e921]:
+                - link "Platform features" [ref=f19e922] [cursor=pointer]:
+                  - /url: "#platform-features"
+              - listitem [ref=f19e923]:
+                - link "Messages API features" [ref=f19e924] [cursor=pointer]:
+                  - /url: "#messages-api-features"
+              - listitem [ref=f19e925]:
+                - link "Managed Agents features" [ref=f19e926] [cursor=pointer]:
+                  - /url: "#managed-agents-features"
+        - generic [ref=f19e928]:
+          - generic [ref=f19e929]:
+            - link "Claude Platform Docs home page" [ref=f19e931] [cursor=pointer]:
+              - /url: /docs/en/home
+              - generic [ref=f19e932]: Claude Platform Docs
+            - generic [ref=f19e938]:
+              - link "X (Twitter)" [ref=f19e939] [cursor=pointer]:
+                - /url: https://x.com/claudeai
+              - link "Threads" [ref=f19e942] [cursor=pointer]:
+                - /url: https://www.threads.com/@claudeai
+              - link "LinkedIn" [ref=f19e945] [cursor=pointer]:
+                - /url: https://www.linkedin.com/showcase/claude
+              - link "YouTube" [ref=f19e948] [cursor=pointer]:
+                - /url: https://www.youtube.com/@anthropic-ai
+              - link "Instagram" [ref=f19e951] [cursor=pointer]:
+                - /url: https://instagram.com/claudeai
+            - generic [ref=f19e954]:
+              - button "Change theme" [ref=f19e955] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f19e959]: 
+              - button "Change language" [ref=f19e960] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f19e964]: 
+          - generic [ref=f19e965]:
+            - generic [ref=f19e966]:
+              - generic [ref=f19e967]:
+                - heading "Solutions" [level=3] [ref=f19e968]
+                - list [ref=f19e969]:
+                  - listitem [ref=f19e970]:
+                    - link "AI agents" [ref=f19e971] [cursor=pointer]:
+                      - /url: https://claude.com/solutions/agents
+                  - listitem [ref=f19e972]:
+                    - link "Code modernization" [ref=f19e973] [cursor=pointer]:
+                      - /url: https://claude.com/solutions/code-modernization
+                  - listitem [ref=f19e974]:
+                    - link "Coding" [ref=f19e975] [cursor=pointer]:
+                      - /url: https://claude.com/solutions/coding
+                  - listitem [ref=f19e976]:
+                    - link "Customer support" [ref=f19e977] [cursor=pointer]:
+                      - /url: https://claude.com/solutions/customer-support
+                  - listitem [ref=f19e978]:
+                    - link "Financial services" [ref=f19e979] [cursor=pointer]:
+                      - /url: https://claude.com/solutions/financial-services
+                  - listitem [ref=f19e980]:
+                    - link "Government" [ref=f19e981] [cursor=pointer]:
+                      - /url: https://claude.com/solutions/government
+                  - listitem [ref=f19e982]:
+                    - link "Higher education" [ref=f19e983] [cursor=pointer]:
+                      - /url: https://claude.com/solutions/education
+                  - listitem [ref=f19e984]:
+                    - link "K-12 teachers" [ref=f19e985] [cursor=pointer]:
+                      - /url: https://claude.com/solutions/teachers
+                  - listitem [ref=f19e986]:
+                    - link "Life sciences" [ref=f19e987] [cursor=pointer]:
+                      - /url: https://claude.com/solutions/life-sciences
+              - generic [ref=f19e988]:
+                - heading "Partners" [level=3] [ref=f19e989]
+                - list [ref=f19e990]:
+                  - listitem [ref=f19e991]:
+                    - link "Claude on AWS" [ref=f19e992] [cursor=pointer]:
+                      - /url: https://claude.com/partners/amazon-bedrock
+                  - listitem [ref=f19e993]:
+                    - link "Claude on Google Cloud" [ref=f19e994] [cursor=pointer]:
+                      - /url: https://claude.com/partners/google-cloud-vertex-ai
+            - generic [ref=f19e996]:
+              - heading "Company" [level=3] [ref=f19e997]
+              - list [ref=f19e998]:
+                - listitem [ref=f19e999]:
+                  - link "Anthropic" [ref=f19e1000] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/company
+                - listitem [ref=f19e1001]:
+                  - link "Careers" [ref=f19e1002] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/careers
+                - listitem [ref=f19e1003]:
+                  - link "Economic Futures" [ref=f19e1004] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/economic-futures
+                - listitem [ref=f19e1005]:
+                  - link "Research" [ref=f19e1006] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/research
+                - listitem [ref=f19e1007]:
+                  - link "News" [ref=f19e1008] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/news
+                - listitem [ref=f19e1009]:
+                  - link "Responsible Scaling Policy" [ref=f19e1010] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy
+                - listitem [ref=f19e1011]:
+                  - link "Security and compliance" [ref=f19e1012] [cursor=pointer]:
+                    - /url: https://trust.anthropic.com
+                - listitem [ref=f19e1013]:
+                  - link "Transparency" [ref=f19e1014] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/transparency
+            - generic [ref=f19e1015]:
+              - heading "Learn" [level=3] [ref=f19e1016]
+              - list [ref=f19e1017]:
+                - listitem [ref=f19e1018]:
+                  - link "Blog" [ref=f19e1019] [cursor=pointer]:
+                    - /url: https://claude.com/blog
+                - listitem [ref=f19e1020]:
+                  - link "Courses" [ref=f19e1021] [cursor=pointer]:
+                    - /url: https://claude.com/resources/courses
+                - listitem [ref=f19e1022]:
+                  - link "Use cases" [ref=f19e1023] [cursor=pointer]:
+                    - /url: https://claude.com/resources/use-cases
+                - listitem [ref=f19e1024]:
+                  - link "Connectors" [ref=f19e1025] [cursor=pointer]:
+                    - /url: https://claude.com/partners/mcp
+                - listitem [ref=f19e1026]:
+                  - link "Customer stories" [ref=f19e1027] [cursor=pointer]:
+                    - /url: https://claude.com/customers
+                - listitem [ref=f19e1028]:
+                  - link "Engineering at Anthropic" [ref=f19e1029] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/engineering
+                - listitem [ref=f19e1030]:
+                  - link "Events" [ref=f19e1031] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/events
+                - listitem [ref=f19e1032]:
+                  - link "Powered by Claude" [ref=f19e1033] [cursor=pointer]:
+                    - /url: https://claude.com/partners/powered-by-claude
+                - listitem [ref=f19e1034]:
+                  - link "Service partners" [ref=f19e1035] [cursor=pointer]:
+                    - /url: https://claude.com/partners/services
+                - listitem [ref=f19e1036]:
+                  - link "Startups program" [ref=f19e1037] [cursor=pointer]:
+                    - /url: https://claude.com/programs/startups
+            - generic [ref=f19e1038]:
+              - generic [ref=f19e1039]:
+                - heading "Help and security" [level=3] [ref=f19e1040]
+                - list [ref=f19e1041]:
+                  - listitem [ref=f19e1042]:
+                    - link "Availability" [ref=f19e1043] [cursor=pointer]:
+                      - /url: https://www.anthropic.com/supported-countries
+                  - listitem [ref=f19e1044]:
+                    - link "Status" [ref=f19e1045] [cursor=pointer]:
+                      - /url: https://status.claude.com/
+                  - listitem [ref=f19e1046]:
+                    - link "Support" [ref=f19e1047] [cursor=pointer]:
+                      - /url: https://support.claude.com/
+                  - listitem [ref=f19e1048]:
+                    - link "Discord" [ref=f19e1049] [cursor=pointer]:
+                      - /url: https://www.anthropic.com/discord
+              - generic [ref=f19e1050]:
+                - heading "Terms and policies" [level=3] [ref=f19e1051]
+                - list [ref=f19e1052]:
+                  - listitem [ref=f19e1053]:
+                    - link "Privacy policy" [ref=f19e1054] [cursor=pointer]:
+                      - /url: https://www.anthropic.com/legal/privacy
+                  - listitem [ref=f19e1055]:
+                    - link "Responsible disclosure policy" [ref=f19e1056] [cursor=pointer]:
+                      - /url: https://www.anthropic.com/responsible-disclosure-policy
+                  - listitem [ref=f19e1057]:
+                    - 'link "Terms of service: Commercial" [ref=f19e1058] [cursor=pointer]':
+                      - /url: https://www.anthropic.com/legal/commercial-terms
+                  - listitem [ref=f19e1059]:
+                    - 'link "Terms of service: Consumer" [ref=f19e1060] [cursor=pointer]':
+                      - /url: https://www.anthropic.com/legal/consumer-terms
+                  - listitem [ref=f19e1061]:
+                    - link "Usage policy" [ref=f19e1062] [cursor=pointer]:
+                      - /url: https://www.anthropic.com/legal/aup
+  - alert [ref=f19e1063]

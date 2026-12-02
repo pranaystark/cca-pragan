@@ -1,0 +1,146 @@
+- generic [ref=f34e2]:
+  - banner [ref=f34e3]:
+    - generic [ref=f34e4]:
+      - text:   
+      - link "Back to Claude Certification Exam Prep Courses" [ref=f34e5] [cursor=pointer]:
+        - /url: /page/claude-certification-exam-prep-courses
+        - generic [aria-hidden] [ref=f34e6]: 
+      - link [ref=f34e7] [cursor=pointer]:
+        - /url: https://anthropic-partners.skilljar.com
+        - img "Go home" [ref=f34e8]
+    - generic [ref=f34e9]:
+      - generic "Header Navigation" [ref=f34e10]:
+        - link "Home" [ref=f34e11] [cursor=pointer]:
+          - /url: /
+        - button "Courses" [ref=f34e12]:
+          - text: Courses
+          - generic [ref=f34e14]: 
+        - button "Certifications and badges" [ref=f34e15]:
+          - text: Certifications and badges
+          - generic [ref=f34e17]: 
+        - link "Webinars" [ref=f34e18] [cursor=pointer]:
+          - /url: /page/webinars
+        - link "Partner Hub" [ref=f34e19] [cursor=pointer]:
+          - /url: https://partnerhub.claude.com
+      - generic:  
+      - search [ref=f34e20]:
+        - generic [ref=f34e21]:
+          - textbox "Search" [ref=f34e22]
+          - text:  
+      - link "Sign In" [ref=f34e24] [cursor=pointer]:
+        - /url: https://anthropic-partners.skilljar.com/auth/login?next=%2Fpage%2Fclaude-certified-architect-foundations-prep-courses
+  - text:  
+  - navigation [ref=f34e25]:
+    - generic [ref=f34e26]:
+      - link "Back to Claude Certification Exam Prep Courses" [ref=f34e27] [cursor=pointer]:
+        - /url: /page/claude-certification-exam-prep-courses
+        - generic [aria-hidden] [ref=f34e28]: 
+        - generic [ref=f34e29]: Claude Certification Exam Prep Courses
+      - text:  
+  - generic [ref=f34e30]:
+    - radiogroup "Page language" [ref=f34e35]:
+      - radio "English" [checked] [ref=f34e37] [cursor=pointer]
+      - radio "日本語" [ref=f34e38] [cursor=pointer]
+    - generic [ref=f34e39]:
+      - text:             
+      - generic [ref=f34e40]:
+        - text: Anthropic Academy / Courses
+        - generic [ref=f34e41]:
+          - heading "Claude Certified Architect - Foundations Prep Courses" [level=1] [ref=f34e42]
+          - paragraph [ref=f34e43]: Complete these free courses on to help prepare yourself for the Claude Certified Architect - Foundations certification exam.
+      - generic [ref=f34e45]:
+        - link [ref=f34e46] [cursor=pointer]:
+          - /url: /ai-fluency-framework-foundations
+          - text: 
+          - 'heading "AI Fluency: Framework & Foundations" [level=2] [ref=f34e49]'
+          - paragraph [ref=f34e50]: Learn to collaborate with AI systems effectively, efficiently, ethically, and safely
+        - link [ref=f34e51] [cursor=pointer]:
+          - /url: /claude-with-the-anthropic-api
+          - text: 
+          - heading "Building with the Claude API" [level=2] [ref=f34e54]
+          - paragraph [ref=f34e55]: This comprehensive course covers the full spectrum of working with Anthropic models using the Claude API
+        - link [ref=f34e56] [cursor=pointer]:
+          - /url: /claude-with-google-vertex
+          - text: 
+          - heading "Claude on Google Cloud" [level=2] [ref=f34e59]
+          - paragraph [ref=f34e60]: This comprehensive course covers the full spectrum of working with Anthropic models on Google Cloud.
+        - link [ref=f34e61] [cursor=pointer]:
+          - /url: /claude-code-in-action
+          - text: 
+          - heading "Claude Code in Action" [level=2] [ref=f34e64]
+          - paragraph [ref=f34e65]: "Run long, hands-off Claude Code sessions you can trust: steer, configure, automate, and verify"
+        - link [ref=f34e66] [cursor=pointer]:
+          - /url: /claude-101
+          - text: 
+          - heading "Claude 101" [level=2] [ref=f34e69]
+          - paragraph [ref=f34e70]: Learn how to use Claude for everyday work tasks, understand core features, and explore resources for more advanced learning on other topics.
+        - link [ref=f34e71] [cursor=pointer]:
+          - /url: /claude-in-amazon-bedrock
+          - text: 
+          - heading "Claude with Amazon Bedrock" [level=2] [ref=f34e74]
+          - paragraph [ref=f34e75]: As part of an accreditation program created for AWS, Anthropic launched a first-of-its-kind training for AWS employees. Here's the full course so you can follow along.
+        - link [ref=f34e76] [cursor=pointer]:
+          - /url: /introduction-to-model-context-protocol
+          - text: 
+          - heading "Introduction to Model Context Protocol" [level=2] [ref=f34e79]
+          - paragraph [ref=f34e80]: Learn to build Model Context Protocol servers and clients from scratch using Python. Master MCP's three core primitives—tools, resources, and prompts—to connect Claude with external services
+      - text: 
+  - contentinfo [ref=f34e81]:
+    - generic [ref=f34e83]:
+      - heading "Data and Privacy" [level=2] [ref=f34e84]
+      - generic [ref=f34e86]:
+        - generic [ref=f34e87]:
+          - checkbox "What is Skilljar and why am I logging into it?" [ref=f34e88] [cursor=pointer]: 
+          - generic [ref=f34e89] [cursor=pointer]: What is Skilljar and why am I logging into it?
+          - article:
+            - paragraph [ref=f34e94]: Skilljar is a learning management system that hosts our educational content. You're logging into it to access the Anthropic course materials. This separate platform allows us to provide interactive learning experiences, track your progress, and ensure you have access to all course resources in an organized way.
+        - generic [ref=f34e95]:
+          - checkbox "What information does Skilljar collect about my learning activity?" [ref=f34e96] [cursor=pointer]: 
+          - generic [ref=f34e97] [cursor=pointer]: What information does Skilljar collect about my learning activity?
+          - article:
+            - paragraph [ref=f34e102]:
+              - text: Skilljar collects basic learning analytics such as course progress, lesson completion status, quiz scores, and time spent on materials. This data helps us understand how you're progressing through the course and allows us to provide you with completion certificates. All data collection is focused on improving your learning experience, and is subject to
+              - link "Skilljar's Privacy Policy" [ref=f34e103] [cursor=pointer]:
+                - /url: https://www.skilljar.com/privacy
+              - text: .
+        - generic [ref=f34e104]:
+          - checkbox "How is my Skilljar data different from my Anthropic account data?" [ref=f34e105] [cursor=pointer]: 
+          - generic [ref=f34e106] [cursor=pointer]: How is my Skilljar data different from my Anthropic account data?
+          - article:
+            - paragraph [ref=f34e111]: Skilljar only tracks your learning progress within this course platform, while your Anthropic account manages your access to the Anthropic Console and/or Claude AI services.
+        - generic [ref=f34e112]:
+          - checkbox "Is Skilljar secure? Where is my data stored?" [ref=f34e113] [cursor=pointer]: 
+          - generic [ref=f34e114] [cursor=pointer]: Is Skilljar secure? Where is my data stored?
+          - article:
+            - paragraph [ref=f34e119]: Yes, Skilljar employs industry-standard security measures including data encryption, secure hosting, and regular security audits. Your learning data is stored on secure servers with appropriate access controls. Skilljar is SOC 2 compliant and follows best practices for data protection to ensure your information remains safe and private.
+        - generic [ref=f34e120]:
+          - checkbox "How do I delete my learning activity or Skilljar account?" [ref=f34e121] [cursor=pointer]: 
+          - generic [ref=f34e122] [cursor=pointer]: How do I delete my learning activity or Skilljar account?
+          - article:
+            - paragraph [ref=f34e127]:
+              - text: You can request deletion of your learning activity by emailing
+              - link "academy-support@anthropic.com" [ref=f34e128] [cursor=pointer]:
+                - /url: mailto:academy-support@anthropic.com
+              - text: or deletion of your entire Skilljar account by emailing
+              - link "support@skilljar.com" [ref=f34e129] [cursor=pointer]:
+                - /url: mailto:support@skilljar.com
+              - text: . Your request will be processed in accordance with applicable privacy laws and our data retention policies. Note that some data may need to be retained for legitimate business purposes, such as compliance or security, but we'll delete all personal information where legally permissible.
+        - generic [ref=f34e130]:
+          - checkbox "Do I need an Anthropic account to access the learning content?" [ref=f34e131] [cursor=pointer]: 
+          - generic [ref=f34e132] [cursor=pointer]: Do I need an Anthropic account to access the learning content?
+          - article:
+            - paragraph [ref=f34e137]: No, you don't need an Anthropic account to access this learning content. The course is hosted on Skilljar and only requires a Skilljar account for access. However, if you want to use Claude AI services after completing the course, you would need to create a separate Anthropic account at claude.ai.
+    - generic [ref=f34e138]:
+      - navigation [ref=f34e139]
+      - generic [ref=f34e145]:
+        - generic [ref=f34e146]: © 2026 Anthropic PBC
+        - list [ref=f34e147]:
+          - listitem [ref=f34e148]:
+            - link [ref=f34e149] [cursor=pointer]:
+              - /url: https://www.youtube.com/@anthropic-ai
+          - listitem [ref=f34e153]:
+            - link "Visit our LinkedIn page" [ref=f34e154] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/anthropicresearch
+          - listitem [ref=f34e158]:
+            - link "Visit our X (formerly Twitter) profile" [ref=f34e159] [cursor=pointer]:
+              - /url: https://x.com/AnthropicAI

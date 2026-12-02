@@ -1,0 +1,194 @@
+- generic [ref=e2]:
+  - complementary [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]: CCA-F / CCAR-F
+      - heading "Study Studio" [level=1] [ref=e6]
+      - generic [ref=e7]: 28 days to Dec 30
+    - generic [ref=e8]:
+      - generic [ref=e9]:
+        - strong [ref=e10]: 0 / 30
+        - text: Days Done
+      - generic [ref=e11]:
+        - strong [ref=e12]: 0 / 20
+        - text: Easy Lessons
+      - generic [ref=e13]:
+        - strong [ref=e14]: 0 / 36
+        - text: Flashcards
+      - generic [ref=e15]:
+        - strong [ref=e16]: 0 / 140
+        - text: Qs Mastered
+    - navigation [ref=e17]:
+      - button "Today's Workspace D1" [ref=e18] [cursor=pointer]:
+        - generic [ref=e19]: Today's Workspace
+        - generic [ref=e20]: D1
+      - button "Easy Lessons 20" [ref=e21] [cursor=pointer]:
+        - generic [ref=e22]: Easy Lessons
+        - generic [ref=e23]: "20"
+      - button "Flashcards 36 due" [active] [ref=e24] [cursor=pointer]:
+        - generic [ref=e25]: Flashcards
+        - generic [ref=e26]: 36 due
+      - button "Exam Trainer 140 Qs" [ref=e27] [cursor=pointer]:
+        - generic [ref=e28]: Exam Trainer
+        - generic [ref=e29]: 140 Qs
+      - button "Hands-On Labs 6" [ref=e30] [cursor=pointer]:
+        - generic [ref=e31]: Hands-On Labs
+        - generic [ref=e32]: "6"
+      - button "Cheat Sheet & Checklist 0/26" [ref=e33] [cursor=pointer]:
+        - generic [ref=e34]: Cheat Sheet & Checklist
+        - generic [ref=e35]: 0/26
+      - button "Analytics 📊" [ref=e36] [cursor=pointer]:
+        - generic [ref=e37]: Analytics
+        - generic [ref=e38]: 📊
+      - button "Library & Repos 52" [ref=e39] [cursor=pointer]:
+        - generic [ref=e40]: Library & Repos
+        - generic [ref=e41]: "52"
+    - generic [ref=e42]: 30-Day Roadmap (Click Any Day)
+    - generic [ref=e43]:
+      - generic [ref=e44]: Week 1 · Core & D1–D2
+      - button "D1 Dec 1 · Baseline, Partner Check & The Golden Rule" [ref=e45] [cursor=pointer]:
+        - generic [ref=e47]: D1
+        - generic [ref=e48]: Dec 1 · Baseline, Partner Check & The Golden Rule
+      - button "D2 Dec 2 · Stateless API, Canonical Loop & stop_reason" [ref=e49] [cursor=pointer]:
+        - generic [ref=e51]: D2
+        - generic [ref=e52]: Dec 2 · Stateless API, Canonical Loop & stop_reason
+      - button "D3 Dec 3 · Hub-and-Spoke Multi-Agent Orchestration" [ref=e53] [cursor=pointer]:
+        - generic [ref=e55]: D3
+        - generic [ref=e56]: Dec 3 · Hub-and-Spoke Multi-Agent Orchestration
+      - button "D4 Dec 4 · Programmatic Gates, Hooks & Refund Lab" [ref=e57] [cursor=pointer]:
+        - generic [ref=e59]: D4
+        - generic [ref=e60]: Dec 4 · Programmatic Gates, Hooks & Refund Lab
+      - button "D5 Dec 5 · Tool Descriptions, 4-5 Tool Limit & tool_choice" [ref=e61] [cursor=pointer]:
+        - generic [ref=e63]: D5
+        - generic [ref=e64]: Dec 5 · Tool Descriptions, 4-5 Tool Limit & tool_choice
+      - button "D6 Dec 6 · Error Taxonomy & MCP Tools/Resources/Prompts" [ref=e65] [cursor=pointer]:
+        - generic [ref=e67]: D6
+        - generic [ref=e68]: Dec 6 · Error Taxonomy & MCP Tools/Resources/Prompts
+      - button "D7 Dec 7 · Week 1 Consolidation & D1-D2 Mini-Drill" [ref=e69] [cursor=pointer]:
+        - generic [ref=e71]: D7
+        - generic [ref=e72]: Dec 7 · Week 1 Consolidation & D1-D2 Mini-Drill
+      - generic [ref=e73]: Week 2 · D3–D4
+      - button "D8 Dec 8 · CLAUDE.md Hierarchy, Imports & Session Commands" [ref=e74] [cursor=pointer]:
+        - generic [ref=e76]: D8
+        - generic [ref=e77]: Dec 8 · CLAUDE.md Hierarchy, Imports & Session Commands
+      - 'button "D9 Dec 9 · Path Rules, Skills (context: fork) & Plan Mode" [ref=e78] [cursor=pointer]':
+        - generic [ref=e80]: D9
+        - generic [ref=e81]: "Dec 9 · Path Rules, Skills (context: fork) & Plan Mode"
+      - button "D10 Dec 10 · Claude Code Hooks & Headless CI Mode" [ref=e82] [cursor=pointer]:
+        - generic [ref=e84]: D10
+        - generic [ref=e85]: Dec 10 · Claude Code Hooks & Headless CI Mode
+      - 'button "D11 Dec 11 · Claude Code Deep Lab: Rules, Hooks & CI Passes" [ref=e86] [cursor=pointer]':
+        - generic [ref=e88]: D11
+        - generic [ref=e89]: "Dec 11 · Claude Code Deep Lab: Rules, Hooks & CI Passes"
+      - button "D12 Dec 12 · Explicit Criteria, Few-Shot Limits & Chaining" [ref=e90] [cursor=pointer]:
+        - generic [ref=e92]: D12
+        - generic [ref=e93]: Dec 12 · Explicit Criteria, Few-Shot Limits & Chaining
+      - button "D13 Dec 13 · Schema Design, Validation-Retry & Batch API" [ref=e94] [cursor=pointer]:
+        - generic [ref=e96]: D13
+        - generic [ref=e97]: Dec 13 · Schema Design, Validation-Retry & Batch API
+      - button "D14 Dec 14 · Week 2 Consolidation & Extraction Retry Lab" [ref=e98] [cursor=pointer]:
+        - generic [ref=e100]: D14
+        - generic [ref=e101]: Dec 14 · Week 2 Consolidation & Extraction Retry Lab
+      - generic [ref=e102]: Week 3 · D5 & Scenarios
+      - button "D15 Dec 15 · Lost-in-the-Middle, Scratchpads & Degradation" [ref=e103] [cursor=pointer]:
+        - generic [ref=e105]: D15
+        - generic [ref=e106]: Dec 15 · Lost-in-the-Middle, Scratchpads & Degradation
+      - button "D16 Dec 16 · Escalation Rules, Crash Recovery & Provenance" [ref=e107] [cursor=pointer]:
+        - generic [ref=e109]: D16
+        - generic [ref=e110]: Dec 16 · Escalation Rules, Crash Recovery & Provenance
+      - button "D17 Dec 17 · Stratified Sampling & Quality Beyond Averages" [ref=e111] [cursor=pointer]:
+        - generic [ref=e113]: D17
+        - generic [ref=e114]: Dec 17 · Stratified Sampling & Quality Beyond Averages
+      - 'button "D18 Dec 18 · Scenario Deep Dive: Support, Code Gen & Research" [ref=e115] [cursor=pointer]':
+        - generic [ref=e117]: D18
+        - generic [ref=e118]: "Dec 18 · Scenario Deep Dive: Support, Code Gen & Research"
+      - 'button "D19 Dec 19 · Scenario Deep Dive: Dev Prod, CI/CD & Extraction" [ref=e119] [cursor=pointer]':
+        - generic [ref=e121]: D19
+        - generic [ref=e122]: "Dec 19 · Scenario Deep Dive: Dev Prod, CI/CD & Extraction"
+      - button "D20 Dec 20 · 12 Worked Questions & Distractor Elimination Drill" [ref=e123] [cursor=pointer]:
+        - generic [ref=e125]: D20
+        - generic [ref=e126]: Dec 20 · 12 Worked Questions & Distractor Elimination Drill
+      - button "D21 Dec 21 · Critical Distinctions & 26-Item Checklist Audit" [ref=e127] [cursor=pointer]:
+        - generic [ref=e129]: D21
+        - generic [ref=e130]: Dec 21 · Critical Distinctions & 26-Item Checklist Audit
+      - generic [ref=e131]: Week 4 · Mocks & Polish
+      - 'button "D22 Dec 22 · Timed Mock 1: Full 30-Question Simulation" [ref=e132] [cursor=pointer]':
+        - generic [ref=e134]: D22
+        - generic [ref=e135]: "Dec 22 · Timed Mock 1: Full 30-Question Simulation"
+      - button "D23 Dec 23 · Deep Mistake Dissection from Mock 1" [ref=e136] [cursor=pointer]:
+        - generic [ref=e138]: D23
+        - generic [ref=e139]: Dec 23 · Deep Mistake Dissection from Mock 1
+      - 'button "D24 Dec 24 · Targeted Remediation: Weakest Domain" [ref=e140] [cursor=pointer]':
+        - generic [ref=e142]: D24
+        - generic [ref=e143]: "Dec 24 · Targeted Remediation: Weakest Domain"
+      - 'button "D25 Dec 25 · Targeted Remediation: 2nd Weakest Domain" [ref=e144] [cursor=pointer]':
+        - generic [ref=e146]: D25
+        - generic [ref=e147]: "Dec 25 · Targeted Remediation: 2nd Weakest Domain"
+      - button "D26 Dec 26 · Full Stamina Calibration (60-Q Timed Practice)" [ref=e148] [cursor=pointer]:
+        - generic [ref=e150]: D26
+        - generic [ref=e151]: Dec 26 · Full Stamina Calibration (60-Q Timed Practice)
+      - button "D27 Dec 27 · Mock 2 Error Dissection & Multi-Select Mastery" [ref=e152] [cursor=pointer]:
+        - generic [ref=e154]: D27
+        - generic [ref=e155]: Dec 27 · Mock 2 Error Dissection & Multi-Select Mastery
+      - button "D28 Dec 28 · Rapid-Fire Cheat Sheet, Traps & 6 Scenarios" [ref=e156] [cursor=pointer]:
+        - generic [ref=e158]: D28
+        - generic [ref=e159]: Dec 28 · Rapid-Fire Cheat Sheet, Traps & 6 Scenarios
+      - button "D29 Dec 29 · Light Review, Pearson VUE Check & Rest" [ref=e160] [cursor=pointer]:
+        - generic [ref=e162]: D29
+        - generic [ref=e163]: Dec 29 · Light Review, Pearson VUE Check & Rest
+      - button "D30 Dec 30 · Pass CCA-F (CCAR-F) — 120 Minutes, 60 Questions" [ref=e164] [cursor=pointer]:
+        - generic [ref=e166]: D30
+        - generic [ref=e167]: Dec 30 · Pass CCA-F (CCAR-F) — 120 Minutes, 60 Questions
+    - generic [ref=e168]:
+      - button "Theme" [ref=e169] [cursor=pointer]
+      - button "Export" [ref=e170] [cursor=pointer]
+      - generic [ref=e171] [cursor=pointer]: Import
+  - main [ref=e172]:
+    - generic [ref=e517]:
+      - generic [ref=e518]:
+        - generic [ref=e519]:
+          - generic [ref=e520]:
+            - heading "Day & Week Flashcards" [level=2] [ref=e521]
+            - paragraph [ref=e522]:
+              - text: Click card or press
+              - code [ref=e523]: Space
+              - text: to flip ·
+              - code [ref=e524]: K
+              - text: = Got It ·
+              - code [ref=e525]: R
+              - text: = Review Again ·
+              - code [ref=e526]: ←
+              - text: /
+              - code [ref=e527]: →
+              - text: navigate
+          - generic [ref=e528]: 0 / 36 Got It
+        - generic [ref=e529]:
+          - button "Today (Day 1)" [ref=e530] [cursor=pointer]
+          - button "Due Today 36" [ref=e531] [cursor=pointer]
+          - button "Week 1" [ref=e532] [cursor=pointer]
+          - button "Week 2" [ref=e533] [cursor=pointer]
+          - button "Week 3" [ref=e534] [cursor=pointer]
+          - button "Week 4" [ref=e535] [cursor=pointer]
+          - button "All (36)" [ref=e536] [cursor=pointer]
+          - button "7 Anti-Patterns" [ref=e537] [cursor=pointer]
+          - button "13 Distinctions" [ref=e538] [cursor=pointer]
+          - button "6 Scenarios" [ref=e539] [cursor=pointer]
+          - button "Needs Review" [ref=e540] [cursor=pointer]
+      - generic [ref=e541]:
+        - generic [ref=e542]:
+          - generic [ref=e543]: Card 1 of 12 · Week 1 · CORE-RULE
+          - generic [ref=e544]: Needs Review
+        - generic [ref=e547] [cursor=pointer]:
+          - generic [ref=e548]:
+            - generic [ref=e549]: Prompt (Click or Press Space to Flip)
+            - generic [ref=e550]: Days 1, 4, 21, 28, 30
+          - generic [ref=e551]: What is The Golden Rule of the CCA-F exam?
+          - generic [ref=e552]: Recall the answer mentally before flipping.
+        - generic [ref=e553]:
+          - generic [ref=e554]:
+            - button "← Prev" [disabled] [ref=e555]
+            - button "Next →" [ref=e556] [cursor=pointer]
+          - generic [ref=e557]:
+            - button "Hard (3)" [ref=e558] [cursor=pointer]
+            - button "Forgot (R)" [ref=e559] [cursor=pointer]
+            - button "Got It (K)" [ref=e560] [cursor=pointer]
+            - button "Shuffle" [ref=e561] [cursor=pointer]

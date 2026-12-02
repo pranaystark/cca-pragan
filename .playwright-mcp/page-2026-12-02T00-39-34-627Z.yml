@@ -1,0 +1,477 @@
+- generic [ref=f28e2]:
+  - link "Skip to main content" [ref=f28e3] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f28e4]:
+    - generic [ref=f28e5]:
+      - link [ref=f28e6] [cursor=pointer]:
+        - /url: /
+        - img "Claude" [ref=f28e7]
+      - generic [ref=f28e10]:
+        - navigation "Main" [ref=f28e11]:
+          - button "Product" [ref=f28e14] [cursor=pointer]
+          - button "Developers" [ref=f28e20] [cursor=pointer]
+          - button "Enterprise" [ref=f28e26] [cursor=pointer]
+          - button "Resources" [ref=f28e32] [cursor=pointer]
+          - button "Pricing" [ref=f28e38] [cursor=pointer]
+          - link "Login" [ref=f28e42] [cursor=pointer]:
+            - /url: https://claude.ai/login
+        - generic [ref=f28e43]:
+          - link "Contact sales" [ref=f28e44] [cursor=pointer]:
+            - /url: /contact-sales
+          - link "Try Claude" [ref=f28e45] [cursor=pointer]:
+            - /url: https://claude.ai
+    - navigation "Breadcrumb" [ref=f28e46]:
+      - generic [ref=f28e47]:
+        - list [ref=f28e48]:
+          - listitem [ref=f28e49]: Partner hub
+        - button "Explore here" [ref=f28e53] [cursor=pointer]
+  - main [ref=f28e58]:
+    - generic [ref=f28e59]:
+      - generic [ref=f28e62]:
+        - heading "Claude Partner Network" [level=1] [ref=f28e63]
+        - paragraph [ref=f28e64]: Build the enterprise AI practice your customers are asking for — with the training, technical support, and co-investment to back it up.
+      - generic [ref=f28e70]:
+        - generic [ref=f28e71]:
+          - heading "Join the network" [level=2] [ref=f28e76]
+          - generic [ref=f28e77]:
+            - paragraph [ref=f28e79]: Apply to the Claude Partner Network.
+            - group [ref=f28e80]:
+              - link "Get started (opens in new tab)" [ref=f28e81] [cursor=pointer]:
+                - /url: /form/cpn-partner-application
+                - text: Get started
+                - generic [ref=f28e82]: (opens in new tab)
+        - generic [ref=f28e83]:
+          - heading "Partner Portal" [level=2] [ref=f28e88]
+          - generic [ref=f28e89]:
+            - paragraph [ref=f28e91]: Already working with Anthropic? Log in to access resources, templates and playbooks.
+            - group [ref=f28e92]:
+              - link "Login (opens in new tab)" [ref=f28e93] [cursor=pointer]:
+                - /url: http://partnerhub.anthropic.com/
+                - text: Login
+                - generic [ref=f28e94]: (opens in new tab)
+        - generic [ref=f28e95]:
+          - heading "Get Claude certified" [level=2] [ref=f28e100]
+          - generic [ref=f28e101]:
+            - paragraph [ref=f28e103]: Check out Anthropic Academy to get Claude certified.
+            - group [ref=f28e104]:
+              - link "Learn more (opens in new tab)" [ref=f28e105] [cursor=pointer]:
+                - /url: https://anthropic-partners.skilljar.com/page/partner-certifications
+                - text: Learn more
+                - generic [ref=f28e106]: (opens in new tab)
+      - generic [ref=f28e111]:
+        - heading "Flexible deployment for any environment" [level=2] [ref=f28e113]:
+          - generic [aria-hidden] [ref=f28e114]: Flexible
+          - generic [aria-hidden] [ref=f28e115]: deployment
+          - generic [aria-hidden] [ref=f28e116]: for
+          - generic [aria-hidden] [ref=f28e117]: any
+          - generic [aria-hidden] [ref=f28e118]: environment
+        - generic [ref=f28e119]:
+          - generic [ref=f28e120]:
+            - heading "Cloud partners" [level=3] [ref=f28e125]
+            - generic [ref=f28e126]:
+              - paragraph [ref=f28e128]: Many of the world's leading companies access frontier Claude models on AWS, Google Cloud, and Microsoft.
+              - group [ref=f28e129]:
+                - link "AWS" [ref=f28e130] [cursor=pointer]:
+                  - /url: /partners/amazon-bedrock
+                - link "Google Cloud" [ref=f28e131] [cursor=pointer]:
+                  - /url: /partners/google-cloud
+                - link "Microsoft" [ref=f28e132] [cursor=pointer]:
+                  - /url: /partners/microsoft-foundry
+          - generic [ref=f28e133]:
+            - heading "Services partner directory" [level=3] [ref=f28e138]
+            - generic [ref=f28e139]:
+              - paragraph [ref=f28e141]: Looking for expert partners to help with your AI strategy, consulting, or Claude implementation? Explore our network of services partners who have successfully delivered Claude solutions for enterprise customers.
+              - group [ref=f28e142]:
+                - link "Learn more" [ref=f28e143] [cursor=pointer]:
+                  - /url: /partners/services
+          - generic [ref=f28e144]:
+            - heading "Powered by Claude directory" [level=3] [ref=f28e149]
+            - generic [ref=f28e150]:
+              - paragraph [ref=f28e152]: See the list of businesses that use Claude to build better, faster, and safer product experiences for their customers.
+              - group [ref=f28e153]:
+                - link "Learn more" [ref=f28e154] [cursor=pointer]:
+                  - /url: /partners/powered-by-claude
+      - generic [ref=f28e158]:
+        - generic [ref=f28e160]:
+          - img "Airtable" [ref=f28e164]
+          - img "Chrome" [ref=f28e168]
+          - img "Notion MCP" [ref=f28e172]
+          - img "Asana" [ref=f28e176]
+          - img "Benchling" [ref=f28e180]
+          - img "Amplitude" [ref=f28e184]
+          - img "Atlassian" [ref=f28e188]
+          - img "Benevity" [ref=f28e192]
+          - img "Cloudflare" [ref=f28e196]
+          - img "Close" [ref=f28e200]
+          - img "Figma" [ref=f28e204]
+          - img "Startups Square Hex" [ref=f28e208]
+          - img "Hubspot" [ref=f28e212]
+          - img "Intercom" [ref=f28e216]
+          - img "Jotform" [ref=f28e220]
+          - img "Linear" [ref=f28e224]
+        - generic [ref=f28e225]:
+          - heading "MCP Connectors" [level=2] [ref=f28e226]
+          - paragraph [ref=f28e228]: Claude can work with your tools, databases, and applications—and give you more relevant responses. Choose from a variety of connectors, powered by the Model Context Protocol (MCP)
+          - group [ref=f28e229]:
+            - link "Explore connectors" [ref=f28e230] [cursor=pointer]:
+              - /url: /connectors
+      - generic [ref=f28e234]:
+        - heading "Partner news" [level=2] [ref=f28e236]:
+          - generic [aria-hidden] [ref=f28e237]: Partner
+          - generic [aria-hidden] [ref=f28e238]: news
+        - generic [ref=f28e239]:
+          - link [ref=f28e241] [cursor=pointer]:
+            - /url: https://www.anthropic.com/news/deloitte-anthropic-partnership
+            - paragraph [ref=f28e242]: Deloitte will make Claude available to 470,000 people across its global network
+            - generic [ref=f28e243]: Announcement
+          - link [ref=f28e249] [cursor=pointer]:
+            - /url: https://www.anthropic.com/news/claude-in-microsoft-foundry
+            - paragraph [ref=f28e250]: Claude now available in Microsoft Foundry and Microsoft 365 Copilot
+            - generic [ref=f28e251]: Announcement
+          - link [ref=f28e257] [cursor=pointer]:
+            - /url: https://www.wsj.com/articles/anthropic-lands-cognizant-as-enterprise-ai-customer-af22f359?gaa_at=eafs&gaa_n=AWEtsqeVVcY72rEKxXb7l0X3xWSM1E3yfL7Sm-QBP_-XgEqZ402_A1dYrZ6MhJtFANk%3D&gaa_ts=69214f43&gaa_sig=WVtuGF7WSN395IAZBrmRqH0LECdh0Xl1tZlL3KlHqdiiPSO2C_WsFsb3lNSmoBqExN9InhJy89lWkwMdb12rig%3D%3D
+            - paragraph [ref=f28e258]: Anthropic Lands Cognizant as Enterprise AI Customer
+            - generic [ref=f28e259]: Announcement
+  - contentinfo [ref=f28e264]:
+    - generic [ref=f28e265]:
+      - generic [ref=f28e266]:
+        - generic [ref=f28e267]:
+          - generic [ref=f28e268]:
+            - link [ref=f28e269] [cursor=pointer]:
+              - /url: /
+              - img "Claude" [ref=f28e270]
+            - generic [ref=f28e274]:
+              - textbox "Ask Claude" [ref=f28e275]:
+                - /placeholder: How can I help you today?
+              - button "Submit" [ref=f28e276] [cursor=pointer]
+          - generic [ref=f28e281]:
+            - img "Anthropic" [ref=f28e282]
+            - paragraph [ref=f28e292]: © 2026 Anthropic PBC
+        - generic [ref=f28e294]:
+          - generic [ref=f28e295]:
+            - generic [ref=f28e296]:
+              - heading "Products" [level=2] [ref=f28e297]
+              - list [ref=f28e298]:
+                - listitem [ref=f28e299]:
+                  - link "Claude" [ref=f28e300] [cursor=pointer]:
+                    - /url: /product/overview
+                - listitem [ref=f28e301]:
+                  - link "Claude Code" [ref=f28e302] [cursor=pointer]:
+                    - /url: /product/claude-code
+                - listitem [ref=f28e303]:
+                  - link "Claude Cowork" [ref=f28e304] [cursor=pointer]:
+                    - /url: /product/cowork
+                - listitem [ref=f28e305]:
+                  - link "Claude Duet" [ref=f28e306] [cursor=pointer]:
+                    - /url: /product/claude-duet
+                - listitem [ref=f28e307]:
+                  - link "Claude Tag" [ref=f28e308] [cursor=pointer]:
+                    - /url: /product/tag
+                - listitem [ref=f28e309]:
+                  - link "Claude Science" [ref=f28e310] [cursor=pointer]:
+                    - /url: /product/claude-science
+                - listitem [ref=f28e311]:
+                  - link "Claude Security" [ref=f28e312] [cursor=pointer]:
+                    - /url: /product/claude-security
+                - listitem [ref=f28e313]:
+                  - link "Claude Ship" [ref=f28e314] [cursor=pointer]:
+                    - /url: /product/claude-ship
+                - listitem [ref=f28e315]:
+                  - link "Code Review" [ref=f28e316] [cursor=pointer]:
+                    - /url: /product/code-review
+                - listitem [ref=f28e317]:
+                  - link "Download app" [ref=f28e318] [cursor=pointer]:
+                    - /url: /download
+                - listitem [ref=f28e319]:
+                  - link "Pricing" [ref=f28e320] [cursor=pointer]:
+                    - /url: /pricing
+                - listitem [ref=f28e321]:
+                  - link "Log in" [ref=f28e322] [cursor=pointer]:
+                    - /url: https://claude.ai/login
+            - generic [ref=f28e323]:
+              - heading "Capabilities" [level=2] [ref=f28e324]
+              - list [ref=f28e325]:
+                - listitem [ref=f28e326]:
+                  - link "Artifacts" [ref=f28e327] [cursor=pointer]:
+                    - /url: /features/artifacts
+                - listitem [ref=f28e328]:
+                  - link "Design" [ref=f28e329] [cursor=pointer]:
+                    - /url: /product/design
+                - listitem [ref=f28e330]:
+                  - link "Connectors" [ref=f28e331] [cursor=pointer]:
+                    - /url: /marketplace/connectors-plugins
+                - listitem [ref=f28e332]:
+                  - link "Plugins" [ref=f28e333] [cursor=pointer]:
+                    - /url: /marketplace/plugins
+                - listitem [ref=f28e334]:
+                  - link "Skills" [ref=f28e335] [cursor=pointer]:
+                    - /url: /skills
+            - generic [ref=f28e336]:
+              - heading "Extensions" [level=2] [ref=f28e337]
+              - list [ref=f28e338]:
+                - listitem [ref=f28e339]:
+                  - link "Claude in Chrome" [ref=f28e340] [cursor=pointer]:
+                    - /url: /claude-in-chrome
+                - listitem [ref=f28e341]:
+                  - link "Claude for Google Workspace" [ref=f28e342] [cursor=pointer]:
+                    - /url: /claude-for-google-workspace
+                - listitem [ref=f28e343]:
+                  - link "Claude for Microsoft 365" [ref=f28e344] [cursor=pointer]:
+                    - /url: /claude-for-microsoft-365
+            - generic [ref=f28e345]:
+              - heading "Models" [level=2] [ref=f28e346]
+              - list [ref=f28e347]:
+                - listitem [ref=f28e348]:
+                  - link "Mythos (including Fable)" [ref=f28e349] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/claude/mythos
+                - listitem [ref=f28e350]:
+                  - link "Opus" [ref=f28e351] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/claude/opus
+                - listitem [ref=f28e352]:
+                  - link "Sonnet" [ref=f28e353] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/claude/sonnet
+                - listitem [ref=f28e354]:
+                  - link "Haiku" [ref=f28e355] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/claude/haiku
+          - generic [ref=f28e356]:
+            - generic [ref=f28e357]:
+              - heading "Enterprise" [level=2] [ref=f28e358]
+              - list [ref=f28e359]:
+                - listitem [ref=f28e360]:
+                  - link "Overview" [ref=f28e361] [cursor=pointer]:
+                    - /url: /solutions/enterprise
+                - listitem [ref=f28e362]:
+                  - link "Claude Code for Enterprise" [ref=f28e363] [cursor=pointer]:
+                    - /url: /product/claude-code/enterprise
+            - generic [ref=f28e364]:
+              - heading "Departments" [level=2] [ref=f28e365]
+              - list [ref=f28e366]:
+                - listitem [ref=f28e367]:
+                  - link "Customer support" [ref=f28e368] [cursor=pointer]:
+                    - /url: /solutions/customer-support
+                - listitem [ref=f28e369]:
+                  - link "Cybersecurity" [ref=f28e370] [cursor=pointer]:
+                    - /url: /solutions/cybersecurity
+                - listitem [ref=f28e371]:
+                  - link "Legal" [ref=f28e372] [cursor=pointer]:
+                    - /url: /solutions/legal
+                - listitem [ref=f28e373]:
+                  - link "Sales" [ref=f28e374] [cursor=pointer]:
+                    - /url: /solutions/sales
+            - generic [ref=f28e375]:
+              - heading "Industries" [level=2] [ref=f28e376]
+              - list [ref=f28e377]:
+                - listitem [ref=f28e378]:
+                  - link "Financial advisors" [ref=f28e379] [cursor=pointer]:
+                    - /url: /solutions/financial-advisors
+                - listitem [ref=f28e380]:
+                  - link "Financial services" [ref=f28e381] [cursor=pointer]:
+                    - /url: /solutions/financial-services
+                - listitem [ref=f28e382]:
+                  - link "Government" [ref=f28e383] [cursor=pointer]:
+                    - /url: /solutions/government
+                - listitem [ref=f28e384]:
+                  - link "Healthcare" [ref=f28e385] [cursor=pointer]:
+                    - /url: /solutions/healthcare
+                - listitem [ref=f28e386]:
+                  - link "Higher education" [ref=f28e387] [cursor=pointer]:
+                    - /url: /solutions/education
+                - listitem [ref=f28e388]:
+                  - link "K-12 teachers" [ref=f28e389] [cursor=pointer]:
+                    - /url: /solutions/teachers
+                - listitem [ref=f28e390]:
+                  - link "Life sciences" [ref=f28e391] [cursor=pointer]:
+                    - /url: /solutions/life-sciences
+                - listitem [ref=f28e392]:
+                  - link "Manufacturing" [ref=f28e393] [cursor=pointer]:
+                    - /url: /solutions/manufacturing
+                - listitem [ref=f28e394]:
+                  - link "Nonprofits" [ref=f28e395] [cursor=pointer]:
+                    - /url: /solutions/nonprofits
+                - listitem [ref=f28e396]:
+                  - link "Small business" [ref=f28e397] [cursor=pointer]:
+                    - /url: /solutions/small-business
+            - generic [ref=f28e398]:
+              - heading "Programs" [level=2] [ref=f28e399]
+              - list [ref=f28e400]:
+                - listitem [ref=f28e401]:
+                  - link "Campus" [ref=f28e402] [cursor=pointer]:
+                    - /url: /programs/campus
+                - listitem [ref=f28e403]:
+                  - link "Frontier Academy" [ref=f28e404] [cursor=pointer]:
+                    - /url: /programs/frontier-academy
+                - listitem [ref=f28e405]:
+                  - link "Scientists" [ref=f28e406] [cursor=pointer]:
+                    - /url: /programs/team-plan-for-scientists
+                - listitem [ref=f28e407]:
+                  - link "Startups" [ref=f28e408] [cursor=pointer]:
+                    - /url: /programs/startups
+          - generic [ref=f28e409]:
+            - generic [ref=f28e410]:
+              - heading "Developers" [level=2] [ref=f28e411]
+              - list [ref=f28e412]:
+                - listitem [ref=f28e413]:
+                  - link "Developer docs" [ref=f28e414] [cursor=pointer]:
+                    - /url: https://code.claude.com/docs/en/overview
+                - listitem [ref=f28e415]:
+                  - link "Developer blog" [ref=f28e416] [cursor=pointer]:
+                    - /url: https://claude.dev
+                - listitem [ref=f28e417]:
+                  - link "Community" [ref=f28e418] [cursor=pointer]:
+                    - /url: /community
+                - listitem [ref=f28e419]:
+                  - link "Console" [ref=f28e420] [cursor=pointer]:
+                    - /url: https://platform.claude.com/docs/en/home
+                - listitem [ref=f28e421]:
+                  - link "Engineering at Anthropic" [ref=f28e422] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/engineering
+            - generic [ref=f28e423]:
+              - heading "Platform" [level=2] [ref=f28e424]
+              - list [ref=f28e425]:
+                - listitem [ref=f28e426]:
+                  - link "Overview" [ref=f28e427] [cursor=pointer]:
+                    - /url: /platform/api
+                - listitem [ref=f28e428]:
+                  - link "Marketplace" [ref=f28e429] [cursor=pointer]:
+                    - /url: /marketplace
+                - listitem [ref=f28e430]:
+                  - link "Claude on AWS" [ref=f28e431] [cursor=pointer]:
+                    - /url: /partners/claude-on-aws
+                - listitem [ref=f28e432]:
+                  - link "Google Cloud" [ref=f28e433] [cursor=pointer]:
+                    - /url: /partners/google-cloud
+                - listitem [ref=f28e434]:
+                  - link "Microsoft Foundry" [ref=f28e435] [cursor=pointer]:
+                    - /url: /partners/microsoft-foundry
+                - listitem [ref=f28e436]:
+                  - link "Managed Agents" [ref=f28e437] [cursor=pointer]:
+                    - /url: /platform/claude-managed-agents
+            - generic [ref=f28e438]:
+              - heading "Resources" [level=2] [ref=f28e439]
+              - list [ref=f28e440]:
+                - listitem [ref=f28e441]:
+                  - link "Overview" [ref=f28e442] [cursor=pointer]:
+                    - /url: /resources
+                - listitem [ref=f28e443]:
+                  - link "Articles" [ref=f28e444] [cursor=pointer]:
+                    - /url: /resources/articles
+                - listitem [ref=f28e445]:
+                  - link "Webinars" [ref=f28e446] [cursor=pointer]:
+                    - /url: /resources/webinars
+                - listitem [ref=f28e447]:
+                  - link "Claude partner network" [ref=f28e448] [cursor=pointer]:
+                    - /url: /partners
+                - listitem [ref=f28e449]:
+                  - link "Claude Academy" [ref=f28e450] [cursor=pointer]:
+                    - /url: https://academy.claude.com/
+                - listitem [ref=f28e451]:
+                  - link "Customer stories" [ref=f28e452] [cursor=pointer]:
+                    - /url: /customers
+                - listitem [ref=f28e453]:
+                  - link "Events" [ref=f28e454] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/events
+                - listitem [ref=f28e455]:
+                  - link "Powered by Claude" [ref=f28e456] [cursor=pointer]:
+                    - /url: /partners/powered-by-claude
+                - listitem [ref=f28e457]:
+                  - link "Service partners" [ref=f28e458] [cursor=pointer]:
+                    - /url: /marketplace/service-partners
+            - generic [ref=f28e459]:
+              - heading "Help and security" [level=2] [ref=f28e460]
+              - list [ref=f28e461]:
+                - listitem [ref=f28e462]:
+                  - link "Availability" [ref=f28e463] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/legal/supported-regions
+                - listitem [ref=f28e464]:
+                  - link "Check files" [ref=f28e465] [cursor=pointer]:
+                    - /url: /check-files
+                - listitem [ref=f28e466]:
+                  - link "Regional compliance" [ref=f28e467] [cursor=pointer]:
+                    - /url: /regional-compliance
+                - listitem [ref=f28e468]:
+                  - link "Report abuse" [ref=f28e469] [cursor=pointer]:
+                    - /url: /form/anthropic-content-reporting
+                - listitem [ref=f28e470]:
+                  - link "Security and compliance" [ref=f28e471] [cursor=pointer]:
+                    - /url: https://trust.anthropic.com/
+                - listitem [ref=f28e472]:
+                  - link "Status" [ref=f28e473] [cursor=pointer]:
+                    - /url: https://status.anthropic.com/
+                - listitem [ref=f28e474]:
+                  - link "Support center" [ref=f28e475] [cursor=pointer]:
+                    - /url: https://support.claude.com/en/
+          - generic [ref=f28e476]:
+            - generic [ref=f28e477]:
+              - heading "Company" [level=2] [ref=f28e478]
+              - list [ref=f28e479]:
+                - listitem [ref=f28e480]:
+                  - link "Anthropic" [ref=f28e481] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/
+                - listitem [ref=f28e482]:
+                  - link "Careers" [ref=f28e483] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/careers
+                - listitem [ref=f28e484]:
+                  - link "Policy" [ref=f28e485] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/policy
+                - listitem [ref=f28e486]:
+                  - link "Research" [ref=f28e487] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/research
+                - listitem [ref=f28e488]:
+                  - link "Anthropic news" [ref=f28e489] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/news
+                - listitem [ref=f28e490]:
+                  - link "Policy on the AI Exponential" [ref=f28e491] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/policy-on-the-ai-exponential
+                - listitem [ref=f28e492]:
+                  - link "Responsible Scaling Policy" [ref=f28e493] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy
+                - listitem [ref=f28e494]:
+                  - link "Transparency" [ref=f28e495] [cursor=pointer]:
+                    - /url: https://anthropic.com/transparency
+            - generic [ref=f28e496]:
+              - heading "Terms and policies" [level=2] [ref=f28e497]
+              - list [ref=f28e498]:
+                - listitem [ref=f28e499]:
+                  - button "Privacy choices" [ref=f28e500] [cursor=pointer]
+                - listitem [ref=f28e501]:
+                  - link "Privacy policy" [ref=f28e502] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/legal/privacy
+                - listitem [ref=f28e503]:
+                  - link "Responsible disclosure policy" [ref=f28e504] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/responsible-disclosure-policy
+                - listitem [ref=f28e505]:
+                  - 'link "Terms of service: Commercial" [ref=f28e506] [cursor=pointer]':
+                    - /url: https://www.anthropic.com/legal/commercial-terms
+                - listitem [ref=f28e507]:
+                  - 'link "Terms of service: Consumer" [ref=f28e508] [cursor=pointer]':
+                    - /url: https://www.anthropic.com/legal/consumer-terms
+                - listitem [ref=f28e509]:
+                  - 'link "Terms of Service: US K-12" [ref=f28e510] [cursor=pointer]':
+                    - /url: https://anthropic.com/legal/k12-terms
+                - listitem [ref=f28e511]:
+                  - 'link "Data Processing Agreement: US K-12" [ref=f28e512] [cursor=pointer]':
+                    - /url: https://anthropic.com/legal/k12-dpa
+                - listitem [ref=f28e513]:
+                  - link "Usage Policy" [ref=f28e514] [cursor=pointer]:
+                    - /url: https://www.anthropic.com/legal/aup
+      - generic [ref=f28e515]:
+        - separator [ref=f28e516]
+        - generic [ref=f28e517]:
+          - generic [ref=f28e518]:
+            - generic [ref=f28e519]:
+              - link "X (Twitter)" [ref=f28e520] [cursor=pointer]:
+                - /url: https://x.com/claudeai
+              - link "Threads" [ref=f28e523] [cursor=pointer]:
+                - /url: https://www.threads.com/@claudeai
+              - link "LinkedIn" [ref=f28e526] [cursor=pointer]:
+                - /url: https://www.linkedin.com/showcase/claude/
+              - link "YouTube" [ref=f28e529] [cursor=pointer]:
+                - /url: https://www.youtube.com/@anthropic-ai
+              - link "Instagram" [ref=f28e532] [cursor=pointer]:
+                - /url: https://www.instagram.com/claudeai
+            - link [ref=f28e536] [cursor=pointer]:
+              - /url: https://www.google.com/preferences/source?q=claude.com
+              - img "Google" [ref=f28e537]
+              - text: Add to Preferred Sources
+          - 'button "Language: English" [ref=f28e541] [cursor=pointer]':
+            - generic [ref=f28e545]: English

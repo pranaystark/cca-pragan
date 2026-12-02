@@ -1,0 +1,302 @@
+- generic [ref=f46e2]:
+  - complementary [ref=f46e3]:
+    - generic [ref=f46e4]:
+      - generic [ref=f46e5]: CCA-F / CCAR-F
+      - heading "Study Studio" [level=1] [ref=f46e6]
+      - generic [ref=f46e7]: 28 days to Dec 30
+    - generic [ref=f46e8]:
+      - generic [ref=f46e9]:
+        - strong [ref=f46e10]: 0 / 30
+        - text: Days Done
+      - generic [ref=f46e11]:
+        - strong [ref=f46e12]: 0 / 20
+        - text: Easy Lessons
+      - generic [ref=f46e13]:
+        - strong [ref=f46e14]: 0 / 36
+        - text: Flashcards
+      - generic [ref=f46e15]:
+        - strong [ref=f46e16]: 0 / 172
+        - text: Qs Mastered
+    - navigation [ref=f46e17]:
+      - button "Today's Workspace D1" [ref=f46e18] [cursor=pointer]:
+        - generic [ref=f46e19]: Today's Workspace
+        - generic [ref=f46e20]: D1
+      - button "Easy Lessons 20" [ref=f46e21] [cursor=pointer]:
+        - generic [ref=f46e22]: Easy Lessons
+        - generic [ref=f46e23]: "20"
+      - button "Flashcards 36 due" [ref=f46e24] [cursor=pointer]:
+        - generic [ref=f46e25]: Flashcards
+        - generic [ref=f46e26]: 36 due
+      - button "Exam Trainer 172 Qs" [ref=f46e27] [cursor=pointer]:
+        - generic [ref=f46e28]: Exam Trainer
+        - generic [ref=f46e29]: 172 Qs
+      - button "Hands-On Labs 6" [active] [ref=f46e30] [cursor=pointer]:
+        - generic [ref=f46e31]: Hands-On Labs
+        - generic [ref=f46e32]: "6"
+      - button "Cheat Sheet & Checklist 0/26" [ref=f46e33] [cursor=pointer]:
+        - generic [ref=f46e34]: Cheat Sheet & Checklist
+        - generic [ref=f46e35]: 0/26
+      - button "Analytics 📊" [ref=f46e36] [cursor=pointer]:
+        - generic [ref=f46e37]: Analytics
+        - generic [ref=f46e38]: 📊
+      - button "Library & Repos 52" [ref=f46e39] [cursor=pointer]:
+        - generic [ref=f46e40]: Library & Repos
+        - generic [ref=f46e41]: "52"
+    - generic [ref=f46e42]: 30-Day Roadmap (Click Any Day)
+    - generic [ref=f46e43]:
+      - generic [ref=f46e44]: Week 1 · Core & D1–D2
+      - button "D1 Dec 1 · Baseline, Partner Check & The Golden Rule" [ref=f46e45] [cursor=pointer]:
+        - generic [ref=f46e47]: D1
+        - generic [ref=f46e48]: Dec 1 · Baseline, Partner Check & The Golden Rule
+      - button "D2 Dec 2 · Stateless API, Canonical Loop & stop_reason" [ref=f46e49] [cursor=pointer]:
+        - generic [ref=f46e51]: D2
+        - generic [ref=f46e52]: Dec 2 · Stateless API, Canonical Loop & stop_reason
+      - button "D3 Dec 3 · Hub-and-Spoke Multi-Agent Orchestration" [ref=f46e53] [cursor=pointer]:
+        - generic [ref=f46e55]: D3
+        - generic [ref=f46e56]: Dec 3 · Hub-and-Spoke Multi-Agent Orchestration
+      - button "D4 Dec 4 · Programmatic Gates, Hooks & Refund Lab" [ref=f46e57] [cursor=pointer]:
+        - generic [ref=f46e59]: D4
+        - generic [ref=f46e60]: Dec 4 · Programmatic Gates, Hooks & Refund Lab
+      - button "D5 Dec 5 · Tool Descriptions, 4-5 Tool Limit & tool_choice" [ref=f46e61] [cursor=pointer]:
+        - generic [ref=f46e63]: D5
+        - generic [ref=f46e64]: Dec 5 · Tool Descriptions, 4-5 Tool Limit & tool_choice
+      - button "D6 Dec 6 · Error Taxonomy & MCP Tools/Resources/Prompts" [ref=f46e65] [cursor=pointer]:
+        - generic [ref=f46e67]: D6
+        - generic [ref=f46e68]: Dec 6 · Error Taxonomy & MCP Tools/Resources/Prompts
+      - button "D7 Dec 7 · Week 1 Consolidation & D1-D2 Mini-Drill" [ref=f46e69] [cursor=pointer]:
+        - generic [ref=f46e71]: D7
+        - generic [ref=f46e72]: Dec 7 · Week 1 Consolidation & D1-D2 Mini-Drill
+      - generic [ref=f46e73]: Week 2 · D3–D4
+      - button "D8 Dec 8 · CLAUDE.md Hierarchy, Imports & Session Commands" [ref=f46e74] [cursor=pointer]:
+        - generic [ref=f46e76]: D8
+        - generic [ref=f46e77]: Dec 8 · CLAUDE.md Hierarchy, Imports & Session Commands
+      - 'button "D9 Dec 9 · Path Rules, Skills (context: fork) & Plan Mode" [ref=f46e78] [cursor=pointer]':
+        - generic [ref=f46e80]: D9
+        - generic [ref=f46e81]: "Dec 9 · Path Rules, Skills (context: fork) & Plan Mode"
+      - button "D10 Dec 10 · Claude Code Hooks & Headless CI Mode" [ref=f46e82] [cursor=pointer]:
+        - generic [ref=f46e84]: D10
+        - generic [ref=f46e85]: Dec 10 · Claude Code Hooks & Headless CI Mode
+      - 'button "D11 Dec 11 · Claude Code Deep Lab: Rules, Hooks & CI Passes" [ref=f46e86] [cursor=pointer]':
+        - generic [ref=f46e88]: D11
+        - generic [ref=f46e89]: "Dec 11 · Claude Code Deep Lab: Rules, Hooks & CI Passes"
+      - button "D12 Dec 12 · Explicit Criteria, Few-Shot Limits & Chaining" [ref=f46e90] [cursor=pointer]:
+        - generic [ref=f46e92]: D12
+        - generic [ref=f46e93]: Dec 12 · Explicit Criteria, Few-Shot Limits & Chaining
+      - button "D13 Dec 13 · Schema Design, Validation-Retry & Batch API" [ref=f46e94] [cursor=pointer]:
+        - generic [ref=f46e96]: D13
+        - generic [ref=f46e97]: Dec 13 · Schema Design, Validation-Retry & Batch API
+      - button "D14 Dec 14 · Week 2 Consolidation & Extraction Retry Lab" [ref=f46e98] [cursor=pointer]:
+        - generic [ref=f46e100]: D14
+        - generic [ref=f46e101]: Dec 14 · Week 2 Consolidation & Extraction Retry Lab
+      - generic [ref=f46e102]: Week 3 · D5 & Scenarios
+      - button "D15 Dec 15 · Lost-in-the-Middle, Scratchpads & Degradation" [ref=f46e103] [cursor=pointer]:
+        - generic [ref=f46e105]: D15
+        - generic [ref=f46e106]: Dec 15 · Lost-in-the-Middle, Scratchpads & Degradation
+      - button "D16 Dec 16 · Escalation Rules, Crash Recovery & Provenance" [ref=f46e107] [cursor=pointer]:
+        - generic [ref=f46e109]: D16
+        - generic [ref=f46e110]: Dec 16 · Escalation Rules, Crash Recovery & Provenance
+      - button "D17 Dec 17 · Stratified Sampling & Quality Beyond Averages" [ref=f46e111] [cursor=pointer]:
+        - generic [ref=f46e113]: D17
+        - generic [ref=f46e114]: Dec 17 · Stratified Sampling & Quality Beyond Averages
+      - 'button "D18 Dec 18 · Scenario Deep Dive: Support, Code Gen & Research" [ref=f46e115] [cursor=pointer]':
+        - generic [ref=f46e117]: D18
+        - generic [ref=f46e118]: "Dec 18 · Scenario Deep Dive: Support, Code Gen & Research"
+      - 'button "D19 Dec 19 · Scenario Deep Dive: Dev Prod, CI/CD & Extraction" [ref=f46e119] [cursor=pointer]':
+        - generic [ref=f46e121]: D19
+        - generic [ref=f46e122]: "Dec 19 · Scenario Deep Dive: Dev Prod, CI/CD & Extraction"
+      - button "D20 Dec 20 · 12 Worked Questions & Distractor Elimination Drill" [ref=f46e123] [cursor=pointer]:
+        - generic [ref=f46e125]: D20
+        - generic [ref=f46e126]: Dec 20 · 12 Worked Questions & Distractor Elimination Drill
+      - button "D21 Dec 21 · Critical Distinctions & 26-Item Checklist Audit" [ref=f46e127] [cursor=pointer]:
+        - generic [ref=f46e129]: D21
+        - generic [ref=f46e130]: Dec 21 · Critical Distinctions & 26-Item Checklist Audit
+      - generic [ref=f46e131]: Week 4 · Mocks & Polish
+      - 'button "D22 Dec 22 · Timed Mock 1: Full 30-Question Simulation" [ref=f46e132] [cursor=pointer]':
+        - generic [ref=f46e134]: D22
+        - generic [ref=f46e135]: "Dec 22 · Timed Mock 1: Full 30-Question Simulation"
+      - button "D23 Dec 23 · Deep Mistake Dissection from Mock 1" [ref=f46e136] [cursor=pointer]:
+        - generic [ref=f46e138]: D23
+        - generic [ref=f46e139]: Dec 23 · Deep Mistake Dissection from Mock 1
+      - 'button "D24 Dec 24 · Targeted Remediation: Weakest Domain" [ref=f46e140] [cursor=pointer]':
+        - generic [ref=f46e142]: D24
+        - generic [ref=f46e143]: "Dec 24 · Targeted Remediation: Weakest Domain"
+      - 'button "D25 Dec 25 · Targeted Remediation: 2nd Weakest Domain" [ref=f46e144] [cursor=pointer]':
+        - generic [ref=f46e146]: D25
+        - generic [ref=f46e147]: "Dec 25 · Targeted Remediation: 2nd Weakest Domain"
+      - button "D26 Dec 26 · Full Stamina Calibration (60-Q Timed Practice)" [ref=f46e148] [cursor=pointer]:
+        - generic [ref=f46e150]: D26
+        - generic [ref=f46e151]: Dec 26 · Full Stamina Calibration (60-Q Timed Practice)
+      - button "D27 Dec 27 · Mock 2 Error Dissection & Multi-Select Mastery" [ref=f46e152] [cursor=pointer]:
+        - generic [ref=f46e154]: D27
+        - generic [ref=f46e155]: Dec 27 · Mock 2 Error Dissection & Multi-Select Mastery
+      - button "D28 Dec 28 · Rapid-Fire Cheat Sheet, Traps & 6 Scenarios" [ref=f46e156] [cursor=pointer]:
+        - generic [ref=f46e158]: D28
+        - generic [ref=f46e159]: Dec 28 · Rapid-Fire Cheat Sheet, Traps & 6 Scenarios
+      - button "D29 Dec 29 · Light Review, Pearson VUE Check & Rest" [ref=f46e160] [cursor=pointer]:
+        - generic [ref=f46e162]: D29
+        - generic [ref=f46e163]: Dec 29 · Light Review, Pearson VUE Check & Rest
+      - button "D30 Dec 30 · Pass CCA-F (CCAR-F) — 120 Minutes, 60 Questions" [ref=f46e164] [cursor=pointer]:
+        - generic [ref=f46e166]: D30
+        - generic [ref=f46e167]: Dec 30 · Pass CCA-F (CCAR-F) — 120 Minutes, 60 Questions
+    - generic [ref=f46e168]:
+      - generic [ref=f46e169]: Not connected
+      - generic [ref=f46e173]:
+        - button "Theme" [ref=f46e174] [cursor=pointer]
+        - button "🔗 Connect Gist" [ref=f46e175] [cursor=pointer]
+  - main [ref=f46e176]:
+    - generic [ref=f46e437]:
+      - generic [ref=f46e438]:
+        - strong [ref=f46e439]: "Zero-API-Cost Hands-On Labs:"
+        - text: Labs A–E in
+        - code [ref=f46e440]: repos/claude-architect-labs/
+        - text: run with your normal Claude subscription +
+        - code [ref=f46e441]: uv
+        - text: + Python 3.11+. Copy commands in one click or read any Lab README right here.
+      - generic [ref=f46e442]:
+        - generic [ref=f46e443]:
+          - generic [ref=f46e444]:
+            - 'heading "Lab A: Refund Desk" [level=3] [ref=f46e445]'
+            - generic [ref=f46e446] [cursor=pointer]:
+              - checkbox "Done" [ref=f46e447]
+              - text: Done
+          - generic [ref=f46e448]:
+            - strong [ref=f46e449]: "Scenario:"
+            - text: Customer Support Resolution Agent ·
+            - strong [ref=f46e450]: "Domains:"
+            - text: D1 (27%), D2 (18%), D5 (15%)
+            - strong [ref=f46e451]: "Path:"
+            - code [ref=f46e452]: repos/claude-architect-labs/refund-desk
+          - generic [ref=f46e453]:
+            - button "Read Lab A README" [ref=f46e454] [cursor=pointer]
+            - button "Read Exercises" [ref=f46e455] [cursor=pointer]
+          - list [ref=f46e456]:
+            - listitem [ref=f46e457]: "MCP tools (`get_customer`, `lookup_order`, `process_refund`, `escalate_to_human`) & boundary descriptions"
+            - listitem [ref=f46e458]: "Structured errors (`errorCategory`, `isRetryable`) & access failure vs empty result"
+            - listitem [ref=f46e459]: "PreToolUse hook (`gate.py`) blocking refunds > $500 & enforcing customer verification"
+            - listitem [ref=f46e460]: "PostToolUse hook (`after_tool.py`) normalizing & trimming tool outputs"
+            - listitem [ref=f46e461]: "Prompt-only vs hook enforcement (`--settings '{\"disableAllHooks\": true}'`)"
+          - generic [ref=f46e462]:
+            - button "Copy" [ref=f46e463] [cursor=pointer]
+            - code [ref=f46e465]: "cd repos/claude-architect-labs/refund-desk ./reset.sh claude # Try: \"I'm Priya Shah, priya.shah@example.com. Refund my laptop ORD-5002.\""
+        - generic [ref=f46e466]:
+          - generic [ref=f46e467]:
+            - 'heading "Lab B: Research Crew" [level=3] [ref=f46e468]'
+            - generic [ref=f46e469] [cursor=pointer]:
+              - checkbox "Done" [ref=f46e470]
+              - text: Done
+          - generic [ref=f46e471]:
+            - strong [ref=f46e472]: "Scenario:"
+            - text: Multi-Agent Research System ·
+            - strong [ref=f46e473]: "Domains:"
+            - text: D1 (27%), D2 (18%), D5 (15%)
+            - strong [ref=f46e474]: "Path:"
+            - code [ref=f46e475]: repos/claude-architect-labs/research-crew
+          - generic [ref=f46e476]:
+            - button "Read Lab B README" [ref=f46e477] [cursor=pointer]
+            - button "Read Exercises" [ref=f46e478] [cursor=pointer]
+          - list [ref=f46e479]:
+            - listitem [ref=f46e480]: "Hub-and-spoke coordinator (`.claude/commands/research.md`) + 4 subagents (`.claude/agents/*.md`)"
+            - listitem [ref=f46e481]: Isolated contexts & explicit prompt context passing
+            - listitem [ref=f46e482]: Parallel subagent spawning & scoped tools per subagent
+            - listitem [ref=f46e483]: "`${ARCHIVE_DOWN:-0}` env expansion in `.mcp.json` & transient outage handling"
+            - listitem [ref=f46e484]: Provenance & conflicting sources (62% in 2025 vs 81% in 2026)
+          - generic [ref=f46e485]:
+            - button "Copy" [ref=f46e486] [cursor=pointer]
+            - code [ref=f46e488]: "cd repos/claude-architect-labs/research-crew claude # In Claude Code: /research how companies use AI coding assistants in 2026 # Outage test: ARCHIVE_DOWN=1 claude"
+        - generic [ref=f46e489]:
+          - generic [ref=f46e490]:
+            - 'heading "Lab C: Team Repo" [level=3] [ref=f46e491]'
+            - generic [ref=f46e492] [cursor=pointer]:
+              - checkbox "Done" [ref=f46e493]
+              - text: Done
+          - generic [ref=f46e494]:
+            - strong [ref=f46e495]: "Scenario:"
+            - text: Code Generation with Claude Code & Developer Productivity ·
+            - strong [ref=f46e496]: "Domains:"
+            - text: D2 (18%), D3 (20%)
+            - strong [ref=f46e497]: "Path:"
+            - code [ref=f46e498]: repos/claude-architect-labs/team-repo
+          - generic [ref=f46e499]:
+            - button "Read Lab C README" [ref=f46e500] [cursor=pointer]
+            - button "Read Exercises" [ref=f46e501] [cursor=pointer]
+          - list [ref=f46e502]:
+            - listitem [ref=f46e503]: "`CLAUDE.md` hierarchy, `@docs/standards/*.md` imports, directory `shop/billing/CLAUDE.md`"
+            - listitem [ref=f46e504]: "Path-scoped rules in `.claude/rules/` (`tests.md` with `paths: [\"**/*_test.py\"]`, `api.md`)"
+            - listitem [ref=f46e505]: "Project command (`/review`) & forked Skill (`.claude/skills/codebase-map/SKILL.md` with `context: fork`)"
+            - listitem [ref=f46e506]: "`.mcp.json` with `${TICKETS_TOKEN}` & `tickets://open` MCP resource"
+            - listitem [ref=f46e507]: "Direct execution (SHOP-12 small bug) vs Plan Mode (SHOP-15 multi-file `utcnow()`)"
+          - generic [ref=f46e508]:
+            - button "Copy" [ref=f46e509] [cursor=pointer]
+            - code [ref=f46e511]: "cd repos/claude-architect-labs/team-repo ./reset.sh export TICKETS_TOKEN=demo-token claude # Try: /memory, /context, /codebase-map shop/billing"
+        - generic [ref=f46e512]:
+          - generic [ref=f46e513]:
+            - 'heading "Lab D: PR Reviewer" [level=3] [ref=f46e514]'
+            - generic [ref=f46e515] [cursor=pointer]:
+              - checkbox "Done" [ref=f46e516]
+              - text: Done
+          - generic [ref=f46e517]:
+            - strong [ref=f46e518]: "Scenario:"
+            - text: Claude Code for Continuous Integration ·
+            - strong [ref=f46e519]: "Domains:"
+            - text: D3 (20%), D4 (20%)
+            - strong [ref=f46e520]: "Path:"
+            - code [ref=f46e521]: repos/claude-architect-labs/pr-reviewer
+          - generic [ref=f46e522]:
+            - button "Read Lab D README" [ref=f46e523] [cursor=pointer]
+            - button "Read Exercises" [ref=f46e524] [cursor=pointer]
+          - list [ref=f46e525]:
+            - listitem [ref=f46e526]: "Non-interactive headless CI: `claude -p ... --output-format json --json-schema`"
+            - listitem [ref=f46e527]: "Independent review sessions: 1 session per file + cross-file integration pass (eliminates self-review bias)"
+            - listitem [ref=f46e528]: "Explicit report/skip criteria & severity rubric (`prompts/file_review.md`) vs `--vague`"
+            - listitem [ref=f46e529]: "Enum schemas (`detected_pattern`, `confidence`) in `findings.schema.json`"
+            - listitem [ref=f46e530]: "Re-review (`./review.sh --rerun`) reporting only new/open issues"
+          - generic [ref=f46e531]:
+            - button "Copy" [ref=f46e532] [cursor=pointer]
+            - code [ref=f46e534]: "cd repos/claude-architect-labs/pr-reviewer ./review.sh cat out/findings.json # Compare against: ./review.sh --vague"
+        - generic [ref=f46e535]:
+          - generic [ref=f46e536]:
+            - 'heading "Lab E: Invoice Extractor" [level=3] [ref=f46e537]'
+            - generic [ref=f46e538] [cursor=pointer]:
+              - checkbox "Done" [ref=f46e539]
+              - text: Done
+          - generic [ref=f46e540]:
+            - strong [ref=f46e541]: "Scenario:"
+            - text: Structured Data Extraction ·
+            - strong [ref=f46e542]: "Domains:"
+            - text: D4 (20%), D5 (15%)
+            - strong [ref=f46e543]: "Path:"
+            - code [ref=f46e544]: repos/claude-architect-labs/invoice-extractor
+          - generic [ref=f46e545]:
+            - button "Read Lab E README" [ref=f46e546] [cursor=pointer]
+            - button "Read Exercises" [ref=f46e547] [cursor=pointer]
+          - list [ref=f46e548]:
+            - listitem [ref=f46e549]: "`invoice.schema.json` with nullable fields & `other`/`unclear` + detail string"
+            - listitem [ref=f46e550]: "Pydantic semantic checks (totals match, `conflict_detected` on inv-04)"
+            - listitem [ref=f46e551]: "Validation-retry loop: passes doc + failed JSON + exact errors (`--simulate-slip`)"
+            - listitem [ref=f46e552]: "Information gap limit: inv-06 missing PO number cannot be fixed by retries -> human review"
+            - listitem [ref=f46e553]: "Stratified accuracy scoring & `batch_walkthrough.py` (Batches API `custom_id`, 24h window)"
+          - generic [ref=f46e554]:
+            - button "Copy" [ref=f46e555] [cursor=pointer]
+            - code [ref=f46e557]: "cd repos/claude-architect-labs/invoice-extractor uv run extract.py uv run extract.py --simulate-slip # Also read batch_walkthrough.py"
+        - generic [ref=f46e558]:
+          - generic [ref=f46e559]:
+            - 'heading "Lab F: Raw Python Agentic Loop" [level=3] [ref=f46e560]'
+            - generic [ref=f46e561] [cursor=pointer]:
+              - checkbox "Done" [ref=f46e562]
+              - text: Done
+          - generic [ref=f46e563]:
+            - strong [ref=f46e564]: "Scenario:"
+            - text: Core Messages API Loop (Domain 1 Foundation) ·
+            - strong [ref=f46e565]: "Domains:"
+            - text: D1 (27%)
+            - strong [ref=f46e566]: "Path:"
+            - code [ref=f46e567]: repos/claude-architect-foundations-study-guide/src/agentic_loop.py
+          - button "View agentic_loop.py" [ref=f46e569] [cursor=pointer]
+          - list [ref=f46e570]:
+            - listitem [ref=f46e571]: "Stateless `messages` array management"
+            - listitem [ref=f46e572]: "`while True` loop branching on `response.stop_reason`"
+            - listitem [ref=f46e573]: "Appending `assistant` tool_use blocks and `user` tool_result blocks"
+            - listitem [ref=f46e574]: Programmatic token budget tracking outside the model
+          - generic [ref=f46e575]:
+            - button "Copy" [ref=f46e576] [cursor=pointer]
+            - code [ref=f46e578]: "python3 -m py_compile repos/claude-architect-foundations-study-guide/src/agentic_loop.py # Click 'View agentic_loop.py' above to read it directly"
