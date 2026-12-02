@@ -713,6 +713,43 @@
 
     /* SRS badge */
     .srs-due-badge { background:var(--red); color:#fff; border-radius:999px; padding:1px 7px; font-size:0.74rem; font-weight:700; margin-left:4px; }
+    /* Sync / Login bar */
+    .sync-bar {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .sync-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      min-height: 22px;
+    }
+    .sync-dot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+      background: var(--border);
+    }
+    .sync-dot.ok { background: var(--green); }
+    .sync-dot.saving { background: var(--yellow); }
+    .sync-dot.error { background: var(--red); }
+    .avatar-img {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 1px solid var(--border); flex-shrink: 0;
+    }
+    .sync-btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* Sync toast */
+    #syncToast {
+      position: fixed; bottom: 18px; right: 18px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px; font-size: 0.84rem;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.15); z-index: 200;
+      display: flex; align-items: center; gap: 8px;
+      transition: opacity 0.3s;
+    }
+    #syncToast.hidden { opacity: 0; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -752,13 +789,28 @@
       <div class="timeline-head">30-Day Roadmap (Click Any Day)</div>
       <div class="timeline-list" id="sidebarTimeline"></div>
 
-      <div class="sidebar-foot">
-        <button class="btn btn-sm" id="themeBtn" type="button">Theme</button>
-        <button class="btn btn-sm" id="exportBtn" type="button">Export</button>
-        <label class="btn btn-sm" style="cursor:pointer;">
-          Import
-          <input id="importInput" type="file" accept="application/json" class="hidden" />
-        </label>
+      <div class="sync-bar" id="syncBar">
+        <div class="sync-status" id="syncStatus">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncStatusText">Not connected</span>
+        </div>
+        <div class="sync-btn-row" id="syncBtnRow">
+          <button class="btn btn-sm" id="themeBtn" type="button">Theme</button>
+          <button class="btn btn-sm" id="githubLoginBtn" type="button">&#128279; Sync via GitHub</button>
+        </div>
+        <div class="sync-btn-row hidden" id="syncLoggedInRow">
+          <button class="btn btn-sm" id="themeBtn2" type="button">Theme</button>
+          <button class="btn btn-sm btn-easy" id="syncSaveBtn" type="button">&#8593; Save</button>
+          <button class="btn btn-sm btn-doc" id="syncLoadBtn" type="button">&#8595; Load</button>
+          <button class="btn btn-sm" id="exportBtn" type="button">Export</button>
+          <label class="btn btn-sm" style="cursor:pointer;">Import<input id="importInput" type="file" accept="application/json" class="hidden" /></label>
+          <button class="btn btn-sm" id="syncLogoutBtn" type="button">Logout</button>
+        </div>
+        <div class="sync-btn-row hidden" id="syncLoggedOutRow">
+          <button class="btn btn-sm" id="themeBtn3" type="button">Theme</button>
+          <button class="btn btn-sm" id="exportBtn2" type="button">Export</button>
+          <label class="btn btn-sm" style="cursor:pointer;">Import<input id="importInput2" type="file" accept="application/json" class="hidden" /></label>
+        </div>
       </div>
     </aside>
 
@@ -1079,9 +1131,15 @@
     }
 
     let state = loadState();
+    let gistAutoSaveTimer = null;
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       updateStats();
+      if (ghToken) {
+        clearTimeout(gistAutoSaveTimer);
+        setSyncDot && setSyncDot("saving");
+        gistAutoSaveTimer = setTimeout(() => { if (ghToken) saveToGist(); }, 60000);
+      }
     }
 
     function escapeHtml(s) {
@@ -1110,13 +1168,177 @@
       });
     }
 
+    // ── GitHub Gist Sync ─────────────────────────────────────────────────
+    // CONFIG — filled in by user after Cloudflare Worker + OAuth App setup
+    const GITHUB_CLIENT_ID = "REPLACE_WITH_GITHUB_CLIENT_ID";
+    const CF_WORKER_URL    = "REPLACE_WITH_CLOUDFLARE_WORKER_URL"; // e.g. https://ccaf-auth.yourname.workers.dev
+    const GIST_FILENAME    = "ccaf-progress.json";
+    const GIST_DESCRIPTION = "CCA-F Study Hub Progress (auto-saved)";
+
+    const TOKEN_KEY = "ccaf_gh_token";
+    const GIST_KEY  = "ccaf_gh_gist_id";
+    let ghToken  = localStorage.getItem(TOKEN_KEY) || null;
+    let gistId   = localStorage.getItem(GIST_KEY)  || null;
+    let syncUser = null;
+    let syncToastTimer = null;
+
+    function showToast(msg, type = "info") {
+      const t = document.getElementById("syncToast");
+      const icon = type === "ok" ? "✓" : type === "error" ? "✗" : "⟳";
+      const color = type === "ok" ? "var(--green)" : type === "error" ? "var(--red)" : "var(--blue)";
+      t.innerHTML = `<span style="color:${color};font-weight:700;">${icon}</span> ${msg}`;
+      t.classList.remove("hidden");
+      clearTimeout(syncToastTimer);
+      syncToastTimer = setTimeout(() => t.classList.add("hidden"), 3500);
+    }
+
+    function setSyncDot(state) {
+      const dot = document.getElementById("syncDot");
+      dot.className = "sync-dot" + (state ? " " + state : "");
+    }
+
+    function setSyncStatus(text, dotState) {
+      document.getElementById("syncStatusText").textContent = text;
+      setSyncDot(dotState);
+    }
+
+    function renderSyncUI() {
+      const loggedIn = !!ghToken;
+      document.getElementById("syncBtnRow").classList.toggle("hidden", true); // always hidden after init
+      document.getElementById("syncLoggedInRow").classList.toggle("hidden", !loggedIn);
+      document.getElementById("syncLoggedOutRow").classList.toggle("hidden", loggedIn);
+      if (loggedIn && syncUser) {
+        const avatarHtml = syncUser.avatar_url
+          ? `<img src="${syncUser.avatar_url}" class="avatar-img" alt="${syncUser.login}" />`
+          : "";
+        setSyncStatus(`${avatarHtml} ${syncUser.login}`, "ok");
+        // inject avatar into status
+        const statusEl = document.getElementById("syncStatus");
+        statusEl.innerHTML = `<span class="sync-dot ok"></span>${avatarHtml}<span>${syncUser.login} · synced via Gist</span>`;
+      } else if (loggedIn) {
+        setSyncStatus("Connected", "ok");
+      } else {
+        setSyncStatus("Not connected", "");
+        // show login button inline
+        document.getElementById("syncBtnRow").classList.remove("hidden");
+        document.getElementById("syncLoggedInRow").classList.add("hidden");
+        document.getElementById("syncLoggedOutRow").classList.add("hidden");
+      }
+    }
+
+    async function ghFetch(url, opts = {}) {
+      const res = await fetch(url, {
+        ...opts,
+        headers: { Authorization: `token ${ghToken}`, Accept: "application/vnd.github+json", "Content-Type": "application/json", ...(opts.headers || {}) }
+      });
+      if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.message || `HTTP ${res.status}`); }
+      return res.json();
+    }
+
+    async function getGhUser() {
+      return ghFetch("https://api.github.com/user");
+    }
+
+    async function saveToGist() {
+      if (!ghToken) return;
+      setSyncStatus("Saving…", "saving");
+      try {
+        const content = JSON.stringify(state, null, 2);
+        if (gistId) {
+          await ghFetch(`https://api.github.com/gists/${gistId}`, {
+            method: "PATCH",
+            body: JSON.stringify({ files: { [GIST_FILENAME]: { content } } })
+          });
+        } else {
+          const res = await ghFetch("https://api.github.com/gists", {
+            method: "POST",
+            body: JSON.stringify({ description: GIST_DESCRIPTION, public: false, files: { [GIST_FILENAME]: { content } } })
+          });
+          gistId = res.id;
+          localStorage.setItem(GIST_KEY, gistId);
+        }
+        setSyncStatus(`${syncUser ? syncUser.login + " · " : ""}last saved ${new Date().toLocaleTimeString()}`, "ok");
+        showToast("Progress saved to GitHub Gist", "ok");
+      } catch (err) {
+        setSyncStatus("Save failed", "error");
+        showToast("Save failed: " + err.message, "error");
+      }
+    }
+
+    async function loadFromGist() {
+      if (!ghToken) return;
+      setSyncStatus("Loading…", "saving");
+      try {
+        let found = gistId;
+        if (!found) {
+          const gists = await ghFetch("https://api.github.com/gists?per_page=100");
+          const match = gists.find(g => g.files && g.files[GIST_FILENAME]);
+          if (!match) { setSyncStatus("No saved progress found", "ok"); showToast("No existing save found — starting fresh", "info"); renderSyncUI(); return; }
+          found = match.id;
+          gistId = found;
+          localStorage.setItem(GIST_KEY, gistId);
+        }
+        const gist = await ghFetch(`https://api.github.com/gists/${found}`);
+        const raw = gist.files[GIST_FILENAME]?.content;
+        if (!raw) throw new Error("Gist file missing");
+        state = Object.assign(defaultState(), JSON.parse(raw));
+        saveState();
+        renderAll();
+        setSyncStatus(`${syncUser ? syncUser.login + " · " : ""}loaded ${new Date().toLocaleTimeString()}`, "ok");
+        showToast("Progress loaded from GitHub Gist ✓", "ok");
+      } catch (err) {
+        setSyncStatus("Load failed", "error");
+        showToast("Load failed: " + err.message, "error");
+      }
+    }
+
+    async function initGhSync() {
+      // Handle OAuth callback: ?code=xxx in URL
+      const params = new URLSearchParams(window.location.search);
+      const oauthCode = params.get("code");
+      if (oauthCode) {
+        history.replaceState({}, "", window.location.pathname);
+        setSyncStatus("Authenticating…", "saving");
+        try {
+          if (CF_WORKER_URL.startsWith("REPLACE")) throw new Error("Cloudflare Worker URL not configured yet");
+          const res = await fetch(`${CF_WORKER_URL}/exchange?code=${encodeURIComponent(oauthCode)}`);
+          const data = await res.json();
+          if (!data.access_token) throw new Error(data.error || "No token returned");
+          ghToken = data.access_token;
+          localStorage.setItem(TOKEN_KEY, ghToken);
+          showToast("GitHub connected!", "ok");
+        } catch (err) {
+          showToast("Auth failed: " + err.message, "error");
+          setSyncStatus("Auth failed", "error");
+        }
+      }
+
+      if (ghToken) {
+        try {
+          syncUser = await getGhUser();
+          renderSyncUI();
+          // Auto-load on first connect
+          if (oauthCode) await loadFromGist();
+        } catch (err) {
+          // Token invalid/expired
+          ghToken = null; gistId = null;
+          localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(GIST_KEY);
+          renderSyncUI();
+        }
+      } else {
+        renderSyncUI();
+      }
+    }
+
     // Theme
     document.documentElement.setAttribute("data-theme", state.theme || "light");
-    document.getElementById("themeBtn").addEventListener("click", () => {
+    function applyTheme() {
       state.theme = state.theme === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", state.theme);
       saveState();
-    });
+    }
+    document.getElementById("themeBtn2") && document.getElementById("themeBtn2").addEventListener("click", applyTheme);
+    document.getElementById("themeBtn3") && document.getElementById("themeBtn3").addEventListener("click", applyTheme);
 
     // Mobile Drawer
     const sidebar = document.getElementById("sidebar");
@@ -1128,29 +1350,49 @@
     });
     overlay.addEventListener("click", closeDrawer);
 
-    // Export / Import
-    document.getElementById("exportBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "ccaf-study-progress.json";
-      a.click();
+    // GitHub Login / Logout
+    document.getElementById("githubLoginBtn").addEventListener("click", () => {
+      if (GITHUB_CLIENT_ID.startsWith("REPLACE")) {
+        alert("GitHub Client ID not configured yet.\n\nSee the setup guide at: docs/SYNC_SETUP.md");
+        return;
+      }
+      const redirect = encodeURIComponent(window.location.href.split("?")[0]);
+      window.location.href = `https://github.com/login/oauth/authorize?client_id=${GITHUB_CLIENT_ID}&scope=gist&redirect_uri=${redirect}`;
     });
-    document.getElementById("importInput").addEventListener("change", (ev) => {
-      const file = ev.target.files[0];
+    document.getElementById("syncSaveBtn").addEventListener("click", saveToGist);
+    document.getElementById("syncLoadBtn").addEventListener("click", loadFromGist);
+    document.getElementById("syncLogoutBtn").addEventListener("click", () => {
+      if (!confirm("Disconnect GitHub sync? Local progress is kept.")) return;
+      ghToken = null; gistId = null; syncUser = null;
+      localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(GIST_KEY);
+      renderSyncUI();
+      showToast("Logged out", "info");
+    });
+
+    // Export / Import (both rows share the same logic)
+    function doExport() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = "ccaf-study-progress.json"; a.click();
+    }
+    function doImport(file) {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
           state = Object.assign(defaultState(), JSON.parse(reader.result));
-          saveState();
-          renderAll();
-        } catch (err) {
-          alert("Invalid JSON progress file.");
-        }
+          saveState(); renderAll();
+          showToast("Progress imported!", "ok");
+        } catch (err) { alert("Invalid JSON progress file."); }
       };
       reader.readAsText(file);
-    });
+    }
+    document.getElementById("exportBtn").addEventListener("click", doExport);
+    document.getElementById("exportBtn2").addEventListener("click", doExport);
+    document.getElementById("importInput").addEventListener("change", e => doImport(e.target.files[0]));
+    document.getElementById("importInput2").addEventListener("change", e => doImport(e.target.files[0]));
+
+    initGhSync();
 
     // Tabs
     let currentTab = "tab-days";
@@ -2518,5 +2760,6 @@
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }
   </script>
+  <div id="syncToast" class="hidden"></div>
 </body>
 </html>
