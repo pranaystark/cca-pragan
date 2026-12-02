@@ -1,0 +1,460 @@
+- generic [active] [ref=f48e1]:
+  - note "Independence notice" [ref=f48e2]:
+    - text: Independent exam prep · Not affiliated with or endorsed by Anthropic · Not an official Anthropic exam or certification
+    - button "Dismiss notice" [ref=f48e3] [cursor=pointer]: ✕
+  - navigation "Main navigation" [ref=f48e4]:
+    - generic [ref=f48e5]:
+      - link "CCA Practice Platforms" [ref=f48e6] [cursor=pointer]:
+        - /url: /
+      - link "Practice Tests" [ref=f48e7] [cursor=pointer]:
+        - /url: /?hub=practice-tests
+      - button "Architect" [ref=f48e9] [cursor=pointer]
+      - button "Developer" [ref=f48e13] [cursor=pointer]
+      - button "Resources" [ref=f48e17] [cursor=pointer]
+      - generic [ref=f48e21]:
+        - link "Log In" [ref=f48e22] [cursor=pointer]:
+          - /url: /?login=true
+        - link "Sign Up Free" [ref=f48e23] [cursor=pointer]:
+          - /url: /?signup=true
+  - main [ref=f48e24]:
+    - generic [ref=f48e26]:
+      - generic [ref=f48e27]: Independent CCAR-F (CCA-F) practice tests
+      - heading "Claude Certified Architect – Foundations (CCAR-F, also written CCA-F) Practice Test" [level=1] [ref=f48e28]
+      - paragraph [ref=f48e29]:
+        - text: Prepare for the
+        - link "CCAR-F (CCA Foundations) exam" [ref=f48e30] [cursor=pointer]:
+          - /url: /cca-foundations-exam/
+        - text: with 500 scenario-based questions across all five domains — including the multiple-response items the published exam guide specifies. Every question includes a written explanation of the correct answer, and many also walk through why the other options fall short.
+      - generic [ref=f48e31]:
+        - 'button "Unlock all 500 questions: $49" [ref=f48e32] [cursor=pointer]'
+        - link "See sample questions" [ref=f48e33] [cursor=pointer]:
+          - /url: /cca-practice-questions/#sample-questions
+      - generic [ref=f48e34]:
+        - link "Not sure yet? Take the free diagnostic" [ref=f48e35] [cursor=pointer]:
+          - /url: /diagnostic/
+        - text: ·
+        - link "View the lesson plan" [ref=f48e36] [cursor=pointer]:
+          - /url: "#lessons-section"
+      - paragraph [ref=f48e37]:
+        - generic [ref=f48e38]: NEW
+        - text: Taking the developer exam instead?
+        - link "See the CCDV-F practice questions" [ref=f48e39] [cursor=pointer]:
+          - /url: /ccdv-f-practice-questions/
+      - generic [ref=f48e40]: More than 5,100 people have created a free account.
+      - generic [ref=f48e41]: Independent exam-preparation resource — not affiliated with or endorsed by Anthropic — not the official CCA exam or certification.
+      - generic [ref=f48e42]:
+        - generic [ref=f48e43]:
+          - generic [ref=f48e44]: "500"
+          - generic [ref=f48e45]: Scenario-based questions, none repeated in a test
+        - generic [ref=f48e46]:
+          - generic [ref=f48e47]: Both
+          - generic [ref=f48e48]: Question formats, MC and MR
+        - generic [ref=f48e49]:
+          - generic [ref=f48e50]: "5"
+          - generic [ref=f48e51]: Exam domains at the guide’s weightings
+        - generic [ref=f48e52]:
+          - generic [ref=f48e53]: Lifetime
+          - generic [ref=f48e54]: One payment, free updates
+      - generic [ref=f48e55]:
+        - generic [ref=f48e56]: Already sure you want full access?
+        - 'button "Enroll Now: $49" [ref=f48e57] [cursor=pointer]'
+    - generic [ref=f48e59]:
+      - generic [ref=f48e60]:
+        - heading "See the question quality before you buy" [level=2] [ref=f48e61]
+        - paragraph [ref=f48e62]:
+          - text: Real scenario-based questions, every answer fully explained — just like
+          - link "the 500 in the full bank" [ref=f48e63] [cursor=pointer]:
+            - /url: /cca-practice-questions/
+          - text: .
+      - generic [ref=f48e64]:
+        - generic [ref=f48e65]:
+          - generic [ref=f48e66]: Claude Code Configuration & Workflows (20%)
+          - paragraph [ref=f48e67]: A team’s codebase-analysis skill returns a long structural report every time it runs. By the third invocation the main session can no longer answer questions about the modules it mapped on the first run, and falls back on generic description of how a service of that kind is usually laid out instead of what this codebase actually contains. Which change addresses the cause?
+          - list [ref=f48e68]:
+            - listitem [ref=f48e69] [cursor=pointer]:
+              - generic [ref=f48e70]: A
+              - generic [ref=f48e71]:
+                - text: Add
+                - code [ref=f48e72]: "context: fork"
+                - text: to the skill’s
+                - code [ref=f48e73]: SKILL.md
+                - text: frontmatter so it runs in an isolated subagent context and returns only its summary to the main session.
+            - listitem [ref=f48e74] [cursor=pointer]:
+              - generic [ref=f48e75]: B
+              - generic [ref=f48e76]:
+                - text: Add an instruction to the skill’s
+                - code [ref=f48e77]: SKILL.md
+                - text: body telling it to summarise its findings and keep every report short, so less of it lands in the conversation.
+            - listitem [ref=f48e78] [cursor=pointer]:
+              - generic [ref=f48e79]: C
+              - generic [ref=f48e80]:
+                - text: Run
+                - code [ref=f48e81]: /compact
+                - text: after each invocation so the accumulated reports are summarised and the session’s token budget is reclaimed before the next run.
+            - listitem [ref=f48e82] [cursor=pointer]:
+              - generic [ref=f48e83]: D
+              - generic [ref=f48e84]:
+                - text: Move the skill to
+                - code [ref=f48e85]: ~/.claude/skills/
+                - text: so it becomes a personal variant and its output is scoped to your own session rather than to the project.
+          - paragraph [ref=f48e86]: Select one answer
+          - button "Show answer" [ref=f48e87] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f48e89]: ▾
+        - generic [ref=f48e90]:
+          - generic [ref=f48e91]: Agentic Architecture & Orchestration (27%)
+          - paragraph [ref=f48e92]: A coding agent calls tools inside a loop. A developer needs to decide when to terminate the loop. Which is the correct, robust termination signal?
+          - list [ref=f48e93]:
+            - listitem [ref=f48e94] [cursor=pointer]:
+              - generic [ref=f48e95]: A
+              - generic [ref=f48e96]: Scan each assistant message for a completion phrase such as “done” or “task complete” and stop the first time one appears.
+            - listitem [ref=f48e97] [cursor=pointer]:
+              - generic [ref=f48e98]: B
+              - generic [ref=f48e99]: Treat a ceiling of ten iterations as the loop’s primary stopping condition, whatever state the run is in when it is reached.
+            - listitem [ref=f48e100] [cursor=pointer]:
+              - generic [ref=f48e101]: C
+              - generic [ref=f48e102]:
+                - text: Keep executing tools and looping while the response’s
+                - code [ref=f48e103]: stop_reason
+                - text: is
+                - code [ref=f48e104]: tool_use
+                - text: ; stop when
+                - code [ref=f48e105]: stop_reason
+                - text: is
+                - code [ref=f48e106]: end_turn
+                - text: .
+            - listitem [ref=f48e107] [cursor=pointer]:
+              - generic [ref=f48e108]: D
+              - generic [ref=f48e109]: End the loop as soon as any tool returns an error, since a failed call leaves nothing worth appending.
+          - paragraph [ref=f48e110]: Select one answer
+          - button "Show answer" [ref=f48e111] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f48e113]: ▾
+        - generic [ref=f48e114]:
+          - generic [ref=f48e115]: Tool Design & MCP Integration (18%)
+          - paragraph [ref=f48e116]: You’re designing a tool that queries an external inventory API for an agent. The API sometimes returns “item not found” or rate-limit errors. How should the tool handle these to maximise the agent’s ability to recover?
+          - list [ref=f48e117]:
+            - listitem [ref=f48e118] [cursor=pointer]:
+              - generic [ref=f48e119]: A
+              - generic [ref=f48e120]: Write the failure to the server’s own error log with a category and a request ID, so operators can see it while the tool returns nothing to the agent.
+            - listitem [ref=f48e121] [cursor=pointer]:
+              - generic [ref=f48e122]: B
+              - generic [ref=f48e123]: Return a structured result describing the error (clear message and error type) as the tool result, so Claude can read it and decide how to proceed.
+            - listitem [ref=f48e124] [cursor=pointer]:
+              - generic [ref=f48e125]: C
+              - generic [ref=f48e126]:
+                - text: Set the MCP
+                - code [ref=f48e127]: isError
+                - text: flag and pass the provider’s raw exception text through as the message, since the flag already marks the call as failed.
+            - listitem [ref=f48e128] [cursor=pointer]:
+              - generic [ref=f48e129]: D
+              - generic [ref=f48e130]: Retry the call inside the tool on a fixed interval until it succeeds, so the agent only ever sees a completed lookup.
+          - paragraph [ref=f48e131]: Select one answer
+          - button "Show answer" [ref=f48e132] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f48e134]: ▾
+        - generic [ref=f48e135]:
+          - generic [ref=f48e136]: Prompt Engineering & Structured Output (20%)
+          - generic [ref=f48e137]: Multiple response · select two
+          - paragraph [ref=f48e138]: A review prompt sets out in prose the four fields every finding must carry, and the model still returns findings that drop a field and change shape between runs. Which two changes address that most directly?
+          - list [ref=f48e139]:
+            - listitem [ref=f48e140] [cursor=pointer]:
+              - generic [ref=f48e141]: A
+              - generic [ref=f48e142]: Restate the four field names a second time immediately before the diff, so the requirement is the last thing the model reads before it generates
+            - listitem [ref=f48e143] [cursor=pointer]:
+              - generic [ref=f48e144]: B
+              - generic [ref=f48e145]: Add two or three worked examples that render a complete finding in the exact four-field shape the output is meant to take
+            - listitem [ref=f48e146] [cursor=pointer]:
+              - generic [ref=f48e147]: C
+              - generic [ref=f48e148]: Describe each of the four fields at greater length, so the model is given a fuller specification of what each one should contain
+            - listitem [ref=f48e149] [cursor=pointer]:
+              - generic [ref=f48e150]: D
+              - generic [ref=f48e151]:
+                - text: Define the finding as a JSON schema on an extraction tool and read the findings out of the
+                - code [ref=f48e152]: tool_use
+                - text: response rather than out of prose
+            - listitem [ref=f48e153] [cursor=pointer]:
+              - generic [ref=f48e154]: E
+              - generic [ref=f48e155]: Move the four field names into the system prompt, leaving the diff and the instruction to review it in the user turn
+          - paragraph [ref=f48e156]: Select two answers
+          - button "Show answer" [ref=f48e157] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f48e159]: ▾
+    - generic [ref=f48e161]:
+      - generic [ref=f48e162]:
+        - heading "Built to Get You Exam-Ready" [level=2] [ref=f48e163]
+        - paragraph [ref=f48e164]: A complete, independent prep program covering all five CCA Foundations domains — every question written to match the official scenario-based format.
+      - generic [ref=f48e166]:
+        - generic [ref=f48e167]:
+          - generic [ref=f48e168]: Every
+          - generic [ref=f48e169]: Answer explained in full — the reasoning, not just the key
+        - generic [ref=f48e170]:
+          - generic [ref=f48e171]: 120 min
+          - generic [ref=f48e172]: Full-length timed mock exam, 60 items, as the guide specifies
+        - generic [ref=f48e173]:
+          - generic [ref=f48e174]: "4"
+          - generic [ref=f48e175]: Practice modes, from a 10-question sprint to the full exam
+        - generic [ref=f48e176]:
+          - generic [ref=f48e177]: 10-day
+          - generic [ref=f48e178]: Money-back guarantee
+      - paragraph [ref=f48e180]: Built from the official CCA Foundations exam guide
+    - generic [ref=f48e182]:
+      - generic [ref=f48e183]:
+        - heading "In their own words" [level=2] [ref=f48e184]
+        - paragraph [ref=f48e185]: Quoted with written permission from customers who bought the question bank. Each says they passed the CCAR-F (CCA-F). This site does not administer the exam and cannot verify a result, so what follows is their account rather than a claim of ours.
+      - generic [ref=f48e186]:
+        - figure "N. Jacobsen" [ref=f48e187]:
+          - blockquote [ref=f48e188]: "\"The explanations made it easy to understand why I got things wrong. I passed the CCAR-F on my first attempt.\""
+        - figure "K. Thornton" [ref=f48e190]:
+          - blockquote [ref=f48e191]: "\"The practice tests gave me a great feel for the kinds of scenarios I needed to think through. I passed the CCAR-F successfully.\""
+        - figure "C. Gallegos" [ref=f48e193]:
+          - blockquote [ref=f48e194]: "\"I studied casually for less than an hour a day, practiced regularly, and used the explanations to fill in the gaps. I passed the exam and felt the practice made a big difference in my confidence.\""
+        - figure "J. Yuvaan" [ref=f48e196]:
+          - blockquote [ref=f48e197]: "\"I only studied around 30–60 minutes a day, so it was easy to fit into my routine. I passed successfully.\""
+        - figure "Y. Rabinowitz" [ref=f48e199]:
+          - blockquote [ref=f48e200]: "\"I didn't spend hours studying — just short sessions each day — and the explanations helped me learn from every mistake. I passed the exam.\""
+        - figure "S. Samir" [ref=f48e202]:
+          - blockquote [ref=f48e203]: "\"I used the site casually, usually less than an hour a day, and it was more than enough to keep me progressing. I passed on the first try, so at least for me, it was worth the price.\""
+    - generic [ref=f48e206]:
+      - generic [ref=f48e207]: PRACTICE BANKS
+      - heading "Pick the exam you are preparing for" [level=2] [ref=f48e208]
+      - paragraph [ref=f48e209]: One-time payment, lifetime access, and a 10-day money-back guarantee on every option.
+      - generic [ref=f48e210]:
+        - generic [ref=f48e211]: "Show prices in:"
+        - combobox "Show prices in:" [ref=f48e212]:
+          - option "🇺🇸 USD — US Dollar" [selected]
+          - option "🇪🇺 EUR — Euro"
+          - option "🇬🇧 GBP — British Pound"
+          - option "🇨🇦 CAD — Canadian Dollar"
+          - option "🇦🇺 AUD — Australian Dollar"
+          - option "🇯🇵 JPY — Japanese Yen"
+          - option "🇨🇳 CNY — Chinese Yuan"
+          - option "🇮🇳 INR — Indian Rupee"
+          - option "🇧🇷 BRL — Brazilian Real"
+          - option "🇰🇷 KRW — Korean Won"
+          - option "🇲🇽 MXN — Mexican Peso"
+          - option "🇨🇭 CHF — Swiss Franc"
+          - option "🇸🇪 SEK — Swedish Krona"
+          - option "🇸🇬 SGD — Singapore Dollar"
+          - option "🇳🇿 NZD — New Zealand Dollar"
+          - option "🇿🇦 ZAR — South African Rand"
+          - option "🇳🇬 NGN — Nigerian Naira"
+          - option "🇦🇪 AED — UAE Dirham"
+          - option "🇸🇦 SAR — Saudi Riyal"
+          - option "🇵🇱 PLN — Polish Zloty"
+          - option "🇹🇭 THB — Thai Baht"
+          - option "🇮🇩 IDR — Indonesian Rupiah"
+          - option "🇵🇭 PHP — Philippine Peso"
+          - option "🇹🇼 TWD — Taiwan Dollar"
+          - option "🇭🇰 HKD — Hong Kong Dollar"
+          - option "🇮🇱 ILS — Israeli Shekel"
+          - option "🇨🇴 COP — Colombian Peso"
+          - option "🇨🇱 CLP — Chilean Peso"
+          - option "🇪🇬 EGP — Egyptian Pound"
+          - option "🇳🇴 NOK — Norwegian Krone"
+          - option "🇩🇰 DKK — Danish Krone"
+      - generic [ref=f48e213]:
+        - generic [ref=f48e214]:
+          - generic [ref=f48e215]: ARCHITECT EXAM
+          - heading "CCAR-F practice bank" [level=3] [ref=f48e216]
+          - paragraph [ref=f48e217]: Claude Certified Architect, Foundations
+          - generic [ref=f48e218]: $49one time
+          - list [ref=f48e220]:
+            - listitem [ref=f48e221]:
+              - generic [aria-hidden] [ref=f48e222]: ✓
+              - text: 500 scenario-based questions, every one with a written explanation
+            - listitem [ref=f48e223]:
+              - generic [aria-hidden] [ref=f48e224]: ✓
+              - text: Multiple-choice and multiple-response questions, as the exam guide describes
+            - listitem [ref=f48e225]:
+              - generic [aria-hidden] [ref=f48e226]: ✓
+              - text: Full 60-question, 120-minute mock exam, drawn fresh each attempt, as often as you like
+            - listitem [ref=f48e227]:
+              - generic [aria-hidden] [ref=f48e228]: ✓
+              - text: All five domains at the exam guide's weightings
+            - listitem [ref=f48e229]:
+              - generic [aria-hidden] [ref=f48e230]: ✓
+              - text: Five lesson modules, five timed practice modes and domain drills
+          - 'button "Get CCAR-F: $49" [ref=f48e231] [cursor=pointer]'
+          - paragraph [ref=f48e232]:
+            - text: Enrolled in CCDV-F? Your price is $30.
+            - link "Log in" [ref=f48e233] [cursor=pointer]:
+              - /url: /?login=true
+        - generic [ref=f48e234]:
+          - generic [ref=f48e235]: DEVELOPER EXAM · NEW
+          - heading "CCDV-F practice bank" [level=3] [ref=f48e236]
+          - paragraph [ref=f48e237]: Claude Certified Developer, Foundations
+          - generic [ref=f48e238]: $69one time
+          - list [ref=f48e240]:
+            - listitem [ref=f48e241]:
+              - generic [aria-hidden] [ref=f48e242]: ✓
+              - text: 500 scenario-based questions, each explaining the correct answer and why every other option is wrong
+            - listitem [ref=f48e243]:
+              - generic [aria-hidden] [ref=f48e244]: ✓
+              - text: Full 53-question, 120-minute mock exam, drawn fresh each attempt, as often as you like
+            - listitem [ref=f48e245]:
+              - generic [aria-hidden] [ref=f48e246]: ✓
+              - text: All eight domains at the exam guide's weightings
+            - listitem [ref=f48e247]:
+              - generic [aria-hidden] [ref=f48e248]: ✓
+              - text: Multiple-choice and multiple-response questions, five timed practice modes and domain drills
+          - 'button "Get CCDV-F: $69" [ref=f48e249] [cursor=pointer]'
+          - paragraph [ref=f48e250]:
+            - text: Enrolled in CCAR-F? Your price is $50.
+            - link "Log in" [ref=f48e251] [cursor=pointer]:
+              - /url: /?login=true
+        - generic [ref=f48e252]:
+          - generic [ref=f48e253]: BEST VALUE
+          - generic [ref=f48e254]: BOTH EXAMS
+          - heading "CCAR-F + CCDV-F bundle" [level=3] [ref=f48e255]
+          - paragraph [ref=f48e256]: Both banks, save $19
+          - generic [ref=f48e257]: $99one time$118
+          - list [ref=f48e258]:
+            - listitem [ref=f48e259]:
+              - generic [aria-hidden] [ref=f48e260]: ✓
+              - text: "Everything in both banks: 1,000 questions"
+            - listitem [ref=f48e261]:
+              - generic [aria-hidden] [ref=f48e262]: ✓
+              - text: Both full mock exams, as often as you like, and both sets of timed modes
+            - listitem [ref=f48e263]:
+              - generic [aria-hidden] [ref=f48e264]: ✓
+              - text: The CCAR-F lesson modules
+            - listitem [ref=f48e265]:
+              - generic [aria-hidden] [ref=f48e266]: ✓
+              - text: One dashboard with a tab for each exam
+          - 'button "Get both: $99" [ref=f48e267] [cursor=pointer]'
+      - generic [ref=f48e268]: Each exam costs $125 per attempt, and a retake costs the full fee again. · Powered by Stripe · Secure checkout
+    - generic [ref=f48e273]:
+      - generic [ref=f48e274]:
+        - heading "What to check in any practice set." [level=2] [ref=f48e275]
+        - paragraph [ref=f48e276]: Put these five questions to any practice set before you rely on it, this one included. The answers on the right describe the 500-question bank and can be checked against the published CCAR-F (CCA-F) exam guide.
+      - table [ref=f48e277]:
+        - rowgroup [ref=f48e278]:
+          - row [ref=f48e279]:
+            - columnheader "What to check" [ref=f48e280]
+            - columnheader "This bank" [ref=f48e281]
+        - rowgroup [ref=f48e282]:
+          - row [ref=f48e283]:
+            - rowheader "Does every answer explain why it is right?" [ref=f48e284]
+            - cell "Yes. All 500 questions carry a written explanation of the correct answer, not just the answer key." [ref=f48e285]
+          - row [ref=f48e286]:
+            - rowheader "Does it use both question types the published exam guide names?" [ref=f48e287]
+            - cell "Yes. The guide names multiple-choice and multiple-response items. The bank holds both, and every multiple-response item states how many answers to select." [ref=f48e288]
+          - row [ref=f48e289]:
+            - rowheader "Does its mix follow the exam guide’s domain weights?" [ref=f48e290]
+            - cell "Yes, within one question per domain. The 500 split as Agentic Architecture 135 (weighted 27% in the guide), Claude Code Configuration 100 (20%), Prompt Engineering 100 (20%), Tool Design and MCP 90 (18%), and Context Management 75 (15%)." [ref=f48e291]
+          - row [ref=f48e292]:
+            - rowheader "Is its full-length mock drawn from the whole bank at those weights?" [ref=f48e293]
+            - 'cell "Yes. Every 60-question full exam draws from the 500-question bank at the guide’s weights: 16 Agentic Architecture, 12 Claude Code Configuration, 12 Prompt Engineering, 11 Tool Design and MCP, and 9 Context Management, on every attempt." [ref=f48e294]'
+          - row [ref=f48e295]:
+            - rowheader "Has it been edited by hand since it was written?" [ref=f48e296]
+            - cell "Yes. Every question has been read against the published exam guide’s task statements, and revisions are made by hand, one or two questions at a time." [ref=f48e297]
+    - generic [ref=f48e299]:
+      - generic [ref=f48e300]: FROM THE BLOG
+      - heading "Latest Articles" [level=2] [ref=f48e301]
+      - generic [ref=f48e302]:
+        - 'link "October 22, 2026 How to Prepare for the CCDV-F: A Domain-by-Domain Study Plan A four-week CCDV-F study plan built from the exam guide''s 25 weighted skills: where the points are, what developers already know, and what to practice." [ref=f48e303] [cursor=pointer]':
+          - /url: /blog/ccdv-f-study-plan/
+          - generic [ref=f48e304]: October 22, 2026
+          - generic [ref=f48e305]: "How to Prepare for the CCDV-F: A Domain-by-Domain Study Plan"
+          - paragraph [ref=f48e306]: "A four-week CCDV-F study plan built from the exam guide's 25 weighted skills: where the points are, what developers already know, and what to practice."
+        - link "October 10, 2026 How to Get Your Employer to Pay for the CCAR-F Your employer may already have a reason to pay for your CCAR-F. What the exam costs at each partner tier, why it counts for the company, and how to ask." [ref=f48e307] [cursor=pointer]:
+          - /url: /blog/ccar-f-employer-pay/
+          - generic [ref=f48e308]: October 10, 2026
+          - generic [ref=f48e309]: How to Get Your Employer to Pay for the CCAR-F
+          - paragraph [ref=f48e310]: Your employer may already have a reason to pay for your CCAR-F. What the exam costs at each partner tier, why it counts for the company, and how to ask.
+        - 'link "October 4, 2026 Turn Your CCAR-F Prep Into a Portfolio Project Build a public project while you study for the CCAR-F: how to choose one, make it portfolio-grade, and turn the build into exam prep." [ref=f48e311] [cursor=pointer]':
+          - /url: /blog/ccar-f-portfolio-project/
+          - generic [ref=f48e312]: October 4, 2026
+          - generic [ref=f48e313]: Turn Your CCAR-F Prep Into a Portfolio Project
+          - paragraph [ref=f48e314]: "Build a public project while you study for the CCAR-F: how to choose one, make it portfolio-grade, and turn the build into exam prep."
+      - link "View all articles →" [ref=f48e315] [cursor=pointer]:
+        - /url: /blog/
+    - generic [ref=f48e317]:
+      - generic [ref=f48e318]: COMMON QUESTIONS
+      - heading "Frequently Asked Questions" [level=2] [ref=f48e319]
+      - group [ref=f48e320]:
+        - generic "What is the Claude Certified Architect (CCA) Foundations exam? +" [ref=f48e321] [cursor=pointer]:
+          - text: What is the Claude Certified Architect (CCA) Foundations exam?
+          - generic [ref=f48e322]: +
+      - group [ref=f48e323]:
+        - generic "How many questions are on the CCA Foundations exam? +" [ref=f48e324] [cursor=pointer]:
+          - text: How many questions are on the CCA Foundations exam?
+          - generic [ref=f48e325]: +
+      - group [ref=f48e326]:
+        - generic "What is the passing score for the CCA exam? +" [ref=f48e327] [cursor=pointer]:
+          - text: What is the passing score for the CCA exam?
+          - generic [ref=f48e328]: +
+      - group [ref=f48e329]:
+        - generic "Which domain has the most weight on the CCA exam? +" [ref=f48e330] [cursor=pointer]:
+          - text: Which domain has the most weight on the CCA exam?
+          - generic [ref=f48e331]: +
+      - group [ref=f48e332]:
+        - generic "How long does it take to prepare for the CCA Foundations exam? +" [ref=f48e333] [cursor=pointer]:
+          - text: How long does it take to prepare for the CCA Foundations exam?
+          - generic [ref=f48e334]: +
+      - group [ref=f48e335]:
+        - generic "What is the Model Context Protocol (MCP) and why is it on the CCA exam? +" [ref=f48e336] [cursor=pointer]:
+          - text: What is the Model Context Protocol (MCP) and why is it on the CCA exam?
+          - generic [ref=f48e337]: +
+      - group [ref=f48e338]:
+        - generic "What does the Prompt Engineering & Structured Output domain cover on the CCA Foundations exam? +" [ref=f48e339] [cursor=pointer]:
+          - text: What does the Prompt Engineering & Structured Output domain cover on the CCA Foundations exam?
+          - generic [ref=f48e340]: +
+      - group [ref=f48e341]:
+        - generic "What types of questions appear on the CCA practice exam? +" [ref=f48e342] [cursor=pointer]:
+          - text: What types of questions appear on the CCA practice exam?
+          - generic [ref=f48e343]: +
+      - group [ref=f48e344]:
+        - generic "How is the CCA Foundations practice exam different from other AI certifications? +" [ref=f48e345] [cursor=pointer]:
+          - text: How is the CCA Foundations practice exam different from other AI certifications?
+          - generic [ref=f48e346]: +
+      - group [ref=f48e347]:
+        - generic "What happens after passing the CCA Foundations exam? +" [ref=f48e348] [cursor=pointer]:
+          - text: What happens after passing the CCA Foundations exam?
+          - generic [ref=f48e349]: +
+  - contentinfo [ref=f48e350]:
+    - generic [ref=f48e351]:
+      - generic [ref=f48e352]:
+        - link "Home" [ref=f48e353] [cursor=pointer]:
+          - /url: /
+        - text: ·
+        - link "Full Mock Exam" [ref=f48e354] [cursor=pointer]:
+          - /url: /cca-foundations-exam/
+        - text: ·
+        - link "Practice Tests" [ref=f48e355] [cursor=pointer]:
+          - /url: /?hub=practice-tests
+        - text: ·
+        - link "Question Bank" [ref=f48e356] [cursor=pointer]:
+          - /url: /cca-practice-questions/
+        - text: ·
+        - link "Developer (CCDV-F)" [ref=f48e357] [cursor=pointer]:
+          - /url: /ccdv-f-practice-questions/
+        - text: ·
+        - link "CCAR-F Exam Guide" [ref=f48e358] [cursor=pointer]:
+          - /url: /cca-exam-guide/
+        - text: ·
+        - link "Diagnostic" [ref=f48e359] [cursor=pointer]:
+          - /url: /diagnostic/
+        - text: ·
+        - link "Study Plan" [ref=f48e360] [cursor=pointer]:
+          - /url: /study-plan-generator/
+        - text: ·
+        - link "Blog" [ref=f48e361] [cursor=pointer]:
+          - /url: /blog/
+        - text: ·
+        - link "FAQ" [ref=f48e362] [cursor=pointer]:
+          - /url: /faq/
+        - text: ·
+        - link "Exam Info" [ref=f48e363] [cursor=pointer]:
+          - /url: /register/
+      - paragraph [ref=f48e364]: CCA Practice Platforms is an independent exam-preparation resource. We are not affiliated with, endorsed by, sponsored by, or authorized by Anthropic, and this is not the official Claude Certified Architect or Claude Certified Developer exam or certification. 'Claude', 'Claude Certified Architect', 'Claude Certified Developer' and 'CCA' are trademarks of Anthropic, PBC, used here only to identify the exams our materials help you prepare for.
+      - paragraph [ref=f48e365]:
+        - link "Privacy Policy" [ref=f48e366] [cursor=pointer]:
+          - /url: /privacy/
+        - text: ·
+        - link "Terms of Service" [ref=f48e367] [cursor=pointer]:
+          - /url: /terms/
+        - text: ·
+        - link "Refund Policy" [ref=f48e368] [cursor=pointer]:
+          - /url: /refund/
+      - paragraph [ref=f48e369]:
+        - text: "© 2026 CCA Practice Platforms · 361 Falls Rd #831, Grafton, WI 53024, USA · Questions?"
+        - link "support@claudecertifiedarchitects.com" [ref=f48e370] [cursor=pointer]:
+          - /url: mailto:support@claudecertifiedarchitects.com

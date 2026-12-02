@@ -1,0 +1,253 @@
+- generic [ref=f58e2]:
+  - complementary [ref=f58e3]:
+    - generic [ref=f58e4]:
+      - generic [ref=f58e5]: CCA-F / CCAR-F
+      - heading "Study Studio" [level=1] [ref=f58e6]
+      - generic [ref=f58e7]: 28 days to Dec 30
+    - generic [ref=f58e8]:
+      - generic [ref=f58e9]:
+        - strong [ref=f58e10]: 0 / 30
+        - text: Days Done
+      - generic [ref=f58e11]:
+        - strong [ref=f58e12]: 0 / 20
+        - text: Easy Lessons
+      - generic [ref=f58e13]:
+        - strong [ref=f58e14]: 0 / 36
+        - text: Flashcards
+      - generic [ref=f58e15]:
+        - strong [ref=f58e16]: 0 / 183
+        - text: Qs Mastered
+    - navigation [ref=f58e17]:
+      - button "Today's Workspace D2" [ref=f58e18] [cursor=pointer]:
+        - generic [ref=f58e19]: Today's Workspace
+        - generic [ref=f58e20]: D2
+      - button "Easy Lessons 20" [ref=f58e21] [cursor=pointer]:
+        - generic [ref=f58e22]: Easy Lessons
+        - generic [ref=f58e23]: "20"
+      - button "Flashcards 36 due" [ref=f58e24] [cursor=pointer]:
+        - generic [ref=f58e25]: Flashcards
+        - generic [ref=f58e26]: 36 due
+      - button "Exam Trainer 183 Qs" [active] [ref=f58e27] [cursor=pointer]:
+        - generic [ref=f58e28]: Exam Trainer
+        - generic [ref=f58e29]: 183 Qs
+      - button "Hands-On Labs 6" [ref=f58e30] [cursor=pointer]:
+        - generic [ref=f58e31]: Hands-On Labs
+        - generic [ref=f58e32]: "6"
+      - button "Cheat Sheet & Checklist 0/26" [ref=f58e33] [cursor=pointer]:
+        - generic [ref=f58e34]: Cheat Sheet & Checklist
+        - generic [ref=f58e35]: 0/26
+      - button "Analytics 📊" [ref=f58e36] [cursor=pointer]:
+        - generic [ref=f58e37]: Analytics
+        - generic [ref=f58e38]: 📊
+      - button "Library & Repos 52" [ref=f58e39] [cursor=pointer]:
+        - generic [ref=f58e40]: Library & Repos
+        - generic [ref=f58e41]: "52"
+    - generic [ref=f58e42]: 30-Day Roadmap (Click Any Day)
+    - generic [ref=f58e43]:
+      - generic [ref=f58e44]: Week 1 · Core & D1–D2
+      - button "D1 Dec 1 · Baseline, Partner Check & The Golden Rule" [ref=f58e45] [cursor=pointer]:
+        - generic [ref=f58e47]: D1
+        - generic [ref=f58e48]: Dec 1 · Baseline, Partner Check & The Golden Rule
+      - button "D2 Dec 2 · Stateless API, Canonical Loop & stop_reason" [ref=f58e49] [cursor=pointer]:
+        - generic [ref=f58e51]: D2
+        - generic [ref=f58e52]: Dec 2 · Stateless API, Canonical Loop & stop_reason
+      - button "D3 Dec 3 · Hub-and-Spoke Multi-Agent Orchestration" [ref=f58e53] [cursor=pointer]:
+        - generic [ref=f58e55]: D3
+        - generic [ref=f58e56]: Dec 3 · Hub-and-Spoke Multi-Agent Orchestration
+      - button "D4 Dec 4 · Programmatic Gates, Hooks & Refund Lab" [ref=f58e57] [cursor=pointer]:
+        - generic [ref=f58e59]: D4
+        - generic [ref=f58e60]: Dec 4 · Programmatic Gates, Hooks & Refund Lab
+      - button "D5 Dec 5 · Tool Descriptions, 4-5 Tool Limit & tool_choice" [ref=f58e61] [cursor=pointer]:
+        - generic [ref=f58e63]: D5
+        - generic [ref=f58e64]: Dec 5 · Tool Descriptions, 4-5 Tool Limit & tool_choice
+      - button "D6 Dec 6 · Error Taxonomy & MCP Tools/Resources/Prompts" [ref=f58e65] [cursor=pointer]:
+        - generic [ref=f58e67]: D6
+        - generic [ref=f58e68]: Dec 6 · Error Taxonomy & MCP Tools/Resources/Prompts
+      - button "D7 Dec 7 · Week 1 Consolidation & D1-D2 Mini-Drill" [ref=f58e69] [cursor=pointer]:
+        - generic [ref=f58e71]: D7
+        - generic [ref=f58e72]: Dec 7 · Week 1 Consolidation & D1-D2 Mini-Drill
+      - generic [ref=f58e73]: Week 2 · D3–D4
+      - button "D8 Dec 8 · CLAUDE.md Hierarchy, Imports & Session Commands" [ref=f58e74] [cursor=pointer]:
+        - generic [ref=f58e76]: D8
+        - generic [ref=f58e77]: Dec 8 · CLAUDE.md Hierarchy, Imports & Session Commands
+      - 'button "D9 Dec 9 · Path Rules, Skills (context: fork) & Plan Mode" [ref=f58e78] [cursor=pointer]':
+        - generic [ref=f58e80]: D9
+        - generic [ref=f58e81]: "Dec 9 · Path Rules, Skills (context: fork) & Plan Mode"
+      - button "D10 Dec 10 · Claude Code Hooks & Headless CI Mode" [ref=f58e82] [cursor=pointer]:
+        - generic [ref=f58e84]: D10
+        - generic [ref=f58e85]: Dec 10 · Claude Code Hooks & Headless CI Mode
+      - 'button "D11 Dec 11 · Claude Code Deep Lab: Rules, Hooks & CI Passes" [ref=f58e86] [cursor=pointer]':
+        - generic [ref=f58e88]: D11
+        - generic [ref=f58e89]: "Dec 11 · Claude Code Deep Lab: Rules, Hooks & CI Passes"
+      - button "D12 Dec 12 · Explicit Criteria, Few-Shot Limits & Chaining" [ref=f58e90] [cursor=pointer]:
+        - generic [ref=f58e92]: D12
+        - generic [ref=f58e93]: Dec 12 · Explicit Criteria, Few-Shot Limits & Chaining
+      - button "D13 Dec 13 · Schema Design, Validation-Retry & Batch API" [ref=f58e94] [cursor=pointer]:
+        - generic [ref=f58e96]: D13
+        - generic [ref=f58e97]: Dec 13 · Schema Design, Validation-Retry & Batch API
+      - button "D14 Dec 14 · Week 2 Consolidation & Extraction Retry Lab" [ref=f58e98] [cursor=pointer]:
+        - generic [ref=f58e100]: D14
+        - generic [ref=f58e101]: Dec 14 · Week 2 Consolidation & Extraction Retry Lab
+      - generic [ref=f58e102]: Week 3 · D5 & Scenarios
+      - button "D15 Dec 15 · Lost-in-the-Middle, Scratchpads & Degradation" [ref=f58e103] [cursor=pointer]:
+        - generic [ref=f58e105]: D15
+        - generic [ref=f58e106]: Dec 15 · Lost-in-the-Middle, Scratchpads & Degradation
+      - button "D16 Dec 16 · Escalation Rules, Crash Recovery & Provenance" [ref=f58e107] [cursor=pointer]:
+        - generic [ref=f58e109]: D16
+        - generic [ref=f58e110]: Dec 16 · Escalation Rules, Crash Recovery & Provenance
+      - button "D17 Dec 17 · Stratified Sampling & Quality Beyond Averages" [ref=f58e111] [cursor=pointer]:
+        - generic [ref=f58e113]: D17
+        - generic [ref=f58e114]: Dec 17 · Stratified Sampling & Quality Beyond Averages
+      - 'button "D18 Dec 18 · Scenario Deep Dive: Support, Code Gen & Research" [ref=f58e115] [cursor=pointer]':
+        - generic [ref=f58e117]: D18
+        - generic [ref=f58e118]: "Dec 18 · Scenario Deep Dive: Support, Code Gen & Research"
+      - 'button "D19 Dec 19 · Scenario Deep Dive: Dev Prod, CI/CD & Extraction" [ref=f58e119] [cursor=pointer]':
+        - generic [ref=f58e121]: D19
+        - generic [ref=f58e122]: "Dec 19 · Scenario Deep Dive: Dev Prod, CI/CD & Extraction"
+      - button "D20 Dec 20 · 12 Worked Questions & Distractor Elimination Drill" [ref=f58e123] [cursor=pointer]:
+        - generic [ref=f58e125]: D20
+        - generic [ref=f58e126]: Dec 20 · 12 Worked Questions & Distractor Elimination Drill
+      - button "D21 Dec 21 · Critical Distinctions & 26-Item Checklist Audit" [ref=f58e127] [cursor=pointer]:
+        - generic [ref=f58e129]: D21
+        - generic [ref=f58e130]: Dec 21 · Critical Distinctions & 26-Item Checklist Audit
+      - generic [ref=f58e131]: Week 4 · Mocks & Polish
+      - 'button "D22 Dec 22 · Timed Mock 1: Full 30-Question Simulation" [ref=f58e132] [cursor=pointer]':
+        - generic [ref=f58e134]: D22
+        - generic [ref=f58e135]: "Dec 22 · Timed Mock 1: Full 30-Question Simulation"
+      - button "D23 Dec 23 · Deep Mistake Dissection from Mock 1" [ref=f58e136] [cursor=pointer]:
+        - generic [ref=f58e138]: D23
+        - generic [ref=f58e139]: Dec 23 · Deep Mistake Dissection from Mock 1
+      - 'button "D24 Dec 24 · Targeted Remediation: Weakest Domain" [ref=f58e140] [cursor=pointer]':
+        - generic [ref=f58e142]: D24
+        - generic [ref=f58e143]: "Dec 24 · Targeted Remediation: Weakest Domain"
+      - 'button "D25 Dec 25 · Targeted Remediation: 2nd Weakest Domain" [ref=f58e144] [cursor=pointer]':
+        - generic [ref=f58e146]: D25
+        - generic [ref=f58e147]: "Dec 25 · Targeted Remediation: 2nd Weakest Domain"
+      - button "D26 Dec 26 · Full Stamina Calibration (60-Q Timed Practice)" [ref=f58e148] [cursor=pointer]:
+        - generic [ref=f58e150]: D26
+        - generic [ref=f58e151]: Dec 26 · Full Stamina Calibration (60-Q Timed Practice)
+      - button "D27 Dec 27 · Mock 2 Error Dissection & Multi-Select Mastery" [ref=f58e152] [cursor=pointer]:
+        - generic [ref=f58e154]: D27
+        - generic [ref=f58e155]: Dec 27 · Mock 2 Error Dissection & Multi-Select Mastery
+      - button "D28 Dec 28 · Rapid-Fire Cheat Sheet, Traps & 6 Scenarios" [ref=f58e156] [cursor=pointer]:
+        - generic [ref=f58e158]: D28
+        - generic [ref=f58e159]: Dec 28 · Rapid-Fire Cheat Sheet, Traps & 6 Scenarios
+      - button "D29 Dec 29 · Light Review, Pearson VUE Check & Rest" [ref=f58e160] [cursor=pointer]:
+        - generic [ref=f58e162]: D29
+        - generic [ref=f58e163]: Dec 29 · Light Review, Pearson VUE Check & Rest
+      - button "D30 Dec 30 · Pass CCA-F (CCAR-F) — 120 Minutes, 60 Questions" [ref=f58e164] [cursor=pointer]:
+        - generic [ref=f58e166]: D30
+        - generic [ref=f58e167]: Dec 30 · Pass CCA-F (CCAR-F) — 120 Minutes, 60 Questions
+    - generic [ref=f58e168]:
+      - generic [ref=f58e169]: Not connected
+      - generic [ref=f58e173]:
+        - button "Theme" [ref=f58e174] [cursor=pointer]
+        - button "🔗 Connect Gist" [ref=f58e175] [cursor=pointer]
+  - main [ref=f58e176]:
+    - generic [ref=f58e352]:
+      - generic [ref=f58e353]:
+        - generic [ref=f58e354]:
+          - generic [ref=f58e355]:
+            - heading "140-Question Exam Trainer" [level=2] [ref=f58e356]
+            - paragraph [ref=f58e357]:
+              - text: "Keys:"
+              - code [ref=f58e358]: 1-5
+              - text: /
+              - code [ref=f58e359]: A-E
+              - text: pick ·
+              - code [ref=f58e360]: Enter
+              - text: check/next ·
+              - code [ref=f58e361]: H
+              - text: shortcut hint · Pass = 72% (Goal = 85%+)
+          - generic [ref=f58e362]:
+            - generic [ref=f58e363]: 0 / 183 Mastered
+            - button "List View" [ref=f58e364] [cursor=pointer]
+        - generic [ref=f58e365]:
+          - generic [ref=f58e366]:
+            - generic [ref=f58e367]: D1 · Architecture (27%)
+            - generic [ref=f58e368]:
+              - strong [ref=f58e369]: Not started
+              - generic [ref=f58e370]: 0/51
+          - generic [ref=f58e372]:
+            - generic [ref=f58e373]: D2 · Tools & MCP (18%)
+            - generic [ref=f58e374]:
+              - strong [ref=f58e375]: Not started
+              - generic [ref=f58e376]: 0/27
+          - generic [ref=f58e378]:
+            - generic [ref=f58e379]: D3 · Claude Code (20%)
+            - generic [ref=f58e380]:
+              - strong [ref=f58e381]: Not started
+              - generic [ref=f58e382]: 0/44
+          - generic [ref=f58e384]:
+            - generic [ref=f58e385]: D4 · Prompts & JSON (20%)
+            - generic [ref=f58e386]:
+              - strong [ref=f58e387]: Not started
+              - generic [ref=f58e388]: 0/37
+          - generic [ref=f58e390]:
+            - generic [ref=f58e391]: D5 · Context & Rel (15%)
+            - generic [ref=f58e392]:
+              - strong [ref=f58e393]: Not started
+              - generic [ref=f58e394]: 0/24
+        - generic [ref=f58e396]:
+          - generic [ref=f58e397]:
+            - button "5-Q Baseline" [ref=f58e398] [cursor=pointer]
+            - button "Weakest Domain" [ref=f58e399] [cursor=pointer]
+            - button "Missed (0)" [ref=f58e400] [cursor=pointer]
+            - button "30-Q Mock (60m)" [ref=f58e401] [cursor=pointer]
+            - button "60-Q Weighted (120m)" [ref=f58e402] [cursor=pointer]
+            - button "60-Q Paullarionov (120m)" [ref=f58e403] [cursor=pointer]
+            - button "Flagged (0)" [ref=f58e404] [cursor=pointer]
+          - generic [ref=f58e405]:
+            - combobox [ref=f58e406] [cursor=pointer]:
+              - 'option "Custom: All 183 Qs" [selected]'
+              - 'option "D1: Agentic Architecture (51 Qs)"'
+              - 'option "D2: Tool Design & MCP (27 Qs)"'
+              - 'option "D3: Claude Code Config (44 Qs)"'
+              - 'option "D4: Prompt Eng & Output (37 Qs)"'
+              - 'option "D5: Context & Reliability (24 Qs)"'
+              - option "Missed Questions Only"
+            - combobox [ref=f58e407] [cursor=pointer]:
+              - option "All Formats" [selected]
+              - 'option "Scenario: Retail Support"'
+              - 'option "Scenario: Nightly Audit"'
+              - option "Standalone Questions"
+            - button "Reset" [ref=f58e408] [cursor=pointer]
+      - generic [ref=f58e409]:
+        - generic [ref=f58e410]:
+          - generic [ref=f58e411]:
+            - strong [ref=f58e412]: "Day 1 Diagnostic Baseline (5 Qs: 1 per Domain)"
+            - generic [ref=f58e413]: Question 1 of 5 · 0/5 checked
+          - generic [ref=f58e416]:
+            - button "1" [ref=f58e417] [cursor=pointer]
+            - button "2" [ref=f58e418] [cursor=pointer]
+            - button "3" [ref=f58e419] [cursor=pointer]
+            - button "4" [ref=f58e420] [cursor=pointer]
+            - button "5" [ref=f58e421] [cursor=pointer]
+        - generic [ref=f58e422]:
+          - generic [ref=f58e423]:
+            - generic [ref=f58e424]: Q1 / 5 · Agentic Architecture & Orchestration (27%)
+            - generic [ref=f58e425]:
+              - generic [ref=f58e426]: Official-Style Scenario (Preporato) · Select 1
+              - button "⚑ Flag" [ref=f58e427] [cursor=pointer]
+          - generic [ref=f58e428]:
+            - strong [ref=f58e429]: "Scenario: Retail support coordinator"
+            - text: "A retailer's support system uses a coordinator agent that receives each customer conversation and delegates to three subagents: an order-lookup agent with read-only order tools, a refund agent that can issue refunds, and a policy agent that searches the returns-policy knowledge base. Company policy: refunds above $250 need a human's approval, and customers can come back to an open conversation within 7 days."
+          - paragraph [ref=f58e430]: The refund agent needs the order total, the purchase date and the customer's stated reason to decide eligibility. What should the coordinator include when it delegates the task?
+          - button "Need a nudge? Show Exam Shortcut (H)" [ref=f58e432] [cursor=pointer]
+          - generic [ref=f58e433]:
+            - 'button "A) The specific facts it needs, written into the delegation prompt: order id, total, purchase date, stated reason" [ref=f58e434] [cursor=pointer]':
+              - strong [ref=f58e435]: A)
+              - generic [ref=f58e436]: "The specific facts it needs, written into the delegation prompt: order id, total, purchase date, stated reason"
+            - button "B) Nothing extra, because subagents can read the coordinator's conversation history directly" [ref=f58e437] [cursor=pointer]:
+              - strong [ref=f58e438]: B)
+              - generic [ref=f58e439]: Nothing extra, because subagents can read the coordinator's conversation history directly
+            - button "C) The full raw transcript plus every earlier tool output, so that the refund agent misses nothing at all in its decision" [ref=f58e440] [cursor=pointer]:
+              - strong [ref=f58e441]: C)
+              - generic [ref=f58e442]: The full raw transcript plus every earlier tool output, so that the refund agent misses nothing at all in its decision
+            - button "D) An instruction for the refund agent to ask the customer to repeat the details of the order" [ref=f58e443] [cursor=pointer]:
+              - strong [ref=f58e444]: D)
+              - generic [ref=f58e445]: An instruction for the refund agent to ask the customer to repeat the details of the order
+          - button "Check Answer (Enter)" [disabled] [ref=f58e446]
+        - generic [ref=f58e447]:
+          - button "← Previous" [disabled] [ref=f58e448]
+          - button "Next Question →" [ref=f58e450] [cursor=pointer]

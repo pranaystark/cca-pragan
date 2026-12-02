@@ -1,0 +1,304 @@
+- generic [active] [ref=f50e1]:
+  - note "Independence notice" [ref=f50e2]:
+    - text: Independent exam prep · Not affiliated with or endorsed by Anthropic · Not an official Anthropic exam or certification
+    - button "Dismiss notice" [ref=f50e3] [cursor=pointer]: ✕
+  - navigation [ref=f50e4]:
+    - generic [ref=f50e5]:
+      - link "CCA Practice Platforms" [ref=f50e6] [cursor=pointer]:
+        - /url: /
+      - link "Practice Tests" [ref=f50e7] [cursor=pointer]:
+        - /url: /?hub=practice-tests
+      - button "Architect" [ref=f50e9] [cursor=pointer]
+      - button "Developer" [ref=f50e13] [cursor=pointer]
+      - button "Resources" [ref=f50e17] [cursor=pointer]
+      - generic [ref=f50e21]:
+        - link "Log In" [ref=f50e22] [cursor=pointer]:
+          - /url: /?login=true
+        - link "Sign Up Free" [ref=f50e23] [cursor=pointer]:
+          - /url: /?signup=true
+  - navigation "Breadcrumb" [ref=f50e24]:
+    - list [ref=f50e25]:
+      - listitem [ref=f50e26]:
+        - link "Home" [ref=f50e27] [cursor=pointer]:
+          - /url: /
+      - listitem [ref=f50e28]:
+        - text: ›
+        - generic [ref=f50e29]: CCA Exam Guide
+  - generic [ref=f50e31]:
+    - heading "Claude Certified Architect Exam Guide" [level=1] [ref=f50e32]
+    - paragraph [ref=f50e33]: Everything you need to know about the Claude Certified Architect Foundations exam — format, domains, scoring, and how to prepare effectively.
+    - generic "Practice offer" [ref=f50e34]:
+      - paragraph [ref=f50e35]: A failed attempt costs another $125. Practice first for $49.
+      - paragraph [ref=f50e36]: 500 scenario-based questions and a full 60-question, 120-minute mock exam.
+      - generic [ref=f50e37]:
+        - 'link "Unlock all 500 questions: $49" [ref=f50e38] [cursor=pointer]':
+          - /url: /?checkout=true
+        - link "Try the free 10-question diagnostic" [ref=f50e39] [cursor=pointer]:
+          - /url: /diagnostic/
+      - paragraph [ref=f50e40]: One-time payment. 10-day money-back guarantee.
+  - article [ref=f50e41]:
+    - generic [ref=f50e42]:
+      - heading "About the CCA Foundations Certification" [level=2] [ref=f50e43]
+      - paragraph [ref=f50e44]: The Claude Certified Architect (CCA) Foundations certification validates your expertise in designing and building production-grade applications with Claude. It is aimed at software engineers, solutions architects, AI engineers, and technical leads who work with Anthropic's models.
+      - paragraph [ref=f50e45]: Earning the CCA credential demonstrates that you can architect reliable, secure, and efficient systems across all major Claude capabilities — from prompt engineering to agentic workflows.
+      - heading "Exam Format" [level=2] [ref=f50e46]
+      - table [ref=f50e48]:
+        - rowgroup [ref=f50e49]:
+          - row [ref=f50e50]:
+            - columnheader "Parameter" [ref=f50e51]
+            - columnheader "Details" [ref=f50e52]
+          - row [ref=f50e53]:
+            - cell "Questions" [ref=f50e54]
+            - cell "60 scenario-based; multiple-choice and multiple-response (each item states how many responses to select)" [ref=f50e55]
+          - row [ref=f50e56]:
+            - cell "Duration" [ref=f50e57]
+            - cell "120 minutes" [ref=f50e58]
+          - row [ref=f50e59]:
+            - cell "Passing Score" [ref=f50e60]
+            - cell "720 / 1,000 (scaled score, not a percentage)" [ref=f50e61]
+          - row [ref=f50e62]:
+            - cell "Exam Fee" [ref=f50e63]
+            - cell "$125 USD" [ref=f50e64]
+          - row [ref=f50e65]:
+            - cell "Delivery" [ref=f50e66]
+            - cell "Online proctored or Pearson test center (via Pearson VUE)" [ref=f50e67]
+          - row [ref=f50e68]:
+            - cell "Validity" [ref=f50e69]
+            - cell "12 months from date of passing; must renew before expiry" [ref=f50e70]
+      - paragraph [ref=f50e71]: All questions are scenario-based — you will not encounter simple definition recall. Each question presents a realistic situation requiring you to choose the best architectural decision.
+      - heading "Domain Breakdown" [level=2] [ref=f50e72]
+      - paragraph [ref=f50e73]: The published exam guide numbers the domains 1 Agentic Architecture & Orchestration, 2 Tool Design & MCP Integration, 3 Claude Code Configuration & Workflows, 4 Prompt Engineering & Structured Output and 5 Context Management & Reliability. We number them in the order our question bank presents them, which places Claude Code Configuration second, Prompt Engineering third and Tool Design fourth. The names and weights are identical in both orders.
+      - paragraph [ref=f50e74]: "The exam is weighted across five domains. Understanding this weighting helps you allocate study time effectively:"
+      - 'heading "Domain 1: Agentic Architecture & Orchestration — 27%" [level=3] [ref=f50e75]'
+      - paragraph [ref=f50e76]: The largest portion of the exam. Covers autonomous agent design patterns, orchestration strategies (router, pipeline, parallel), multi-agent coordination, reliability patterns, error handling, and human-in-the-loop design.
+      - generic [ref=f50e77]:
+        - strong [ref=f50e78]: "Study tip:"
+        - text: Focus on when to use each orchestration pattern and how to handle failures gracefully. The exam tests decision-making, not memorization.
+      - paragraph [ref=f50e79]:
+        - 'link "Go deeper on Domain 1: Agentic Architecture & Orchestration" [ref=f50e80] [cursor=pointer]':
+          - /url: /blog/agentic-architecture-orchestration-cca-domain-1/
+        - text: — a worked scenario and the traps that catch candidates.
+      - 'heading "Domain 2: Claude Code Configuration & Workflows — 20%" [level=3] [ref=f50e81]'
+      - paragraph [ref=f50e82]: Covers CLAUDE.md file structure and best practices, project-level vs user-level configuration, permission models, slash commands, and how to integrate MCP servers into Claude Code workflows.
+      - paragraph [ref=f50e83]:
+        - 'link "Go deeper on Domain 2: Claude Code Configuration & Workflows" [ref=f50e84] [cursor=pointer]':
+          - /url: /blog/claude-code-config-workflows-cca-domain-2/
+        - text: — what this domain actually tests.
+      - 'heading "Domain 3: Prompt Engineering & Structured Output — 20%" [level=3] [ref=f50e85]'
+      - paragraph [ref=f50e86]: System prompt design, chain-of-thought prompting, few-shot patterns, role and persona prompting, output formatting, and techniques for reducing hallucination.
+      - paragraph [ref=f50e87]:
+        - 'link "Go deeper on Domain 3: Prompt Engineering & Structured Output" [ref=f50e88] [cursor=pointer]':
+          - /url: /blog/prompt-engineering-structured-output-cca-domain-3/
+        - text: — what this domain actually tests.
+      - 'heading "Domain 4: Tool Design & MCP Integration — 18%" [level=3] [ref=f50e89]'
+      - paragraph [ref=f50e90]: Model Context Protocol fundamentals — tool interface design, structured error responses, tool distribution and tool_choice, MCP server scoping, MCP resources, and built-in tools.
+      - paragraph [ref=f50e91]:
+        - 'link "Go deeper on Domain 4: Tool Design & MCP Integration" [ref=f50e92] [cursor=pointer]':
+          - /url: /blog/tool-design-mcp-cca-domain-4/
+        - text: — what this domain actually covers.
+      - 'heading "Domain 5: Context Management & Reliability — 15%" [level=3] [ref=f50e93]'
+      - paragraph [ref=f50e94]: Token budget optimization, prompt caching (ephemeral and persistent), multi-turn conversation design, context window strategies, and managing long conversations.
+      - paragraph [ref=f50e95]:
+        - 'link "Go deeper on Domain 5: Context Management & Reliability" [ref=f50e96] [cursor=pointer]':
+          - /url: /blog/context-management-reliability-cca-domain-5/
+        - text: — what this domain actually tests.
+      - heading "The Exam Scenarios" [level=2] [ref=f50e97]
+      - paragraph [ref=f50e98]:
+        - text: Each CCA Foundations exam is built around
+        - strong [ref=f50e99]: six production scenarios
+        - text: ", of which"
+        - strong [ref=f50e100]: four are randomly selected
+        - text: for your sitting. Rather than abstract questions, every item is set inside one of these real deployment contexts — so you encounter familiar architectural problems under real-world constraints.
+      - heading "Customer Support Resolution Agent" [level=3] [ref=f50e101]
+      - paragraph [ref=f50e102]: An autonomous agent that handles customer enquiries end-to-end — classifying intent, retrieving relevant knowledge, drafting resolutions, and escalating to humans when confidence is low. Tests routing logic, human-in-the-loop design, and graceful degradation patterns.
+      - heading "Code Generation with Claude Code" [level=3] [ref=f50e103]
+      - paragraph [ref=f50e104]: A developer-facing assistant that reads codebases, proposes changes, and runs commands via Claude Code. Tests CLAUDE.md configuration, permission scoping, and the boundary between autonomous action and human approval.
+      - heading "Multi-Agent Research System" [level=3] [ref=f50e105]
+      - paragraph [ref=f50e106]: An orchestrator that dispatches specialised subagents to gather, synthesise, and cite information from multiple sources in parallel. Tests orchestration patterns (router, parallel, pipeline), error propagation, and output aggregation.
+      - heading "Developer Productivity with Claude" [level=3] [ref=f50e107]
+      - paragraph [ref=f50e108]: A team-facing tool that accelerates engineering workflows — code review, documentation generation, and onboarding assistance. Tests context management across long sessions, tool scoping, and MCP server integration.
+      - heading "Claude Code for Continuous Integration" [level=3] [ref=f50e109]
+      - paragraph [ref=f50e110]: Integration of Claude Code into a CI/CD pipeline to automate test writing, bug identification, and release notes. Tests agentic reliability under time constraints, failure handling, and safe automation at scale.
+      - heading "Structured Data Extraction" [level=3] [ref=f50e111]
+      - paragraph [ref=f50e112]: An extraction pipeline that parses unstructured documents into validated schemas for legal, financial, or operational data. Tests prompt engineering for structured output, schema design, and downstream validation patterns.
+      - generic [ref=f50e113]:
+        - strong [ref=f50e114]: "Study note:"
+        - text: Each scenario maps to one or more of the five exam domains. Because four scenarios are drawn at random, strong preparation across all domains is essential. Our
+        - link "500-question practice bank" [ref=f50e115] [cursor=pointer]:
+          - /url: /cca-practice-questions/
+        - text: includes scenario questions from all six contexts across all five domains.
+      - heading "Study Strategy" [level=2] [ref=f50e116]
+      - paragraph [ref=f50e117]: "Here is an effective preparation approach:"
+      - list [ref=f50e118]:
+        - listitem [ref=f50e119]:
+          - strong [ref=f50e120]: Learn the domains
+          - text: — Work through all five lesson modules to build foundational understanding
+        - listitem [ref=f50e121]:
+          - strong [ref=f50e122]: Practice with short sessions
+          - text: — Use Quick Sprint mode daily to identify weak areas. Without an account it draws from a 55-question sample; enrolled accounts draw from all 500.
+        - listitem [ref=f50e123]:
+          - strong [ref=f50e124]: Focus on weaknesses
+          - text: — Review explanations for every wrong answer, not just the correct choice
+        - listitem [ref=f50e125]:
+          - strong [ref=f50e126]: Simulate real conditions
+          - text: — Take at least two full-length timed exams before your test date
+      - generic [ref=f50e127]:
+        - strong [ref=f50e128]: "Key insight:"
+        - text: The exam rewards understanding tradeoffs, not picking the "best" technology. Many questions ask you to choose the most appropriate approach given specific constraints — budget, latency, reliability, or team size.
+      - heading "Try a Sample CCA Exam Question" [level=2] [ref=f50e129]
+      - paragraph [ref=f50e130]: "Every question on the real exam is scenario-based, not definition recall. Here's a worked example from the highest-weighted domain, Agentic Architecture & Orchestration (27%):"
+      - heading "Sample Question — Agentic Architecture & Orchestration" [level=3] [ref=f50e131]
+      - paragraph [ref=f50e132]: An orchestrator agent spawns four subagents in parallel to process different sections of a large document. One subagent encounters a permission error on a file system tool and halts. What is the correct response from the orchestrator?
+      - list [ref=f50e133]:
+        - listitem [ref=f50e134]: A. Reassign the failed section to one of the three subagents that completed successfully, since their file system access is evidently working
+        - listitem [ref=f50e135]: B. Have the failed subagent write its own error into the shared document context so the other subagents can route around it
+        - listitem [ref=f50e136]: C. Surface the partial failure to the user, return results from successful subagents, and request clarification before retrying
+        - listitem [ref=f50e137]: D. Grant the subagent broader file system permissions and re-run it so the job finishes without interrupting the user
+      - paragraph [ref=f50e138]:
+        - strong [ref=f50e139]: "Correct answer: C."
+        - text: A permission error is not a transient failure, so retrying it unchanged does not resolve it, and the published exam guide treats escalation as the right move when an agent cannot progress on its own. Widening the subagent’s permissions has the agent grant itself a capability it was never given. Reassigning the section to a subagent that happens to be working retries an error that fails the same way. Letting the failed subagent post its error into shared context bypasses the coordinator, which in a hub-and-spoke design owns error handling and information routing.
+      - paragraph [ref=f50e140]:
+        - text: That's one of 500 scenario-based questions across all five domains in our
+        - link "CCA practice questions" [ref=f50e141] [cursor=pointer]:
+          - /url: /cca-practice-questions/
+        - text: bank — work through the rest to build the pattern recognition the real exam rewards.
+      - heading "Study Timeline" [level=2] [ref=f50e142]
+      - paragraph [ref=f50e143]: How much prep time you need depends on your existing familiarity with Claude's APIs and tooling. A focused, intensive week of daily practice followed by a full timed simulation is realistic if you already work with Claude regularly. If you're newer to the ecosystem, spreading that same work across two to four weeks — covering each domain in weight order before simulating — gives you more room to absorb the material.
+      - paragraph [ref=f50e144]:
+        - text: For a detailed day-by-day plan, see our
+        - link "CCA exam study schedule" [ref=f50e145] [cursor=pointer]:
+          - /url: /blog/cca-exam-study-schedule-30-day-plan/
+        - text: — or use the free
+        - link "CCA Study Plan Generator" [ref=f50e146] [cursor=pointer]:
+          - /url: /study-plan-generator/
+        - text: to build a schedule weighted to your own exam date and weak domains, no signup required.
+      - heading "Common Mistakes to Avoid" [level=2] [ref=f50e147]
+      - list [ref=f50e148]:
+        - listitem [ref=f50e149]: Focusing only on Agentic Architecture & Orchestration because it has the highest weight — every domain can make or break your score
+        - listitem [ref=f50e150]: Memorizing tool names without understanding when and why to use them
+        - listitem [ref=f50e151]: Ignoring Context Management & Reliability (15%) — these questions often distinguish passing from failing scores
+        - listitem [ref=f50e152]: Not practicing under timed conditions — time pressure changes how you approach scenario questions
+      - heading "Test Your Readiness" [level=2] [ref=f50e153]
+      - paragraph [ref=f50e154]:
+        - text: Once you understand the format and domains, take a full
+        - link "CCA Foundations exam" [ref=f50e155] [cursor=pointer]:
+          - /url: /cca-foundations-exam/
+        - text: to evaluate your readiness.
+      - paragraph [ref=f50e156]:
+        - text: You can also sharpen specific areas with our
+        - link "CCA practice questions" [ref=f50e157] [cursor=pointer]:
+          - /url: /cca-practice-questions/
+        - text: bank of 500 scenario-based questions across all domains.
+      - heading "How to Register for the Official Exam" [level=2] [ref=f50e158]
+      - generic [ref=f50e159]:
+        - paragraph [ref=f50e160]:
+          - strong [ref=f50e161]: Registration is handled entirely by Anthropic
+          - text: through their official certification page. CCA Practice Platforms is an independent exam-preparation resource — we are not affiliated with or endorsed by Anthropic, and we do not register candidates for the official exam.
+        - paragraph [ref=f50e162]: "What to know before you book:"
+        - list [ref=f50e163]:
+          - listitem [ref=f50e164]:
+            - text: "Standard fee:"
+            - strong [ref=f50e165]: $125 USD
+            - text: ", paid directly to Anthropic at scheduling"
+          - listitem [ref=f50e166]: Delivered via Pearson VUE — online proctored (you will need a webcam, stable internet, and a quiet private space) or at a Pearson VUE test centre
+          - listitem [ref=f50e167]: Launched March 12, 2026
+        - paragraph [ref=f50e168]:
+          - link "Go to Anthropic’s official certification page ↗" [ref=f50e169] [cursor=pointer]:
+            - /url: https://anthropic.skilljar.com/claude-certified-architect-foundations-access-request
+        - paragraph [ref=f50e170]:
+          - text: Before committing the $125 fee, take our
+          - link "free 10-question readiness diagnostic" [ref=f50e171] [cursor=pointer]:
+            - /url: /diagnostic/
+          - text: — it scores you across all five domains in about five minutes and tells you which areas need the most work before your exam date.
+      - heading "Frequently Asked Questions" [level=2] [ref=f50e172]
+      - heading "How hard is the CCA Foundations exam?" [level=3] [ref=f50e173]
+      - paragraph [ref=f50e174]: Harder than most candidates expect. Every question is scenario-based — you will not encounter simple definitions or recall prompts. The exam tests whether you can choose correctly between two architecturally plausible options under real-world constraints.
+      - heading "How much does the official exam cost?" [level=3] [ref=f50e175]
+      - paragraph [ref=f50e176]:
+        - text: The standard fee is
+        - strong [ref=f50e177]: $125 USD
+        - text: ", paid directly to Anthropic at the time of booking. Check"
+        - link "Anthropic's official certification page ↗" [ref=f50e178] [cursor=pointer]:
+          - /url: https://anthropic.skilljar.com/claude-certified-architect-foundations-access-request
+        - text: for current registration details.
+      - heading "What score do I need to pass?" [level=3] [ref=f50e179]
+      - paragraph [ref=f50e180]:
+        - text: A scaled score of
+        - strong [ref=f50e181]: 720 out of 1,000
+        - text: . This is domain-weighted, not a raw percentage of questions answered correctly — strong performance in a high-weight domain (Agentic Architecture & Orchestration at 27%) carries more influence on your total than equal accuracy in a lighter one.
+      - heading "How long is the exam?" [level=3] [ref=f50e182]
+      - paragraph [ref=f50e183]:
+        - strong [ref=f50e184]: 60 questions, 120 minutes
+        - text: — an average of two minutes per question, though complex scenario questions in the higher-weighted domains typically take more time than shorter ones.
+      - heading "How long is the certification valid?" [level=3] [ref=f50e185]
+      - paragraph [ref=f50e186]:
+        - text: The CCA Foundations certification is valid for 12 months from the date of passing. You must renew before your 12-month term expires; if it lapses, you must re-earn the certification. Check
+        - link "Anthropic's official certification page ↗" [ref=f50e187] [cursor=pointer]:
+          - /url: https://anthropic.skilljar.com/claude-certified-architect-foundations-access-request
+        - text: for renewal details.
+      - heading "Who should take it?" [level=3] [ref=f50e188]
+      - paragraph [ref=f50e189]: Professionals with at least six months of hands-on production experience building Claude-powered applications. If you regularly work with Claude APIs, agentic workflows, tool use, or Claude Code in a production context, you are the target candidate. It is not suited to those new to Claude or working at a tutorial level.
+      - heading "Can I retake the exam if I fail?" [level=3] [ref=f50e190]
+      - paragraph [ref=f50e191]:
+        - text: "Yes. Waiting periods increase with each failed attempt: 14 days after the first, 30 days after the second, and 90 days after the third. You may attempt the exam up to four times within a rolling 12-month period, and the exam fee applies to each attempt. For retake strategy, see our"
+        - link "CCA exam retake policy guide" [ref=f50e192] [cursor=pointer]:
+          - /url: /blog/cca-exam-retake-policy-cost-wait-time-strategy/
+        - text: .
+      - generic [ref=f50e193]:
+        - heading "Start Your CCA Preparation" [level=2] [ref=f50e194]
+        - paragraph [ref=f50e195]: Access lesson modules, practice questions, and full exam simulations, all built around the published exam guide.
+        - 'link "Unlock full access: $49" [ref=f50e196] [cursor=pointer]':
+          - /url: /?checkout=true
+        - paragraph [ref=f50e197]:
+          - text: 10-day money-back guarantee · or
+          - link "try 10 free questions" [ref=f50e198] [cursor=pointer]:
+            - /url: /?startTest=quick
+  - contentinfo [ref=f50e199]:
+    - generic [ref=f50e200]:
+      - generic [ref=f50e201]:
+        - link "Home" [ref=f50e202] [cursor=pointer]:
+          - /url: /
+        - text: ·
+        - link "Full Mock Exam" [ref=f50e203] [cursor=pointer]:
+          - /url: /cca-foundations-exam/
+        - text: ·
+        - link "Practice Tests" [ref=f50e204] [cursor=pointer]:
+          - /url: /?hub=practice-tests
+        - text: ·
+        - link "Question Bank" [ref=f50e205] [cursor=pointer]:
+          - /url: /cca-practice-questions/
+        - text: ·
+        - link "Developer (CCDV-F)" [ref=f50e206] [cursor=pointer]:
+          - /url: /ccdv-f-practice-questions/
+        - text: ·
+        - link "CCAR-F Exam Guide" [ref=f50e207] [cursor=pointer]:
+          - /url: /cca-exam-guide/
+        - text: ·
+        - link "Diagnostic" [ref=f50e208] [cursor=pointer]:
+          - /url: /diagnostic/
+        - text: ·
+        - link "Study Plan" [ref=f50e209] [cursor=pointer]:
+          - /url: /study-plan-generator/
+        - text: ·
+        - link "Blog" [ref=f50e210] [cursor=pointer]:
+          - /url: /blog/
+        - text: ·
+        - link "FAQ" [ref=f50e211] [cursor=pointer]:
+          - /url: /faq/
+        - text: ·
+        - link "Exam Info" [ref=f50e212] [cursor=pointer]:
+          - /url: /register/
+      - paragraph [ref=f50e213]: CCA Practice Platforms is an independent exam-preparation resource. We are not affiliated with, endorsed by, sponsored by, or authorized by Anthropic, and this is not the official Claude Certified Architect or Claude Certified Developer exam or certification. 'Claude', 'Claude Certified Architect', 'Claude Certified Developer' and 'CCA' are trademarks of Anthropic, PBC, used here only to identify the exams our materials help you prepare for.
+      - paragraph [ref=f50e214]:
+        - link "Privacy Policy" [ref=f50e215] [cursor=pointer]:
+          - /url: /privacy/
+        - text: ·
+        - link "Terms of Service" [ref=f50e216] [cursor=pointer]:
+          - /url: /terms/
+        - text: ·
+        - link "Refund Policy" [ref=f50e217] [cursor=pointer]:
+          - /url: /refund/
+      - paragraph [ref=f50e218]:
+        - text: "© 2026 CCA Practice Platforms · 361 Falls Rd #831, Grafton, WI 53024, USA · Questions?"
+        - link "support@claudecertifiedarchitects.com" [ref=f50e219] [cursor=pointer]:
+          - /url: mailto:support@claudecertifiedarchitects.com

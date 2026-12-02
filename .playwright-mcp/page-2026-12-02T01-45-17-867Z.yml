@@ -1,0 +1,378 @@
+- generic [ref=f56e2]:
+  - complementary [ref=f56e3]:
+    - generic [ref=f56e4]:
+      - generic [ref=f56e5]: CCA-F / CCAR-F
+      - heading "Study Studio" [level=1] [ref=f56e6]
+      - generic [ref=f56e7]: 28 days to Dec 30
+    - generic [ref=f56e8]:
+      - generic [ref=f56e9]:
+        - strong [ref=f56e10]: 0 / 30
+        - text: Days Done
+      - generic [ref=f56e11]:
+        - strong [ref=f56e12]: 0 / 20
+        - text: Easy Lessons
+      - generic [ref=f56e13]:
+        - strong [ref=f56e14]: 0 / 36
+        - text: Flashcards
+      - generic [ref=f56e15]:
+        - strong [ref=f56e16]: 0 / 172
+        - text: Qs Mastered
+    - navigation [ref=f56e17]:
+      - button "Today's Workspace D2" [ref=f56e18] [cursor=pointer]:
+        - generic [ref=f56e19]: Today's Workspace
+        - generic [ref=f56e20]: D2
+      - button "Easy Lessons 20" [ref=f56e21] [cursor=pointer]:
+        - generic [ref=f56e22]: Easy Lessons
+        - generic [ref=f56e23]: "20"
+      - button "Flashcards 36 due" [ref=f56e24] [cursor=pointer]:
+        - generic [ref=f56e25]: Flashcards
+        - generic [ref=f56e26]: 36 due
+      - button "Exam Trainer 172 Qs" [ref=f56e27] [cursor=pointer]:
+        - generic [ref=f56e28]: Exam Trainer
+        - generic [ref=f56e29]: 172 Qs
+      - button "Hands-On Labs 6" [ref=f56e30] [cursor=pointer]:
+        - generic [ref=f56e31]: Hands-On Labs
+        - generic [ref=f56e32]: "6"
+      - button "Cheat Sheet & Checklist 0/26" [ref=f56e33] [cursor=pointer]:
+        - generic [ref=f56e34]: Cheat Sheet & Checklist
+        - generic [ref=f56e35]: 0/26
+      - button "Analytics 📊" [ref=f56e36] [cursor=pointer]:
+        - generic [ref=f56e37]: Analytics
+        - generic [ref=f56e38]: 📊
+      - button "Library & Repos 52" [ref=f56e39] [cursor=pointer]:
+        - generic [ref=f56e40]: Library & Repos
+        - generic [ref=f56e41]: "52"
+    - generic [ref=f56e42]: 30-Day Roadmap (Click Any Day)
+    - generic [ref=f56e43]:
+      - generic [ref=f56e44]: Week 1 · Core & D1–D2
+      - button "D1 Dec 1 · Baseline, Partner Check & The Golden Rule" [ref=f56e45] [cursor=pointer]:
+        - generic [ref=f56e47]: D1
+        - generic [ref=f56e48]: Dec 1 · Baseline, Partner Check & The Golden Rule
+      - button "D2 Dec 2 · Stateless API, Canonical Loop & stop_reason" [ref=f56e49] [cursor=pointer]:
+        - generic [ref=f56e51]: D2
+        - generic [ref=f56e52]: Dec 2 · Stateless API, Canonical Loop & stop_reason
+      - button "D3 Dec 3 · Hub-and-Spoke Multi-Agent Orchestration" [ref=f56e53] [cursor=pointer]:
+        - generic [ref=f56e55]: D3
+        - generic [ref=f56e56]: Dec 3 · Hub-and-Spoke Multi-Agent Orchestration
+      - button "D4 Dec 4 · Programmatic Gates, Hooks & Refund Lab" [ref=f56e57] [cursor=pointer]:
+        - generic [ref=f56e59]: D4
+        - generic [ref=f56e60]: Dec 4 · Programmatic Gates, Hooks & Refund Lab
+      - button "D5 Dec 5 · Tool Descriptions, 4-5 Tool Limit & tool_choice" [ref=f56e61] [cursor=pointer]:
+        - generic [ref=f56e63]: D5
+        - generic [ref=f56e64]: Dec 5 · Tool Descriptions, 4-5 Tool Limit & tool_choice
+      - button "D6 Dec 6 · Error Taxonomy & MCP Tools/Resources/Prompts" [ref=f56e65] [cursor=pointer]:
+        - generic [ref=f56e67]: D6
+        - generic [ref=f56e68]: Dec 6 · Error Taxonomy & MCP Tools/Resources/Prompts
+      - button "D7 Dec 7 · Week 1 Consolidation & D1-D2 Mini-Drill" [ref=f56e69] [cursor=pointer]:
+        - generic [ref=f56e71]: D7
+        - generic [ref=f56e72]: Dec 7 · Week 1 Consolidation & D1-D2 Mini-Drill
+      - generic [ref=f56e73]: Week 2 · D3–D4
+      - button "D8 Dec 8 · CLAUDE.md Hierarchy, Imports & Session Commands" [ref=f56e74] [cursor=pointer]:
+        - generic [ref=f56e76]: D8
+        - generic [ref=f56e77]: Dec 8 · CLAUDE.md Hierarchy, Imports & Session Commands
+      - 'button "D9 Dec 9 · Path Rules, Skills (context: fork) & Plan Mode" [ref=f56e78] [cursor=pointer]':
+        - generic [ref=f56e80]: D9
+        - generic [ref=f56e81]: "Dec 9 · Path Rules, Skills (context: fork) & Plan Mode"
+      - button "D10 Dec 10 · Claude Code Hooks & Headless CI Mode" [ref=f56e82] [cursor=pointer]:
+        - generic [ref=f56e84]: D10
+        - generic [ref=f56e85]: Dec 10 · Claude Code Hooks & Headless CI Mode
+      - 'button "D11 Dec 11 · Claude Code Deep Lab: Rules, Hooks & CI Passes" [ref=f56e86] [cursor=pointer]':
+        - generic [ref=f56e88]: D11
+        - generic [ref=f56e89]: "Dec 11 · Claude Code Deep Lab: Rules, Hooks & CI Passes"
+      - button "D12 Dec 12 · Explicit Criteria, Few-Shot Limits & Chaining" [ref=f56e90] [cursor=pointer]:
+        - generic [ref=f56e92]: D12
+        - generic [ref=f56e93]: Dec 12 · Explicit Criteria, Few-Shot Limits & Chaining
+      - button "D13 Dec 13 · Schema Design, Validation-Retry & Batch API" [ref=f56e94] [cursor=pointer]:
+        - generic [ref=f56e96]: D13
+        - generic [ref=f56e97]: Dec 13 · Schema Design, Validation-Retry & Batch API
+      - button "D14 Dec 14 · Week 2 Consolidation & Extraction Retry Lab" [ref=f56e98] [cursor=pointer]:
+        - generic [ref=f56e100]: D14
+        - generic [ref=f56e101]: Dec 14 · Week 2 Consolidation & Extraction Retry Lab
+      - generic [ref=f56e102]: Week 3 · D5 & Scenarios
+      - button "D15 Dec 15 · Lost-in-the-Middle, Scratchpads & Degradation" [ref=f56e103] [cursor=pointer]:
+        - generic [ref=f56e105]: D15
+        - generic [ref=f56e106]: Dec 15 · Lost-in-the-Middle, Scratchpads & Degradation
+      - button "D16 Dec 16 · Escalation Rules, Crash Recovery & Provenance" [ref=f56e107] [cursor=pointer]:
+        - generic [ref=f56e109]: D16
+        - generic [ref=f56e110]: Dec 16 · Escalation Rules, Crash Recovery & Provenance
+      - button "D17 Dec 17 · Stratified Sampling & Quality Beyond Averages" [ref=f56e111] [cursor=pointer]:
+        - generic [ref=f56e113]: D17
+        - generic [ref=f56e114]: Dec 17 · Stratified Sampling & Quality Beyond Averages
+      - 'button "D18 Dec 18 · Scenario Deep Dive: Support, Code Gen & Research" [ref=f56e115] [cursor=pointer]':
+        - generic [ref=f56e117]: D18
+        - generic [ref=f56e118]: "Dec 18 · Scenario Deep Dive: Support, Code Gen & Research"
+      - 'button "D19 Dec 19 · Scenario Deep Dive: Dev Prod, CI/CD & Extraction" [ref=f56e119] [cursor=pointer]':
+        - generic [ref=f56e121]: D19
+        - generic [ref=f56e122]: "Dec 19 · Scenario Deep Dive: Dev Prod, CI/CD & Extraction"
+      - button "D20 Dec 20 · 12 Worked Questions & Distractor Elimination Drill" [ref=f56e123] [cursor=pointer]:
+        - generic [ref=f56e125]: D20
+        - generic [ref=f56e126]: Dec 20 · 12 Worked Questions & Distractor Elimination Drill
+      - button "D21 Dec 21 · Critical Distinctions & 26-Item Checklist Audit" [ref=f56e127] [cursor=pointer]:
+        - generic [ref=f56e129]: D21
+        - generic [ref=f56e130]: Dec 21 · Critical Distinctions & 26-Item Checklist Audit
+      - generic [ref=f56e131]: Week 4 · Mocks & Polish
+      - 'button "D22 Dec 22 · Timed Mock 1: Full 30-Question Simulation" [ref=f56e132] [cursor=pointer]':
+        - generic [ref=f56e134]: D22
+        - generic [ref=f56e135]: "Dec 22 · Timed Mock 1: Full 30-Question Simulation"
+      - button "D23 Dec 23 · Deep Mistake Dissection from Mock 1" [ref=f56e136] [cursor=pointer]:
+        - generic [ref=f56e138]: D23
+        - generic [ref=f56e139]: Dec 23 · Deep Mistake Dissection from Mock 1
+      - 'button "D24 Dec 24 · Targeted Remediation: Weakest Domain" [ref=f56e140] [cursor=pointer]':
+        - generic [ref=f56e142]: D24
+        - generic [ref=f56e143]: "Dec 24 · Targeted Remediation: Weakest Domain"
+      - 'button "D25 Dec 25 · Targeted Remediation: 2nd Weakest Domain" [ref=f56e144] [cursor=pointer]':
+        - generic [ref=f56e146]: D25
+        - generic [ref=f56e147]: "Dec 25 · Targeted Remediation: 2nd Weakest Domain"
+      - button "D26 Dec 26 · Full Stamina Calibration (60-Q Timed Practice)" [ref=f56e148] [cursor=pointer]:
+        - generic [ref=f56e150]: D26
+        - generic [ref=f56e151]: Dec 26 · Full Stamina Calibration (60-Q Timed Practice)
+      - button "D27 Dec 27 · Mock 2 Error Dissection & Multi-Select Mastery" [ref=f56e152] [cursor=pointer]:
+        - generic [ref=f56e154]: D27
+        - generic [ref=f56e155]: Dec 27 · Mock 2 Error Dissection & Multi-Select Mastery
+      - button "D28 Dec 28 · Rapid-Fire Cheat Sheet, Traps & 6 Scenarios" [ref=f56e156] [cursor=pointer]:
+        - generic [ref=f56e158]: D28
+        - generic [ref=f56e159]: Dec 28 · Rapid-Fire Cheat Sheet, Traps & 6 Scenarios
+      - button "D29 Dec 29 · Light Review, Pearson VUE Check & Rest" [ref=f56e160] [cursor=pointer]:
+        - generic [ref=f56e162]: D29
+        - generic [ref=f56e163]: Dec 29 · Light Review, Pearson VUE Check & Rest
+      - button "D30 Dec 30 · Pass CCA-F (CCAR-F) — 120 Minutes, 60 Questions" [ref=f56e164] [cursor=pointer]:
+        - generic [ref=f56e166]: D30
+        - generic [ref=f56e167]: Dec 30 · Pass CCA-F (CCAR-F) — 120 Minutes, 60 Questions
+    - generic [ref=f56e168]:
+      - generic [ref=f56e169]: Not connected
+      - generic [ref=f56e173]:
+        - button "Theme" [ref=f56e174] [cursor=pointer]
+        - button "🔗 Connect Gist" [ref=f56e175] [cursor=pointer]
+  - main [ref=f56e176]:
+    - generic [ref=f56e179]:
+      - generic [ref=f56e180]:
+        - generic [ref=f56e181]:
+          - generic [ref=f56e182]:
+            - generic [ref=f56e183]: Day 2 of 30 · Dec 2
+            - generic [ref=f56e184]: D1 (27%)
+          - heading "Stateless API, Canonical Loop & stop_reason" [level=1] [ref=f56e185]
+        - generic [ref=f56e186]:
+          - button "← Prev Day" [ref=f56e187] [cursor=pointer]
+          - button "Next Day →" [ref=f56e188] [cursor=pointer]
+      - generic [ref=f56e189]:
+        - generic [ref=f56e190]:
+          - generic [ref=f56e191]: 40:00
+          - button "Start Timer" [ref=f56e192] [cursor=pointer]
+          - button "Reset" [ref=f56e193] [cursor=pointer]
+        - generic [ref=f56e194]:
+          - button "40m Study" [ref=f56e195] [cursor=pointer]
+          - button "50m Lab" [ref=f56e196] [cursor=pointer]
+          - button "20m Drill" [ref=f56e197] [cursor=pointer]
+          - button "10m Recap" [ref=f56e198] [cursor=pointer]
+      - generic [ref=f56e199]:
+        - generic [ref=f56e200]:
+          - generic [ref=f56e201] [cursor=pointer]:
+            - checkbox "Step 1 · Understand the Concept" [ref=f56e202]
+            - generic [ref=f56e203]: Step 1 · Understand the Concept
+          - generic [ref=f56e204]: 40 min
+        - paragraph [ref=f56e205]: Start with Easy Lessons 3 & 4 (plain English!), then read Guide Chapter 1 (statelessness, stop_reason, 80%/100% token budgets) + Domain 1 Python SDK notes.
+        - group [ref=f56e206]:
+          - 'generic "Easy Lesson 3: Stateless API & The Agentic Loop (`stop_reason`) Read Inline" [ref=f56e207] [cursor=pointer]':
+            - generic [ref=f56e208]: "Easy Lesson 3: Stateless API & The Agentic Loop (`stop_reason`)"
+            - generic [ref=f56e209]: Read Inline
+          - generic [ref=f56e210]:
+            - paragraph [ref=f56e211]:
+              - strong [ref=f56e212]: "Plain-English Summary:"
+              - text: The Claude Messages API is
+              - strong [ref=f56e213]: stateless
+              - text: — meaning Claude has zero memory between API calls, so your code must send the full conversation history (
+              - code [ref=f56e214]: messages
+              - text: array) every single time. An
+              - strong [ref=f56e215]: agentic loop
+              - text: is simply a
+              - code [ref=f56e216]: while True
+              - text: loop in your code that keeps calling Claude until
+              - code [ref=f56e217]: response.stop_reason
+              - text: says
+              - code [ref=f56e218]: "\"end_turn\""
+              - text: . Checking
+              - code [ref=f56e219]: stop_reason
+              - text: is the official contract that tells your app whether Claude is done, wants to run a tool, got cut off, or refused.
+              - emphasis [ref=f56e220]: "Watch / Read:"
+              - link "Anthropic Messages API" [ref=f56e221] [cursor=pointer]:
+                - /url: https://platform.claude.com/docs/en/api/messages
+              - text: ·
+              - link "Building with Claude API Course" [ref=f56e222] [cursor=pointer]:
+                - /url: https://anthropic.skilljar.com/claude-with-the-anthropic-api
+            - heading [level=3] [ref=f56e223]:
+              - text: "1. The Core Difference: Guessing From Text vs. Branching on"
+              - code [ref=f56e224]: stop_reason
+            - list [ref=f56e225]:
+              - listitem [ref=f56e226]:
+                - strong [ref=f56e227]: "Weak / Common Way:"
+                - text: Reading
+                - code [ref=f56e228]: response.content[0].text
+                - text: blindly, checking if Claude's reply contains words like
+                - code [ref=f56e229]: "\"I'm done\""
+                - text: ", or using"
+                - code [ref=f56e230]: max_loops = 10
+                - text: as your main way to stop. Also crashing when a thinking block comes before text, or treating a cut-off response as complete.
+              - listitem [ref=f56e231]:
+                - strong [ref=f56e232]: "Strong / Right Way:"
+                - text: Always inspect
+                - code [ref=f56e233]: response.stop_reason
+                - text: "first:"
+              - listitem [ref=f56e234]:
+                - code [ref=f56e235]: "\"end_turn\""
+                - text: — Claude finished the job. Break out of the loop and find the
+                - code [ref=f56e236]: "\"text\""
+                - text: block.
+              - listitem [ref=f56e237]:
+                - code [ref=f56e238]: "\"tool_use\""
+                - text: — Claude wants you to run a tool. Execute it, append Claude's
+                - code [ref=f56e239]: assistant
+                - text: message AND your
+                - code [ref=f56e240]: user
+                - code [ref=f56e241]: tool_result
+                - text: message to
+                - code [ref=f56e242]: messages
+                - text: ", then loop again."
+              - listitem [ref=f56e243]:
+                - code [ref=f56e244]: "\"max_tokens\""
+                - text: — Claude's answer got chopped off at the output limit! Never parse it as complete; retry with a higher cap, stream, or split the task.
+              - listitem [ref=f56e245]:
+                - code [ref=f56e246]: "\"refusal\""
+                - text: — Claude declined the request. Handle it cleanly instead of reading
+                - code [ref=f56e247]: .content[0].text
+                - text: .
+              - listitem [ref=f56e248]:
+                - code [ref=f56e249]: "\"pause_turn\""
+                - text: — A server-side tool loop (like web search) paused; send the response back as-is to let Claude continue.
+              - listitem [ref=f56e250]:
+                - code [ref=f56e251]: "\"model_context_window_exceeded\""
+                - text: — The reply hit the full context window limit; compact/trim and handle explicitly.
+            - 'heading "2. Real-World Analogy: The Doctor with Zero Short-Term Memory" [level=3] [ref=f56e252]'
+            - paragraph [ref=f56e253]:
+              - text: Imagine visiting a brilliant doctor who forgets everything the moment you leave the room. Every time you walk back in (
+              - strong [ref=f56e254]: each API call
+              - text: ), you have to hand them the
+              - strong [ref=f56e255]: full folder
+              - text: of your symptoms and every lab result so far (
+              - code [ref=f56e256]: messages
+              - text: array). When they finish reading, they hand you a slip marked with a clear checkbox (
+              - code [ref=f56e257]: stop_reason
+              - text: "):"
+              - strong [ref=f56e258]: "\"Go get an X-ray\""
+              - text: (
+              - code [ref=f56e259]: tool_use
+              - text: ),
+              - strong [ref=f56e260]: "\"You're all done, go home\""
+              - text: (
+              - code [ref=f56e261]: end_turn
+              - text: ),
+              - strong [ref=f56e262]: "\"Page ran out of space mid-sentence\""
+              - text: (
+              - code [ref=f56e263]: max_tokens
+              - text: ), or
+              - strong [ref=f56e264]: "\"I can't do this procedure\""
+              - text: (
+              - code [ref=f56e265]: refusal
+              - text: ). You never guess what to do from their handwriting — you check the official box.
+            - heading "3. How This Looks in Practice" [level=3] [ref=f56e266]
+            - table [ref=f56e267]:
+              - rowgroup [ref=f56e268]:
+                - row [ref=f56e269]:
+                  - columnheader "What You Need" [ref=f56e270]
+                  - columnheader "Weak Answer (Exam Trap)" [ref=f56e271]
+                  - columnheader "Winning Answer (Exam Correct)" [ref=f56e272]
+              - rowgroup [ref=f56e273]:
+                - row [ref=f56e274]:
+                  - cell "Decide when the agent loop should stop" [ref=f56e275]
+                  - cell [ref=f56e276]:
+                    - text: Search Claude's reply text for
+                    - code [ref=f56e277]: "\"Task complete\""
+                    - text: or rely solely on
+                    - code [ref=f56e278]: max_loops = 10
+                  - cell [ref=f56e279]:
+                    - text: Break when
+                    - code [ref=f56e280]: response.stop_reason == "end_turn"
+                    - text: (keep max iterations only as a safety net)
+                - row [ref=f56e281]:
+                  - cell "Give Claude memory of tool results" [ref=f56e282]
+                  - cell "Expect Claude to remember the previous API call automatically" [ref=f56e283]
+                  - cell [ref=f56e284]:
+                    - text: Append both the
+                    - code [ref=f56e285]: assistant
+                    - code [ref=f56e286]: tool_use
+                    - text: block and the
+                    - code [ref=f56e287]: user
+                    - code [ref=f56e288]: tool_result
+                    - text: block to
+                    - code [ref=f56e289]: messages
+                - row [ref=f56e290]:
+                  - cell [ref=f56e291]:
+                    - text: Handle
+                    - code [ref=f56e292]: stop_reason == "max_tokens"
+                  - cell "Parse whatever partial JSON/text came back as the final answer" [ref=f56e293]
+                  - cell [ref=f56e294]:
+                    - text: "Treat it as truncated: never parse as complete; retry with higher"
+                    - code [ref=f56e295]: max_tokens
+                    - text: or split work
+                - row [ref=f56e296]:
+                  - cell [ref=f56e297]:
+                    - text: Read text safely from
+                    - code [ref=f56e298]: response.content
+                  - cell [ref=f56e299]:
+                    - text: Always grab
+                    - code [ref=f56e300]: response.content[0].text
+                  - cell [ref=f56e301]:
+                    - text: Check
+                    - code [ref=f56e302]: stop_reason
+                    - text: first, then find the block with
+                    - code [ref=f56e303]: type == "text"
+                    - text: (thinking blocks may come first)
+            - heading "The Exam Shortcut" [level=3] [ref=f56e304]
+            - paragraph [ref=f56e305]:
+              - strong [ref=f56e306]:
+                - code [ref=f56e307]: stop_reason
+                - text: is the law of the loop.
+              - text: Any option that parses natural-language text (
+              - code [ref=f56e308]: "\"if 'done' in text\""
+              - text: ) to end a loop, ignores
+              - code [ref=f56e309]: "\"max_tokens\""
+              - text: ", or relies on Claude \"remembering\" across stateless calls is an instant elimination."
+        - group [ref=f56e310]:
+          - 'generic "Easy Lesson 4: Token Budgets (80% Soft Warning vs. 100% Hard Stop) Read Inline" [ref=f56e311] [cursor=pointer]':
+            - generic [ref=f56e312]: "Easy Lesson 4: Token Budgets (80% Soft Warning vs. 100% Hard Stop)"
+            - generic [ref=f56e313]: Read Inline
+        - generic [ref=f56e314]:
+          - button "Read Chapter 1 (API & Loop)" [ref=f56e315] [cursor=pointer]
+          - button "Read Domain 1 Python SDK" [ref=f56e316] [cursor=pointer]
+          - 'link "Anthropic: Building with Claude API ↗" [ref=f56e317] [cursor=pointer]':
+            - /url: https://anthropic.skilljar.com/claude-with-the-anthropic-api
+      - generic [ref=f56e318]:
+        - generic [ref=f56e319]:
+          - generic [ref=f56e320] [cursor=pointer]:
+            - checkbox "Step 2 · Build & Break Hands-On" [ref=f56e321]
+            - generic [ref=f56e322]: Step 2 · Build & Break Hands-On
+          - generic [ref=f56e323]: 50 min
+        - paragraph [ref=f56e324]: Read and trace agentic_loop.py to see how messages[], stop_reason, and token usage control termination.
+        - generic [ref=f56e325]:
+          - generic [ref=f56e326]:
+            - text: "Lab F: Raw Python Agentic Loop —"
+            - code [ref=f56e327]: repos/claude-architect-foundations-study-guide/src/agentic_loop.py
+          - generic [ref=f56e328]:
+            - button "Copy" [ref=f56e329] [cursor=pointer]
+            - code [ref=f56e331]: "python3 -m py_compile repos/claude-architect-foundations-study-guide/src/agentic_loop.py # Click 'View agentic_loop.py' above to read it directly"
+        - button "View agentic_loop.py" [ref=f56e333] [cursor=pointer]
+      - generic [ref=f56e334]:
+        - generic [ref=f56e335]:
+          - generic [ref=f56e336] [cursor=pointer]:
+            - checkbox "Step 3 · Flashcards & Active Recall Drill" [ref=f56e337]
+            - generic [ref=f56e338]: Step 3 · Flashcards & Active Recall Drill
+          - generic [ref=f56e339]: 20 min
+        - paragraph [ref=f56e340]: Work through Q1 in Worked Questions, then run a focused 5-Q Domain 1 Drill (Set 1).
+        - generic [ref=f56e341]:
+          - button "Flip Day 2 Flashcards (12)" [ref=f56e342] [cursor=pointer]
+          - 'button "Start Day 2 Drill: D1 Set 1 (5 Qs) →" [ref=f56e343] [cursor=pointer]'
+      - generic [ref=f56e344]:
+        - generic [ref=f56e345]:
+          - generic [ref=f56e346] [cursor=pointer]: Step 4 · Lock It In (Mistake Log & Recap)
+          - generic [ref=f56e348]: 10 min
+        - textbox "Why is parsing prose ('I am done') or using max_iterations as primary stop an anti-pattern?" [ref=f56e349]
+        - button "Complete Day 2 & Move to Day 3 →" [ref=f56e351] [cursor=pointer]

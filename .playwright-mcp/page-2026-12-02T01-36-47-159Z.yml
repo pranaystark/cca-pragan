@@ -1,0 +1,97 @@
+- generic [active] [ref=f49e1]:
+  - note "Independence notice" [ref=f49e2]:
+    - text: Independent exam prep · Not affiliated with or endorsed by Anthropic · Not an official Anthropic exam or certification
+    - button "Dismiss notice" [ref=f49e3] [cursor=pointer]: ✕
+  - navigation [ref=f49e4]:
+    - generic [ref=f49e5]:
+      - link "CCA Practice Platforms" [ref=f49e6] [cursor=pointer]:
+        - /url: /
+      - link "Practice Tests" [ref=f49e7] [cursor=pointer]:
+        - /url: /?hub=practice-tests
+      - button "Architect" [ref=f49e9] [cursor=pointer]
+      - button "Developer" [ref=f49e13] [cursor=pointer]
+      - button "Resources" [ref=f49e17] [cursor=pointer]
+      - generic [ref=f49e21]:
+        - link "Log In" [ref=f49e22] [cursor=pointer]:
+          - /url: /?login=true
+        - link "Sign Up Free" [ref=f49e23] [cursor=pointer]:
+          - /url: /?signup=true
+  - main [ref=f49e24]:
+    - generic [ref=f49e25]:
+      - generic [ref=f49e26]:
+        - generic [ref=f49e27]: Free · No account needed
+        - heading "CCAR-F (CCA-F) Readiness Diagnostic" [level=1] [ref=f49e28]
+        - generic [ref=f49e29]: Independent exam-preparation resource — not affiliated with or endorsed by Anthropic — not the official CCA exam or certification.
+        - paragraph [ref=f49e30]: Answer 10 scenario-based questions across all 5 Claude Certified Architect – Foundations (CCAR-F, also written CCA-F) exam domains and see exactly where you stand before the real test.
+        - generic [ref=f49e31]:
+          - generic [ref=f49e32]: ~5 minutes
+          - generic [ref=f49e36]: 10 questions
+          - generic [ref=f49e40]: 5 domains covered
+        - button "Start Diagnostic →" [ref=f49e44] [cursor=pointer]
+        - paragraph [ref=f49e45]: Ten questions in the same format as the full 500-item bank.
+      - generic "Exam domains covered" [ref=f49e46]:
+        - generic [ref=f49e47]:
+          - generic [ref=f49e48]: Agentic Architecture & Orchestration
+          - generic [ref=f49e49]: 27% of exam
+        - generic [ref=f49e50]:
+          - generic [ref=f49e51]: Claude Code Configuration & Workflows
+          - generic [ref=f49e52]: 20% of exam
+        - generic [ref=f49e53]:
+          - generic [ref=f49e54]: Prompt Engineering & Structured Output
+          - generic [ref=f49e55]: 20% of exam
+        - generic [ref=f49e56]:
+          - generic [ref=f49e57]: Tool Design & MCP Integration
+          - generic [ref=f49e58]: 18% of exam
+        - generic [ref=f49e59]:
+          - generic [ref=f49e60]: Context Management & Reliability
+          - generic [ref=f49e61]: 15% of exam
+    - text: 720 ✓ ✓ ✓ ✓ ✓
+  - contentinfo [ref=f49e62]:
+    - generic [ref=f49e63]:
+      - generic [ref=f49e64]:
+        - link "Home" [ref=f49e65] [cursor=pointer]:
+          - /url: /
+        - text: ·
+        - link "Full Mock Exam" [ref=f49e66] [cursor=pointer]:
+          - /url: /cca-foundations-exam/
+        - text: ·
+        - link "Practice Tests" [ref=f49e67] [cursor=pointer]:
+          - /url: /?hub=practice-tests
+        - text: ·
+        - link "Question Bank" [ref=f49e68] [cursor=pointer]:
+          - /url: /cca-practice-questions/
+        - text: ·
+        - link "Developer (CCDV-F)" [ref=f49e69] [cursor=pointer]:
+          - /url: /ccdv-f-practice-questions/
+        - text: ·
+        - link "CCAR-F Exam Guide" [ref=f49e70] [cursor=pointer]:
+          - /url: /cca-exam-guide/
+        - text: ·
+        - link "Diagnostic" [ref=f49e71] [cursor=pointer]:
+          - /url: /diagnostic/
+        - text: ·
+        - link "Study Plan" [ref=f49e72] [cursor=pointer]:
+          - /url: /study-plan-generator/
+        - text: ·
+        - link "Blog" [ref=f49e73] [cursor=pointer]:
+          - /url: /blog/
+        - text: ·
+        - link "FAQ" [ref=f49e74] [cursor=pointer]:
+          - /url: /faq/
+        - text: ·
+        - link "Exam Info" [ref=f49e75] [cursor=pointer]:
+          - /url: /register/
+      - paragraph [ref=f49e76]: CCA Practice Platforms is an independent exam-preparation resource. We are not affiliated with, endorsed by, sponsored by, or authorized by Anthropic, and this is not the official Claude Certified Architect or Claude Certified Developer exam or certification. 'Claude', 'Claude Certified Architect', 'Claude Certified Developer' and 'CCA' are trademarks of Anthropic, PBC, used here only to identify the exams our materials help you prepare for.
+      - paragraph [ref=f49e77]:
+        - link "Privacy Policy" [ref=f49e78] [cursor=pointer]:
+          - /url: /privacy/
+        - text: ·
+        - link "Terms of Service" [ref=f49e79] [cursor=pointer]:
+          - /url: /terms/
+        - text: ·
+        - link "Refund Policy" [ref=f49e80] [cursor=pointer]:
+          - /url: /refund/
+      - paragraph [ref=f49e81]:
+        - text: "© 2026 CCA Practice Platforms · 361 Falls Rd #831, Grafton, WI 53024, USA · Questions?"
+        - link "support@claudecertifiedarchitects.com" [ref=f49e82] [cursor=pointer]:
+          - /url: mailto:support@claudecertifiedarchitects.com

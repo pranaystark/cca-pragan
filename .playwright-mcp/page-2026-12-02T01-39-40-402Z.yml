@@ -1,0 +1,170 @@
+- generic [active] [ref=f54e1]:
+  - note "Independence notice" [ref=f54e2]:
+    - text: Independent exam prep · Not affiliated with or endorsed by Anthropic · Not an official Anthropic exam or certification
+    - button "Dismiss notice" [ref=f54e3] [cursor=pointer]: ✕
+  - navigation [ref=f54e4]:
+    - generic [ref=f54e5]:
+      - link "CCA Practice Platforms" [ref=f54e6] [cursor=pointer]:
+        - /url: /
+      - link "Practice Tests" [ref=f54e7] [cursor=pointer]:
+        - /url: /?hub=practice-tests
+      - button "Architect" [ref=f54e9] [cursor=pointer]
+      - button "Developer" [ref=f54e13] [cursor=pointer]
+      - button "Resources" [ref=f54e17] [cursor=pointer]
+      - generic [ref=f54e21]:
+        - link "Log In" [ref=f54e22] [cursor=pointer]:
+          - /url: /?login=true
+        - link "Sign Up Free" [ref=f54e23] [cursor=pointer]:
+          - /url: /?signup=true
+  - navigation "Breadcrumb" [ref=f54e24]:
+    - list [ref=f54e25]:
+      - listitem [ref=f54e26]:
+        - link "Home" [ref=f54e27] [cursor=pointer]:
+          - /url: /
+      - listitem [ref=f54e28]:
+        - text: ›
+        - generic [ref=f54e29]: CCA Practice Questions
+  - generic [ref=f54e31]:
+    - heading "CCAR-F (CCA-F) Practice Questions" [level=1] [ref=f54e32]
+    - paragraph [ref=f54e33]: 500 practice questions with a written explanation for every answer, a timed 60-question mock exam, and scoring weighted the way the official exam guide weights the five domains. One-time $49.
+    - 'link "Unlock all 500 questions: $49" [ref=f54e34] [cursor=pointer]':
+      - /url: /?checkout=true
+    - paragraph [ref=f54e35]:
+      - text: 10-day money-back guarantee · or
+      - link "try 10 free questions" [ref=f54e36] [cursor=pointer]:
+        - /url: /?startTest=quick
+  - article [ref=f54e37]:
+    - generic [ref=f54e38]:
+      - heading "500 Scenario-Based CCAR-F (CCA-F) Questions" [level=2] [ref=f54e39]
+      - paragraph [ref=f54e40]: Every question in our bank is designed as a real-world scenario — not simple recall. You will face architecture decisions, debugging challenges, and system design tradeoffs that mirror what the CCA Foundations certification tests.
+      - paragraph [ref=f54e41]: Each question includes a detailed explanation of the correct answer, and many also walk through why the other options fall short, helping you build deep understanding rather than surface-level memorization.
+      - heading "Practice Questions by Exam Domain" [level=2] [ref=f54e42]
+      - paragraph [ref=f54e43]: "Our question bank covers all five CCA exam domains with the same weighting used in the real certification:"
+      - generic [ref=f54e44]:
+        - generic [ref=f54e45]:
+          - heading "Agentic Architecture" [level=3] [ref=f54e46]
+          - paragraph [ref=f54e47]: Agent loops, orchestration patterns, multi-agent design, reliability strategies
+          - generic [ref=f54e48]: 109 questions · 27% weight
+        - generic [ref=f54e49]:
+          - heading "Claude Code Config" [level=3] [ref=f54e50]
+          - paragraph [ref=f54e51]: CLAUDE.md, project setup, permissions, slash commands, MCP integration
+          - generic [ref=f54e52]: 80 questions · 20% weight
+        - generic [ref=f54e53]:
+          - heading "Prompt Engineering" [level=3] [ref=f54e54]
+          - paragraph [ref=f54e55]: System prompts, chain-of-thought, few-shot
+          - generic [ref=f54e56]: 79 questions · 20% weight
+        - generic [ref=f54e57]:
+          - heading "Tool Design & MCP" [level=3] [ref=f54e58]
+          - paragraph [ref=f54e59]: MCP servers, tool schemas, transport layers, resource management
+          - generic [ref=f54e60]: 72 questions · 18% weight
+        - generic [ref=f54e61]:
+          - heading "Context Management" [level=3] [ref=f54e62]
+          - paragraph [ref=f54e63]: Token budgets, caching strategies, multi-turn design
+          - generic [ref=f54e64]: 60 questions · 15% weight
+      - paragraph [ref=f54e65]:
+        - text: Want the reasoning behind these questions, not just the count? Read our deep dives on
+        - link "Claude Code Configuration & Workflows" [ref=f54e66] [cursor=pointer]:
+          - /url: /blog/claude-code-config-workflows-cca-domain-2/
+        - text: and
+        - link "Tool Design & MCP Integration" [ref=f54e67] [cursor=pointer]:
+          - /url: /blog/tool-design-mcp-cca-domain-4/
+        - text: ", two of the five domains covered above."
+      - 'heading "Sample Questions: How They Work" [level=2] [ref=f54e68]'
+      - paragraph [ref=f54e69]: "When an enrolled user starts a practice session, questions are drawn from the full 500-question bank using a Fisher-Yates shuffle, so every session presents a different order. Without an account, Quick Sprint and the first five questions of a Focused Session draw from a fixed 55-question sample of the bank. You can choose from five practice modes:"
+      - list [ref=f54e70]:
+        - listitem [ref=f54e71]:
+          - strong [ref=f54e72]: Quick Sprint
+          - text: — 10 random questions in 20 minutes; free without an account, drawn from the 55-question sample
+        - listitem [ref=f54e73]:
+          - strong [ref=f54e74]: Focused Session
+          - text: — 20 random questions in 40 minutes; the first five need no account and come from the 55-question sample
+        - listitem [ref=f54e75]:
+          - strong [ref=f54e76]: Deep Practice
+          - text: — 30 questions from the full 500-question bank across all domains, in 60 minutes
+        - listitem [ref=f54e77]:
+          - strong [ref=f54e78]: Domain Drill
+          - text: — 20 questions from a single exam domain in 40 minutes; 109 questions in Agentic Architecture, 80 in Claude Code Configuration, 79 in Prompt Engineering, 72 in Tool Design & MCP, 60 in Context Management
+        - listitem [ref=f54e79]:
+          - strong [ref=f54e80]: Full Exam
+          - text: "— 60 questions from the full 500-question bank in 120 minutes, drawn at the published exam guide's domain weighting: 16 Agentic, 12 Claude Code, 12 Prompt Engineering, 11 Tool Design, 9 Context Management"
+      - heading "What Makes These CCAR-F (CCA-F) Questions Exam-Realistic" [level=2] [ref=f54e81]
+      - generic [ref=f54e82]:
+        - heading "Scenario-Based Design" [level=3] [ref=f54e83]
+        - paragraph [ref=f54e84]: Every question places you in a realistic situation — you are the architect making a decision, not someone recalling a definition. This approach aligned with the exam format and builds transferable skills.
+      - generic [ref=f54e85]:
+        - heading "Detailed Explanations" [level=3] [ref=f54e86]
+        - paragraph [ref=f54e87]: Every question includes a written explanation of the correct answer, and many also walk through why the other options fall short.
+      - generic [ref=f54e88]:
+        - heading "Domain-Weighted Scoring" [level=3] [ref=f54e89]
+        - paragraph [ref=f54e90]: Your results are scored with the same domain weights as the published CCA exam guide, so you see exactly where you stand in each area and where to focus additional study.
+      - generic [ref=f54e91]:
+        - heading "Multiple-Choice and Multiple-Response" [level=3] [ref=f54e92]
+        - paragraph [ref=f54e93]: Multiple-choice and multiple-response questions, matching the mixed format described in the official exam guide. Multiple-response items tell you upfront how many responses to select.
+      - paragraph [ref=f54e94]:
+        - text: Want the full experience? Try a complete
+        - link "CCA Foundations exam simulation" [ref=f54e95] [cursor=pointer]:
+          - /url: /cca-foundations-exam/
+        - text: .
+      - paragraph [ref=f54e96]:
+        - text: For a comprehensive overview of what the exam covers, read our
+        - link "CCA exam guide" [ref=f54e97] [cursor=pointer]:
+          - /url: /cca-exam-guide/
+        - text: .
+      - generic [ref=f54e98]:
+        - heading "Start Practicing Today" [level=2] [ref=f54e99]
+        - paragraph [ref=f54e100]: Jump into 500 scenario-based questions and see where you stand across all five CCA domains.
+        - 'link "Unlock all 500 questions: $49" [ref=f54e101] [cursor=pointer]':
+          - /url: /?checkout=true
+        - paragraph [ref=f54e102]:
+          - text: 10-day money-back guarantee · or
+          - link "try 10 free questions" [ref=f54e103] [cursor=pointer]:
+            - /url: /?startTest=quick
+  - contentinfo [ref=f54e104]:
+    - generic [ref=f54e105]:
+      - generic [ref=f54e106]:
+        - link "Home" [ref=f54e107] [cursor=pointer]:
+          - /url: /
+        - text: ·
+        - link "Full Mock Exam" [ref=f54e108] [cursor=pointer]:
+          - /url: /cca-foundations-exam/
+        - text: ·
+        - link "Practice Tests" [ref=f54e109] [cursor=pointer]:
+          - /url: /?hub=practice-tests
+        - text: ·
+        - link "Question Bank" [ref=f54e110] [cursor=pointer]:
+          - /url: /cca-practice-questions/
+        - text: ·
+        - link "Developer (CCDV-F)" [ref=f54e111] [cursor=pointer]:
+          - /url: /ccdv-f-practice-questions/
+        - text: ·
+        - link "CCAR-F Exam Guide" [ref=f54e112] [cursor=pointer]:
+          - /url: /cca-exam-guide/
+        - text: ·
+        - link "Diagnostic" [ref=f54e113] [cursor=pointer]:
+          - /url: /diagnostic/
+        - text: ·
+        - link "Study Plan" [ref=f54e114] [cursor=pointer]:
+          - /url: /study-plan-generator/
+        - text: ·
+        - link "Blog" [ref=f54e115] [cursor=pointer]:
+          - /url: /blog/
+        - text: ·
+        - link "FAQ" [ref=f54e116] [cursor=pointer]:
+          - /url: /faq/
+        - text: ·
+        - link "Exam Info" [ref=f54e117] [cursor=pointer]:
+          - /url: /register/
+      - paragraph [ref=f54e118]: CCA Practice Platforms is an independent exam-preparation resource. We are not affiliated with, endorsed by, sponsored by, or authorized by Anthropic, and this is not the official Claude Certified Architect or Claude Certified Developer exam or certification. 'Claude', 'Claude Certified Architect', 'Claude Certified Developer' and 'CCA' are trademarks of Anthropic, PBC, used here only to identify the exams our materials help you prepare for.
+      - paragraph [ref=f54e119]:
+        - link "Privacy Policy" [ref=f54e120] [cursor=pointer]:
+          - /url: /privacy/
+        - text: ·
+        - link "Terms of Service" [ref=f54e121] [cursor=pointer]:
+          - /url: /terms/
+        - text: ·
+        - link "Refund Policy" [ref=f54e122] [cursor=pointer]:
+          - /url: /refund/
+      - paragraph [ref=f54e123]:
+        - text: "© 2026 CCA Practice Platforms · 361 Falls Rd #831, Grafton, WI 53024, USA · Questions?"
+        - link "support@claudecertifiedarchitects.com" [ref=f54e124] [cursor=pointer]:
+          - /url: mailto:support@claudecertifiedarchitects.com
