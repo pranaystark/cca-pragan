@@ -458,7 +458,7 @@ Suppose you're coding a complex feature (main conversation) and need a map of th
 |---|---|---|
 | Guarantee no developer ever runs `curl` against production | Put `"Never curl prod"` in `CLAUDE.md`, OR use a `PostToolUse` Slack alert | A `deny` permission rule in the committed `.claude/settings.json`, or a **`PreToolUse`** hook on `Bash` returning **exit 2 / deny** |
 | Guarantee tests pass before every `git commit` | Look for a `PreCommit` hook event in Claude Code | **`PreToolUse`** hook matching **`Bash`** with `"if": "Bash(git commit*)"` |
-| Auto-format TypeScript files right after Claude edits them | Remind Claude `"Always run prettier"` in chat | **`PostToolUse`** hook matching **`Edit|Write`** running prettier/eslint |
+| Auto-format TypeScript files right after Claude edits them | Remind Claude `"Always run prettier"` in chat | **`PostToolUse`** hook matching **`Edit\|Write`** running prettier/eslint |
 | Ensure hooks apply to every engineer on the repo | Put hooks in `~/.claude/settings.json` | Put hooks in **committed project `.claude/settings.json`** |
 
 ### The Exam Shortcut

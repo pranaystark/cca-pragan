@@ -233,7 +233,7 @@ module.exports = [
       b: "This covers one package, and all of its `.tsx` files, not just the stories.",
       c: "`**` reaches any depth, and the ending picks out the story files.",
       d: "This goes exactly one folder deep, so it misses `forms/date/`." },
-    hint: "** = any depth. * = one folder." },
+    hint: "`**` = any depth. `*` = one folder." },
 
   // Deep Lesson 4: case facts
   { id: "deep_fact1", domain: "d5", lesson: "deep_04",
