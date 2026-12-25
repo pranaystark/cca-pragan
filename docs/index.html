@@ -241,10 +241,9 @@
       font-weight: 700;
       margin: 8px 6px 6px;
     }
+    /* Full height always: the whole sidebar scrolls, so the days never get squeezed out of view. */
     .timeline-list {
-      flex: 1;
-      overflow-y: auto;
-      padding-right: 2px;
+      flex: none;
       margin-bottom: 12px;
     }
     .day-pill {
@@ -277,6 +276,19 @@
       flex-shrink: 0;
     }
     .day-pill.done .dot { background: var(--green); }
+    /* Shorter screens, like a laptop: tighten the menu so the days show without scrolling. */
+    @media (max-height: 1000px) {
+      .sidebar { padding: 10px 14px; }
+      .brand-box { padding: 0 6px 8px; margin-bottom: 8px; }
+      .brand-box .brand-eyebrow { display: none; }
+      .mini-stats { gap: 4px; margin-bottom: 8px; }
+      .mini-stat { padding: 2px 7px; font-size: 0.69rem; white-space: nowrap; overflow: hidden; }
+      .mini-stat strong { display: inline; font-size: 0.74rem; margin-right: 4px; }
+      .nav-list { gap: 1px; margin-bottom: 8px; }
+      .nav-item { padding: 4px 10px; }
+      .timeline-head { margin: 4px 6px 2px; }
+      .day-pill { padding: 3px 8px; }
+    }
     .day-pill-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
 
     .sidebar-foot {
