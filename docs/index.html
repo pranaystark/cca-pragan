@@ -448,8 +448,10 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     .table-wrap { overflow-x: auto; }
     .btn code { background: transparent; color: inherit; padding: 0; border: 0; }
-    .code-tag { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin: 14px 0 -4px; }
+    .code-tag { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin: 18px 0 -2px; padding-right: 76px; }
     .code-out pre { background: var(--bg-soft); color: var(--text); }
+    .code-tag + .code-wrap .copy-btn { top: -29px; right: 0; background: var(--bg-elev); color: var(--text); border-color: var(--border); }
+    .code-tag + .code-wrap .copy-btn:hover { background: var(--accent); color: #fff; }
     .lab-facts { font-size: 0.86rem; color: var(--text-muted); }
     details.try-it { border: 1px solid var(--accent); border-radius: 10px; margin: 18px 0 4px; padding: 0 16px; background: var(--bg-elev); }
     details.try-it > summary { cursor: pointer; padding: 11px 0; font-weight: 700; }

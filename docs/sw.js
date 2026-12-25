@@ -1,4 +1,4 @@
-const CACHE = "ccaf-v4";
+const CACHE = "ccaf-v5";
 const ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", e => {
