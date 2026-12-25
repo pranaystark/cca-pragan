@@ -14,6 +14,7 @@ async function run([W,H]){
   const w=f.contentWindow,d=w.document,ev=s=>w.eval(s),size=W+'x'+H;w.confirm=()=>true;
   const name=e=>e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(typeof e.className==='string'&&e.className?'.'+e.className.split(' ')[0]:'')+' "'+e.textContent.trim().slice(0,30)+'"';
   const scrolls=e=>{for(let x=e.parentElement;x&&x!==d.body;x=x.parentElement){const o=w.getComputedStyle(x).overflowX;if(o==='auto'||o==='scroll')return true}return false};
+  if(location.search==='?broken'){const c=d.createElement('style');c.textContent='table{display:table!important}td code{white-space:nowrap}.timeline-list{height:18px;overflow:hidden}.flag-btn{pointer-events:none}.modal-head{margin-top:-90px}';d.head.append(c)}
   const vw=d.documentElement.clientWidth;
   function look(root,where,cover){looked++;
     if(d.documentElement.scrollWidth>vw+1)problem(size,where,'page slides sideways');
@@ -22,7 +23,7 @@ async function run([W,H]){
       if(/^(BUTTON|SUMMARY|SELECT)$/.test(e.tagName)&&e.scrollWidth>e.clientWidth+2&&w.getComputedStyle(e).overflowX!=='visible')problem(size,where,'text clipped: '+name(e));
       if(e.tagName==='BUTTON'&&e.scrollWidth>e.clientWidth+2&&e.tagName!=='SELECT')problem(size,where,'text spills: '+name(e))});
     if(cover)root.querySelectorAll('button,a,summary,input,select,textarea').forEach(e=>{if(!e.getClientRects().length||e.disabled)return;e.scrollIntoView({block:'center'});const r=e.getClientRects()[0];const x=r.left+r.width/2,y=r.top+r.height/2;const t=d.elementFromPoint(x,y);
-      if(!t||!(e===t||e.contains(t)||t.contains(e)||(t.closest&&t.closest('label')&&t.closest('label').contains(e))))problem(size,where,'covered: '+name(e)+' by '+(t?name(t).replace(/ ".*/,''):'nothing there'))});}
+      if(!t||!(e===t||e.contains(t)||t.contains(e)||(t.closest&&t.closest('label')&&t.closest('label').contains(e))))problem(size,where,'covered: '+name(e)+' by '+(t?name(t).replace(/ ".*/,''):'nothing there '+[x,y].map(Math.round)+' scroll '+Math.round(d.getElementById('sidebar').scrollTop)))});}
   if(W<921){ev('document.getElementById("mobileMenuBtn").click()');await wait(400)}
   look(d.getElementById('sidebar'),'menu',true);if(W<921){ev('closeDrawer()');await wait(300)}
   for(let i=1;i<=11;i++){ev(`state.selectedDay=${i};switchTab("tab-days");document.querySelectorAll("#tab-days details").forEach(x=>x.open=true)`);look(d.getElementById('tab-days'),'day '+i,true)}
