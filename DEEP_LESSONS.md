@@ -523,7 +523,7 @@ A session is the saved conversation: every message, file read and result.
 | Most of what it read is out of date | **Start fresh with a short written summary** | Old results in the context would mislead it |
 | Try two ideas from the same starting point | **Fork** it: `fork_session` | Each copy has the history, and neither sees the other |
 
-Claude doesn't notice that a file changed since it read it. It trusts the copy in its context. You have to tell it.
+Don't count on Claude to notice that a file changed since it read it. It may trust the copy in its context, so tell it.
 
 A fork copies the conversation, not the files. If both forks edit code, give each its own git worktree.
 

@@ -1,0 +1,1 @@
+CREATE TABLE searches (id INTEGER PRIMARY KEY, words TEXT);

@@ -1,11 +1,11 @@
-// Puts DEEP_LESSONS.md and deep_questions.js on the live site (docs/index.html).
+// Puts DEEP_LESSONS.md, HANDS_ON_LABS.md and their questions on the live site (docs/index.html).
 // Run from the repo root:  node study-hub/build_deep.js
 // Safe to run again after an edit: it replaces what it added before.
 const fs = require("fs");
 const path = require("path");
 const root = path.join(__dirname, "..");
 const sitePath = path.join(root, "docs", "index.html");
-const questions = require("./deep_questions.js");
+const questions = [...require("./deep_questions.js"), ...require("./lab_questions.js")];
 
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 function inline(s) {
@@ -17,7 +17,15 @@ function inline(s) {
   return s.replace(/\u0000(\d+)\u0000/g, (_, i) => code[i]);
 }
 
-// A small Markdown reader for just what DEEP_LESSONS.md uses.
+// The word after ``` in HANDS_ON_LABS.md says what a box is for.
+const boxes = {
+  sh: ["Paste this into the Terminal", true],
+  optional: ["Optional. Paste this into the Terminal", true],
+  out: ["You should see", false],
+  like: ["You should see something like this. Claude's words will differ", false]
+};
+
+// A small Markdown reader for just what DEEP_LESSONS.md and HANDS_ON_LABS.md use.
 function toHtml(md) {
   const lines = md.split("\n");
   const out = [];
@@ -28,9 +36,14 @@ function toHtml(md) {
     if (!l.trim() || l === "---") { i++; continue; }
     if (l.startsWith("### ")) { out.push(`<h3>${inline(l.slice(4))}</h3>`); i++; continue; }
     if (l.startsWith("```")) {
-      const body = [];
+      const body = [], box = boxes[l.slice(3)];
       for (i++; !lines[i].startsWith("```"); i++) body.push(lines[i]);
       i++;
+      if (box) {
+        out.push(`<div class="code-tag">${box[0]}</div><div class="code-wrap${box[1] ? "" : " code-out"}">` +
+          (box[1] ? `<button type="button" class="copy-btn" data-copycode>Copy</button>` : "") + `<pre><code>${esc(body.join("\n"))}</code></pre></div>`);
+        continue;
+      }
       out.push(`<div class="code-wrap"><pre><code>${esc(body.join("\n"))}</code></pre></div>`);
       continue;
     }
@@ -67,14 +80,32 @@ function toHtml(md) {
 
 const badges = { d1: "D1 · 27%", d2: "D2 · 18%", d3: "D3 · 20%", d4: "D4 · 20%", d5: "D5 · 15%" };
 const md = fs.readFileSync(path.join(root, "DEEP_LESSONS.md"), "utf8");
-const lessons = md.split(/^## Deep Lesson /m).slice(1).map(block => {
-  const [, num, title] = block.match(/^(\d+): (.+)/);
+const readMeta = block => {
   const meta = {};
   block.match(/<!-- (.+?) -->/)[1].split(" | ").forEach(p => { const k = p.indexOf(":"); meta[p.slice(0, k)] = p.slice(k + 1).trim(); });
-  const ids = questions.filter(q => q.lesson === meta.id).map(q => q.id);
+  return meta;
+};
+
+const labMd = fs.readFileSync(path.join(root, "HANDS_ON_LABS.md"), "utf8");
+const labs = labMd.split(/^## Lab /m).slice(1).map(block => {
+  const [, num, title] = block.match(/^(\d+): (.+)/);
+  const meta = readMeta(block);
+  const ids = questions.filter(q => q.lab === meta.id).map(q => q.id);
+  const html = (meta.deep ? `<p class="lab-facts"><strong>Time:</strong> ${meta.minutes} minutes · <strong>You need:</strong> ${esc(meta.needs)} · <strong>Cost:</strong> ${esc(meta.cost)}</p>\n` : "") +
+    toHtml(block.slice(block.indexOf("-->") + 3)) +
+    (ids.length ? `\n<h3>Check</h3>\n<p>Exam-style questions about what you just saw.</p>\n<p class="practise"><button type="button" class="btn btn-primary" data-practise="${meta.id}">Check yourself: ${ids.length} questions &rarr;</button></p>` : "");
+  return { id: meta.id, num: Number(num), title: title.trim(), domain: meta.domain, badge: badges[meta.domain], minutes: Number(meta.minutes), needs: meta.needs, cost: meta.cost, deep: meta.deep, html, questions: ids };
+});
+
+const lessons = md.split(/^## Deep Lesson /m).slice(1).map(block => {
+  const [, num, title] = block.match(/^(\d+): (.+)/);
+  const meta = readMeta(block);
+  const ids = questions.filter(q => q.lesson === meta.id && !q.lab).map(q => q.id);
+  const lab = labs.find(l => l.deep === meta.id);
   const links = meta.sources.split(" ").map(u => `<a href="${u}" target="_blank" rel="noreferrer">${esc(u.replace(/^https:\/\/(www\.)?/, "").split("/")[0])}</a>`);
   const html = toHtml(block.slice(block.indexOf("-->") + 3)) +
-    `\n<p class="practise"><button type="button" class="btn btn-primary" data-practise="${meta.id}">Practise this topic: ${ids.length} questions &rarr;</button></p>` +
+    `\n<p class="practise"><button type="button" class="btn btn-primary" data-practise="${meta.id}">Practise this topic: ${ids.length} questions &rarr;</button> ` +
+    `<button type="button" class="btn" data-openlab="${lab.id}">Try it yourself: Lab ${lab.num}, ${lab.minutes} min &rarr;</button></p>` +
     `\n<p class="lesson-src">Read more in the docs: ${links.join(" · ")}</p>`;
   return { id: meta.id, num: Number(num), domain: meta.domain, badge: badges[meta.domain], minutes: Number(meta.minutes), easy: meta.easy, title: title.trim(), html, questions: ids };
 });
@@ -132,6 +163,17 @@ const days = {
   9: { misses: true, study: "Below are the lessons behind your misses, with the most missed first. Read the part called \"How to spot it\" or the Exam Shortcut in each one." }
 };
 
+// One optional lab a day. The bigger practice projects (Labs A to F) stay in the labs tab.
+const dayLabs = {
+  1: ["lab_01", "It goes with the deep lesson above. Set up your computer first, which takes 10 minutes, once. If that's too much for tonight, do it on Sunday."],
+  2: ["lab_06", "See what a subagent is told, word for word. Haven't set up your computer yet? That takes 10 minutes, once."],
+  3: ["lab_02", "Break a tool and hear Claude give a false answer, then fix it. If you haven't done Lab 1 on tool_choice, do that one instead."],
+  4: ["lab_03", "Watch a rule file load, and find out what one missing letter does."],
+  5: ["lab_04", "Count which exact details survive a summary."],
+  6: ["lab_07", "Four records fit the schema, and two of them are wrong. Find them in code."],
+  7: ["lab_05", "It's short, and you can leave it for January 2 if you'd rather rest before tomorrow's exam."]
+};
+
 const html = fs.readFileSync(sitePath, "utf8");
 const lineRe = /^(\s*const DATA = )(\{.*\})(;?)$/m;
 const data = JSON.parse(html.match(lineRe)[2]);
@@ -140,7 +182,11 @@ data.deepLessons = lessons;
 lessons.forEach(l => { data.docs[l.id] = { title: `Deep Lesson ${l.num}: ${l.title.replace(/`/g, "")}`, source: "DEEP_LESSONS.md", html: l.html }; });
 data.deepLessons = lessons.map(({ html: _, ...rest }) => rest);
 
-data.quiz.questions = data.quiz.questions.filter(q => !q.id.startsWith("deep_"));
+Object.keys(data.docs).filter(k => /^lab_\d\d$/.test(k)).forEach(k => delete data.docs[k]);
+labs.forEach(l => { data.docs[l.id] = { title: `Lab ${l.num}: ${l.title.replace(/`/g, "")}`, source: "HANDS_ON_LABS.md", html: l.html }; });
+data.handsOn = labs.map(({ html: _, ...rest }) => rest);
+
+data.quiz.questions = data.quiz.questions.filter(q => !/^(deep_|lab_\d)/.test(q.id));
 questions.forEach(q => data.quiz.questions.push({
   id: q.id, domain: q.domain, stem: q.stem, ...(q.code ? { code: q.code } : {}), options: q.options, answer: [q.answer],
   explanation: q.why[q.answer], why: q.why, shortcutHint: q.hint, easyLessonId: q.lesson,
@@ -152,12 +198,27 @@ Object.entries(lessonFor).forEach(([id, lesson]) => { if (!byId[id]) throw new E
 Object.entries(sets).forEach(([k, [title, ids]]) => { data.quizSets[k] = { title, ids: ids.split(" ") }; });
 lessons.forEach(l => { data.quizSets[l.id] = { title: `Practise: ${l.title.replace(/`/g, "")}`, ids: l.questions }; });
 
+labs.filter(l => l.questions.length).forEach(l => { data.quizSets[l.id] = { title: `Lab ${l.num} check: ${l.title.replace(/`/g, "")}`, ids: l.questions }; });
+
+Object.entries(dayLabs).forEach(([n, [id, note]]) => {
+  const day = data.days.find(x => x.day === Number(n));
+  day.lab = id;
+  day.labNote = note;
+  if (n > 1) { delete day.extra; delete day.labDocs; }
+});
+Object.assign(data.days.find(x => x.day === 9), { extra: "Ten more questions on your weakest topic, or a lab you haven't done yet.", openLabs: true });
+
 Object.entries(days).forEach(([n, d]) => {
   const day = data.days.find(x => x.day === Number(n));
   const { docs, ...rest } = d;
   Object.assign(day, rest);
   if (docs) { day.easyDocs = docs.split(" ").map(id => ({ id })); day.deep = docs.split(" ").filter(x => x.startsWith("deep_")); }
 });
+
+// Labs 1 to 7 have numbers, so the six bigger ones with letters are called projects.
+const project = t => t.replace(/\bLab ([A-F])\b/g, "Project $1");
+data.labs.forEach(l => { l.name = project(l.name); (l.docs || []).forEach(x => { x.label = project(x.label); }); });
+Object.keys(data.docs).filter(k => /^(lab_[a-z]|src_)/.test(k)).forEach(k => { data.docs[k].title = project(data.docs[k].title); });
 
 // Everything the pages point at has to exist, and be in use.
 const live = data.quiz.questions.filter(q => !q.retired);
@@ -166,4 +227,4 @@ Object.entries(data.quizSets).forEach(([k, s]) => s.ids.forEach(id => { if (!byI
 data.days.forEach(d => (d.easyDocs || []).concat((d.deep || []).map(id => ({ id }))).forEach(r => { if (!data.docs[r.id]) throw new Error(`day ${d.day}: ${r.id}`); }));
 
 fs.writeFileSync(sitePath, html.replace(lineRe, (_, a, b, c) => a + JSON.stringify(data).replace(/<\//g, "<\\/") + c));
-console.log(`${lessons.length} deep lessons, ${questions.length} questions, ${live.length} live questions in all, ${Object.keys(data.docs).length} documents`);
+console.log(`${lessons.length} deep lessons, ${labs.length - 1} labs and the setup, ${questions.length} questions, ${live.length} live questions in all, ${Object.keys(data.docs).length} documents`);

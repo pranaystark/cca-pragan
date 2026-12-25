@@ -8,19 +8,19 @@ This replaces the 30-day plan that ran from December 1 to 30. Every day works th
 
 ## The 11 days
 
-"Deep" lessons are the longer ones, in [DEEP_LESSONS.md](./DEEP_LESSONS.md).
+"Deep" lessons are the longer ones, in [DEEP_LESSONS.md](./DEEP_LESSONS.md). The labs are in [HANDS_ON_LABS.md](./HANDS_ON_LABS.md). They're optional and not counted in the time.
 
-| Day | Date | Topic | Lessons | Then | Extra, optional | Time |
+| Day | Date | Topic | Lessons | Then | Lab, optional | Time |
 |---|---|---|---|---|---|---|
-| 1 | Fri, Dec 25 | The one rule behind most answers | 1 | 5 questions | Read Deep 1 on `tool_choice`, or flip the 7 Anti-Patterns flashcards | 15 min |
-| 2 | Sat, Dec 26 | Agents: the loop, subagents and sessions | 3, 5, Deep 6, 6 | 5 warm-up + 10 questions | Read the Refund Desk lab exercises | 45 min |
-| 3 | Sun, Dec 27 | `tool_choice`, tools and MCP | 7, Deep 1, 9, Deep 2, 10 | 5 warm-up + 10 questions | Read the Research Crew lab exercises | 50 min |
-| 4 | Mon, Dec 28 | Claude Code setup: CLAUDE.md, rules and skills | 11, 12, Deep 3 | 5 warm-up + 10 questions | Read the Team Repo lab exercises | 40 min |
-| 5 | Tue, Dec 29 | Hooks, CI and the new December topics | 13, 14, 21, Deep 4 | 5 warm-up + 10 questions | Read the PR Reviewer lab exercises | 45 min |
-| 6 | Wed, Dec 30 | Prompts and structured output | 8, 15, 16, 17, Deep 7 | 5 warm-up + 10 questions | Read the Invoice Extractor lab exercises | 50 min |
-| 7 | Thu, Dec 31 | Context and reliability | 18, 19, 20, Deep 5 | 5 warm-up + 10 questions | Nothing extra tonight. Tomorrow is the timed exam | 45 min |
+| 1 | Fri, Dec 25 | The one rule behind most answers | 1 | 5 questions | Lab 1 on `tool_choice`, 25 min, after Deep 1 (set up first, 10 min) | 15 min |
+| 2 | Sat, Dec 26 | Agents: the loop, subagents and sessions | 3, 5, Deep 6, 6 | 5 warm-up + 10 questions | Lab 6, subagents and sessions, 30 min | 45 min |
+| 3 | Sun, Dec 27 | `tool_choice`, tools and MCP | 7, Deep 1, 9, Deep 2, 10 | 5 warm-up + 10 questions | Lab 2, errors and MCP, 30 min. Lab 1 comes first | 50 min |
+| 4 | Mon, Dec 28 | Claude Code setup: CLAUDE.md, rules and skills | 11, 12, Deep 3 | 5 warm-up + 10 questions | Lab 3, watch a rule load, 25 min | 40 min |
+| 5 | Tue, Dec 29 | Hooks, CI and the new December topics | 13, 14, 21, Deep 4 | 5 warm-up + 10 questions | Lab 4, exact facts, 20 min | 45 min |
+| 6 | Wed, Dec 30 | Prompts and structured output | 8, 15, 16, 17, Deep 7 | 5 warm-up + 10 questions | Lab 7, checks and batches, 25 min | 50 min |
+| 7 | Thu, Dec 31 | Context and reliability | 18, 19, 20, Deep 5 | 5 warm-up + 10 questions | Lab 5, sources that disagree, 20 min. It can wait for January 2 | 45 min |
 | 8 | Fri, Jan 1 | Second timed exam, then decide | - | 60 new questions, timed (120 min) | - | 2 hours |
-| 9 | Sat, Jan 2 | Go back over what you missed | - | Missed questions, then the 12 official samples | Ten more questions on your weakest topic | 45 min |
+| 9 | Sat, Jan 2 | Go back over what you missed | - | Missed questions, then the 12 official samples | A lab you haven't done | 45 min |
 | 10 | Sun, Jan 3 | Cards, checklist, early night | - | All 36 flashcards | - | 30 min |
 | 11 | Mon, Jan 4 | Exam day: check in 7:30 AM, start 8:00 AM | - | The real exam | - | 2 hours |
 
@@ -38,7 +38,7 @@ These cut-offs are a judgment, not Anthropic's. A test center booking can be mov
 
 ## What was dropped from the 30-day plan
 
-- **Daily labs.** They're optional extras now. The exam has no hands-on part.
+- **Daily labs.** There's one short lab a day now, and it's optional. The exam has no hands-on part.
 - **Guide chapters and deep notes.** Still in the Library, but not part of any day.
 - **Lesson 2 (model tiers) and Lesson 4 (token budgets).** Neither is a topic in Anthropic's exam guide.
 - **"Select two" questions.** Version 1.2 of the guide, from December 2026, lists only multiple choice.
@@ -47,6 +47,7 @@ These cut-offs are a judgment, not Anthropic's. A test center booking can be mov
 ## What was added
 
 - **7 deep lessons** with 35 questions, on the topics that are easiest to get wrong. They add about 5 minutes to most days.
+- **7 hands-on labs**, one for each deep lesson, with 15 questions.
 - **Lesson 21** and 14 new questions. They cover the December topics (permission rules, `--max-turns`, `--max-budget-usd`, system prompt flags, `REVIEW.md`, sliding windows, tool definition size) and fill other gaps.
 
 ## The five source repositories
