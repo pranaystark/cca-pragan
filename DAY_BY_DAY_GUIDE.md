@@ -8,21 +8,23 @@ This replaces the 30-day plan that ran from December 1 to 30. Every day works th
 
 ## The 11 days
 
+"Deep" lessons are the longer ones, in [DEEP_LESSONS.md](./DEEP_LESSONS.md).
+
 | Day | Date | Topic | Lessons | Then | Extra, optional | Time |
 |---|---|---|---|---|---|---|
-| 1 | Fri, Dec 25 | The one rule behind most answers | 1 | 5 questions | Flip the 7 Anti-Patterns flashcards | 15 min |
-| 2 | Sat, Dec 26 | Agents: the loop, subagents and sessions | 3, 5, 6 | 5 warm-up + 10 questions | Read the Refund Desk lab exercises | 40 min |
-| 3 | Sun, Dec 27 | Tools and MCP | 7, 8, 9, 10 | 5 warm-up + 10 questions | Read the Research Crew lab exercises | 45 min |
-| 4 | Mon, Dec 28 | Claude Code setup: CLAUDE.md, rules and skills | 11, 12 | 5 warm-up + 10 questions | Read the Team Repo lab exercises | 35 min |
-| 5 | Tue, Dec 29 | Hooks, CI and the new December topics | 13, 14, 21 | 5 warm-up + 10 questions | Read the PR Reviewer lab exercises | 40 min |
-| 6 | Wed, Dec 30 | Prompts and structured output | 15, 16, 17 | 5 warm-up + 10 questions | Read the Invoice Extractor lab exercises | 40 min |
-| 7 | Thu, Dec 31 | Context and reliability | 18, 19, 20 | 5 warm-up + 10 questions | Nothing extra tonight. Tomorrow is the timed exam | 40 min |
+| 1 | Fri, Dec 25 | The one rule behind most answers | 1 | 5 questions | Read Deep 1 on `tool_choice`, or flip the 7 Anti-Patterns flashcards | 15 min |
+| 2 | Sat, Dec 26 | Agents: the loop, subagents and sessions | 3, 5, Deep 6, 6 | 5 warm-up + 10 questions | Read the Refund Desk lab exercises | 45 min |
+| 3 | Sun, Dec 27 | `tool_choice`, tools and MCP | 7, Deep 1, 9, Deep 2, 10 | 5 warm-up + 10 questions | Read the Research Crew lab exercises | 50 min |
+| 4 | Mon, Dec 28 | Claude Code setup: CLAUDE.md, rules and skills | 11, 12, Deep 3 | 5 warm-up + 10 questions | Read the Team Repo lab exercises | 40 min |
+| 5 | Tue, Dec 29 | Hooks, CI and the new December topics | 13, 14, 21, Deep 4 | 5 warm-up + 10 questions | Read the PR Reviewer lab exercises | 45 min |
+| 6 | Wed, Dec 30 | Prompts and structured output | 8, 15, 16, 17, Deep 7 | 5 warm-up + 10 questions | Read the Invoice Extractor lab exercises | 50 min |
+| 7 | Thu, Dec 31 | Context and reliability | 18, 19, 20, Deep 5 | 5 warm-up + 10 questions | Nothing extra tonight. Tomorrow is the timed exam | 45 min |
 | 8 | Fri, Jan 1 | Second timed exam, then decide | - | 60 new questions, timed (120 min) | - | 2 hours |
 | 9 | Sat, Jan 2 | Go back over what you missed | - | Missed questions, then the 12 official samples | Ten more questions on your weakest topic | 45 min |
 | 10 | Sun, Jan 3 | Cards, checklist, early night | - | All 36 flashcards | - | 30 min |
 | 11 | Mon, Jan 4 | Exam day: check in 7:30 AM, start 8:00 AM | - | The real exam | - | 2 hours |
 
-On a tired day, read one lesson and stop there. If a day slips, go on to the next one. Protect the timed exam on January 1.
+On a tired day, read the deep lesson and stop there. If a day slips, go on to the next one. Protect the timed exam on January 1.
 
 ## January 1: keep the date or move it
 
@@ -44,6 +46,7 @@ These cut-offs are a judgment, not Anthropic's. A test center booking can be mov
 
 ## What was added
 
+- **7 deep lessons** with 35 questions, on the topics that are easiest to get wrong. They add about 5 minutes to most days.
 - **Lesson 21** and 14 new questions. They cover the December topics (permission rules, `--max-turns`, `--max-budget-usd`, system prompt flags, `REVIEW.md`, sliding windows, tool definition size) and fill other gaps.
 
 ## The five source repositories

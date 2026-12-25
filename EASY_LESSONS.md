@@ -251,7 +251,7 @@ When you want Claude to return strict JSON instead of chatty text, you use **`to
   - `"auto"` *(default)* — Claude may reply in plain text OR call a tool.
   - `"any"` — Claude **must** call *some* tool from your list (you force tool action, Claude picks which tool).
   - `{"type": "tool", "name": "extract_data"}` — Claude **must** call that exact named tool (classic exam pattern for forcing structured extraction).
-  - *Exam Nuance (2026 Docs):* Some newest Claude models return a `400` error if you force tool choice (`"any"` or named `tool`) while extended thinking or specific modes are active, recommending **Structured Outputs** (`output_config.format` / `strict: true` on tools) instead. On the exam, remember **both**: schema-enforced mechanisms guarantee syntax, prompt instructions never do.
+  - *In real work (December 2026):* some of the newest models, such as Claude Opus 5.6 and Sonnet 5.6, return a `400` error for `"any"` or a named tool, whatever the thinking settings. There you use `"auto"` with strict tools, or **Structured Outputs** (`output_config.format`). On the exam, remember **both**: schema-enforced mechanisms guarantee syntax, prompt instructions never do.
 - **Syntax Errors vs. Semantic Errors:**
   - **Syntax error:** Missing comma, string `"forty"` instead of integer `40`, missing required key. **Fixed 100% by JSON Schema enforcement.**
   - **Semantic error:** Valid JSON where `total_amount` says `500` even though the invoice line items add up to `660` (or classifying a refund as `"shipping_delay"` when it was `"broken_item"`). **Schemas CANNOT catch this** — you need Pydantic/business-rule validators + evaluation/human review.
@@ -482,7 +482,11 @@ Claude Code has two working modes: **Direct Execution** (jump straight in and ed
   - **`--output-format json`** (and `--json-schema`):** Machine-readable JSON output for scripts/PR comments.
   - **`--tools "Read,Grep,Glob"`:** **Restricts** which built-in tools exist at all (least privilege — e.g., code reviewer cannot edit or run Bash).
   - **`--allowedTools`:** **Pre-approves** tools so they run *without* an interactive permission prompt! (And `--disallowedTools` denies specific tools.) A safe, automated CI job often needs **both** `--tools` (to limit scope) and `--allowedTools` (so it doesn't pause for approval).
-  - **CI Re-Review Rule:** Pass prior findings in the prompt on `--rerun` so repeated PR runs report only new or still-open issues.
+  - **CI Re-Review Rule:** Pass prior findings in the prompt on a re-run so repeated PR runs report only new or still-open issues.
+- **Improving a Result Step by Step:**
+  - **Many edge cases:** write the tests first, then let Claude work until they pass. Each run shows exactly what fails.
+  - **Words keep getting misread:** give 2 or 3 examples of input and expected output.
+  - **Several problems:** put linked problems in one message, and send separate problems one at a time.
 
 ### 2. Real-World Analogy: Fixing a Leaky Faucet vs. Remodeling the House
 - **Direct Execution:** Your sink pipe has one cracked washer you can already see (**clear stack trace, 1 file**). Grab a wrench and swap it in 5 minutes.

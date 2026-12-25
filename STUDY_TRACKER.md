@@ -5,12 +5,12 @@ The [study site](https://pranaystark.github.io/cca-pragan/) keeps your progress 
 ## Days
 
 - [ ] **Day 1 (Fri, Dec 25):** The one rule behind most answers. Lessons 1
-- [ ] **Day 2 (Sat, Dec 26):** Agents: the loop, subagents and sessions. Lessons 3, 5, 6
-- [ ] **Day 3 (Sun, Dec 27):** Tools and MCP. Lessons 7, 8, 9, 10
-- [ ] **Day 4 (Mon, Dec 28):** Claude Code setup: CLAUDE.md, rules and skills. Lessons 11, 12
-- [ ] **Day 5 (Tue, Dec 29):** Hooks, CI and the new December topics. Lessons 13, 14, 21
-- [ ] **Day 6 (Wed, Dec 30):** Prompts and structured output. Lessons 15, 16, 17
-- [ ] **Day 7 (Thu, Dec 31):** Context and reliability. Lessons 18, 19, 20
+- [ ] **Day 2 (Sat, Dec 26):** Agents: the loop, subagents and sessions. Lessons 3, 5, Deep 6, 6
+- [ ] **Day 3 (Sun, Dec 27):** `tool_choice`, tools and MCP. Lessons 7, Deep 1, 9, Deep 2, 10
+- [ ] **Day 4 (Mon, Dec 28):** Claude Code setup: CLAUDE.md, rules and skills. Lessons 11, 12, Deep 3
+- [ ] **Day 5 (Tue, Dec 29):** Hooks, CI and the new December topics. Lessons 13, 14, 21, Deep 4
+- [ ] **Day 6 (Wed, Dec 30):** Prompts and structured output. Lessons 8, 15, 16, 17, Deep 7
+- [ ] **Day 7 (Thu, Dec 31):** Context and reliability. Lessons 18, 19, 20, Deep 5
 - [ ] **Day 8 (Fri, Jan 1):** Second timed exam, then decide
 - [ ] **Day 9 (Sat, Jan 2):** Go back over what you missed
 - [ ] **Day 10 (Sun, Jan 3):** Cards, checklist, early night

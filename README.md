@@ -11,13 +11,14 @@ Personal study hub for **Anthropic's Claude Certified Architect – Foundations 
 
 `docs/index.html` is a single self-contained offline/online web app embedding:
 - **11-Day Plan (December 25 to January 4):** A warm-up, the lessons, then questions on them. It opens on the right day, and labs are optional.
+- **7 Deep Lessons:** Longer lessons on the topics that are easiest to get wrong (`tool_choice`, tools and MCP errors, path rules, case facts, conflicting sources, subagents and sessions, data checks and batch timing). Each has a worked example, a self-check and its own practice questions. In `DEEP_LESSONS.md`.
 - **21 Easy Lessons (10th-Grade Plain-English Edition):** All 5 exam domains (`27% / 18% / 20% / 20% / 15%`) and all 6 scenarios, in `EASY_LESSONS.md`. Lesson 21 covers what version 1.2 of the exam guide added in December 2026.
-- **171 Scenario-Based Practice Questions:**
-  - Questions from `preporato/claude-certification-guide`, `ujjwalbsoni/claude-architect-foundations-study-guide` and other practice sets, plus 14 written for this hub
+- **206 Scenario-Based Practice Questions:**
+  - Questions from `preporato/claude-certification-guide`, `ujjwalbsoni/claude-architect-foundations-study-guide` and other practice sets, plus 49 written for this hub. 35 of those go with the deep lessons and explain every option
   - **60 questions** from `paullarionov/claude-certified-architect`, kept hidden until the January 1 timed exam so that it's a fair test
   - **12 sample questions** from Anthropic's exam guide
   - 26 more stay in the data but aren't shown. Each has a `retired` note that says why.
-- **53 Embedded Study & Lab Documents:** Full chapters of `cca-f/guide.md`, 12 worked questions, `GLOSSARY.md`, all 5 lab `README.md` + `EXERCISES.md` files, `src/agentic_loop.py`, `Domain_1..5_*.md`, and `daronyondem`'s `exam-preparation-guide.md` readable inside the built-in Reader modal.
+- **60 Embedded Study & Lab Documents:** Full chapters of `cca-f/guide.md`, 12 worked questions, `GLOSSARY.md`, all 5 lab `README.md` + `EXERCISES.md` files, `src/agentic_loop.py`, `Domain_1..5_*.md`, and `daronyondem`'s `exam-preparation-guide.md` readable inside the built-in Reader modal.
 - **6 Hands-On Labs** (`refund-desk`, `research-crew`, `team-repo`, `pr-reviewer`, `invoice-extractor`, `agentic_loop.py`) & **28-Item Pre-Exam Readiness Checklist**.
 
 ---
@@ -47,7 +48,9 @@ Personal study hub for **Anthropic's Claude Certified Architect – Foundations 
 
 ## Files in This Repository
 - [EASY_LESSONS.md](./EASY_LESSONS.md) — 21 plain-English lessons (10th-grade format) across all 5 exam domains
+- [DEEP_LESSONS.md](./DEEP_LESSONS.md) — 7 longer lessons on the topics that are easiest to get wrong
 - [DAY_BY_DAY_GUIDE.md](./DAY_BY_DAY_GUIDE.md) — Printable plan from December 25 to January 4 & 5-repo comparison
 - [STUDY_TRACKER.md](./STUDY_TRACKER.md) — Markdown mastery dashboard & mistake log
 - [study-hub/build_hub.py](./study-hub/build_hub.py) — The original Python generator. It writes `study-hub/index.html`, an older version of the app
+- [study-hub/build_deep.js](./study-hub/build_deep.js) — Puts `DEEP_LESSONS.md` and `study-hub/deep_questions.js` on the live site, and sets which lessons and questions each day uses
 - [docs/index.html](./docs/index.html) — Live GitHub Pages Study Hub. Edited directly since December 2, so running the generator does not update it
