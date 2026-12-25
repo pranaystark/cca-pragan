@@ -14,6 +14,7 @@ Personal study hub for **Anthropic's Claude Certified Architect – Foundations 
 - **7 Deep Lessons:** Longer lessons on the topics that are easiest to get wrong (`tool_choice`, tools and MCP errors, path rules, case facts, conflicting sources, subagents and sessions, data checks and batch timing). Each has a worked example, a self-check and its own practice questions. In `DEEP_LESSONS.md`.
 - **7 Hands-On Labs, 20 to 30 minutes each:** One for each deep lesson. You build something small, break it the way the exam's wrong answers would, and fix it. Four run for free with Python alone. The steps are in `HANDS_ON_LABS.md` and the files in `labs/`.
 - **21 Easy Lessons (10th-Grade Plain-English Edition):** All 5 exam domains (`27% / 18% / 20% / 20% / 15%`) and all 6 scenarios, in `EASY_LESSONS.md`. Lesson 21 covers what version 1.2 of the exam guide added in December 2026.
+- **21 "Try it" exercises, 5 minutes each:** One at the end of every easy lesson, in `TRY_ITS.md`. All optional.
 - **221 Scenario-Based Practice Questions:**
   - Questions from `preporato/claude-certification-guide`, `ujjwalbsoni/claude-architect-foundations-study-guide` and other practice sets, plus 64 written for this hub. 50 of those go with the deep lessons and labs, and explain every option
   - **60 questions** from `paullarionov/claude-certified-architect`, kept hidden until the January 1 timed exam so that it's a fair test
@@ -54,5 +55,5 @@ Personal study hub for **Anthropic's Claude Certified Architect – Foundations 
 - [DAY_BY_DAY_GUIDE.md](./DAY_BY_DAY_GUIDE.md) — Printable plan from December 25 to January 4 & 5-repo comparison
 - [STUDY_TRACKER.md](./STUDY_TRACKER.md) — Markdown mastery dashboard & mistake log
 - [study-hub/build_hub.py](./study-hub/build_hub.py) — The original Python generator. It writes `study-hub/index.html`, an older version of the app
-- [study-hub/build_deep.js](./study-hub/build_deep.js) — Puts `DEEP_LESSONS.md`, `HANDS_ON_LABS.md` and their questions (`deep_questions.js`, `lab_questions.js`) on the live site, and sets which lessons and questions each day uses
+- [study-hub/build_deep.js](./study-hub/build_deep.js) — Puts `DEEP_LESSONS.md`, `HANDS_ON_LABS.md`, `TRY_ITS.md` and their questions (`deep_questions.js`, `lab_questions.js`) on the live site, and sets which lessons and questions each day uses
 - [docs/index.html](./docs/index.html) — Live GitHub Pages Study Hub. Edited directly since December 2, so running the generator does not update it

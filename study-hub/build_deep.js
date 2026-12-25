@@ -1,4 +1,4 @@
-// Puts DEEP_LESSONS.md, HANDS_ON_LABS.md and their questions on the live site (docs/index.html).
+// Puts DEEP_LESSONS.md, HANDS_ON_LABS.md, TRY_ITS.md and their questions on the live site (docs/index.html).
 // Run from the repo root:  node study-hub/build_deep.js
 // Safe to run again after an edit: it replaces what it added before.
 const fs = require("fs");
@@ -22,6 +22,7 @@ const boxes = {
   sh: ["Paste this into the Terminal", true],
   optional: ["Optional. Paste this into the Terminal", true],
   out: ["You should see", false],
+  about: ["You should see about this", false],
   like: ["You should see something like this. Claude's words will differ", false]
 };
 
@@ -95,6 +96,12 @@ const labs = labMd.split(/^## Lab /m).slice(1).map(block => {
     toHtml(block.slice(block.indexOf("-->") + 3)) +
     (ids.length ? `\n<h3>Check</h3>\n<p>Exam-style questions about what you just saw.</p>\n<p class="practise"><button type="button" class="btn btn-primary" data-practise="${meta.id}">Check yourself: ${ids.length} questions &rarr;</button></p>` : "");
   return { id: meta.id, num: Number(num), title: title.trim(), domain: meta.domain, badge: badges[meta.domain], minutes: Number(meta.minutes), needs: meta.needs, cost: meta.cost, deep: meta.deep, html, questions: ids };
+});
+
+const tries = fs.readFileSync(path.join(root, "TRY_ITS.md"), "utf8").split(/^## /m).slice(1).map(block => {
+  const [, num, where] = block.match(/^(\d+) \| (.+)/);
+  return { id: "easy_" + num.padStart(2, "0"),
+    html: `<!--try--><details class="try-it"><summary>Try it: 5 minutes, optional <span>${esc(where)}</span></summary>${toHtml(block.slice(block.indexOf("\n") + 1))}</details><!--/try-->` };
 });
 
 const lessons = md.split(/^## Deep Lesson /m).slice(1).map(block => {
@@ -186,6 +193,12 @@ Object.keys(data.docs).filter(k => /^lab_\d\d$/.test(k)).forEach(k => delete dat
 labs.forEach(l => { data.docs[l.id] = { title: `Lab ${l.num}: ${l.title.replace(/`/g, "")}`, source: "HANDS_ON_LABS.md", html: l.html }; });
 data.handsOn = labs.map(({ html: _, ...rest }) => rest);
 
+// The same lesson is in two places: the Easy Lessons tab, and the documents that the day pages show.
+if (tries.length !== data.easyLessons.length) throw new Error("each easy lesson needs one try-it");
+tries.forEach(t => [data.easyLessons.find(l => l.id === t.id), data.docs[t.id]].forEach(x => {
+  x.html = x.html.replace(/\s*<!--try-->[\s\S]*<!--\/try-->/, "") + "\n" + t.html;
+}));
+
 data.quiz.questions = data.quiz.questions.filter(q => !/^(deep_|lab_\d)/.test(q.id));
 questions.forEach(q => data.quiz.questions.push({
   id: q.id, domain: q.domain, stem: q.stem, ...(q.code ? { code: q.code } : {}), options: q.options, answer: [q.answer],
@@ -227,4 +240,4 @@ Object.entries(data.quizSets).forEach(([k, s]) => s.ids.forEach(id => { if (!byI
 data.days.forEach(d => (d.easyDocs || []).concat((d.deep || []).map(id => ({ id }))).forEach(r => { if (!data.docs[r.id]) throw new Error(`day ${d.day}: ${r.id}`); }));
 
 fs.writeFileSync(sitePath, html.replace(lineRe, (_, a, b, c) => a + JSON.stringify(data).replace(/<\//g, "<\\/") + c));
-console.log(`${lessons.length} deep lessons, ${labs.length - 1} labs and the setup, ${questions.length} questions, ${live.length} live questions in all, ${Object.keys(data.docs).length} documents`);
+console.log(`${lessons.length} deep lessons, ${labs.length - 1} labs and the setup, ${tries.length} try-its, ${questions.length} questions, ${live.length} live questions in all, ${Object.keys(data.docs).length} documents`);
