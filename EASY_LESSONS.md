@@ -1,6 +1,6 @@
-# CCA-F (CCAR-F) Complete 20-Lesson Easy Study Guide (10th-Grade Edition)
+# CCA-F (CCAR-F) Complete 21-Lesson Easy Study Guide (10th-Grade Edition)
 
-Every single topic on the **Claude Certified Architect – Foundations** exam, explained in plain English so you can study without confusion and pass with confidence on **December 30, 2026**.
+Every single topic on the **Claude Certified Architect – Foundations** exam, explained in plain English so you can study without confusion and pass with confidence on **January 4, 2027**.
 
 ---
 
@@ -24,13 +24,13 @@ Imagine a bank tells its clerks: *"Please never hand out more than $500 without 
 | What You Need | Weak Answer (Exam Trap) | Winning Answer (Exam Correct) |
 |---|---|---|
 | Block refunds over $500 | Add `"Always escalate refunds > $500"` to the system prompt | Add a programmatic gate in code or a `PreToolUse` hook that blocks `process_refund` when `amount > 500` |
-| Never run `rm -rf` in Claude Code | Write `"Never run rm -rf"` in `CLAUDE.md` | Configure a committed project `PreToolUse` hook on `Bash` that exits with code `2` (deny) |
+| Never run `rm -rf` in Claude Code | Write `"Never run rm -rf"` in `CLAUDE.md` | Add a `deny` permission rule in the committed `.claude/settings.json`, or a `PreToolUse` hook on `Bash` that exits with code `2` |
 | Always return valid JSON | Tell Claude `"Respond ONLY in valid JSON"` | Use schema enforcement (Structured Outputs or schema-defined tool) plus validation |
 | Stop a runaway agent loop | Ask Claude `"Please stop if you use too many tokens"` | Track `usage` tokens in your Python loop and `break` programmatically at 100% |
 | Enforce tool call order | Add 5 few-shot examples showing tools in order | Enforce the prerequisite in a `PreToolUse` hook or orchestration state gate |
 
 ### The Exam Shortcut
-**Spot words like `"ALWAYS"`, `"NEVER"`, `"MUST"`, `"zero exceptions"`, `"guarantee"`, or `"compliance"`.** Immediately cross out any option that says *"update the system prompt"*, *"add a rule to CLAUDE.md"*, or *"add more few-shot examples"*. Pick the option that uses a **code mechanism** (hook, gate, schema, or programmatic stop).
+**Spot words like `"ALWAYS"`, `"NEVER"`, `"MUST"`, `"zero exceptions"`, `"guarantee"`, or `"compliance"`.** Immediately cross out any option that says *"update the system prompt"*, *"add a rule to CLAUDE.md"*, or *"add more few-shot examples"*. Pick the option that uses a **code mechanism** (hook, permission rule, gate, schema, or programmatic stop). Lesson 21 shows when to pick a permission rule and when to pick a hook.
 
 ---
 
@@ -456,7 +456,7 @@ Suppose you're coding a complex feature (main conversation) and need a map of th
 
 | What You Need | Weak Answer (Exam Trap) | Winning Answer (Exam Correct) |
 |---|---|---|
-| Guarantee no developer ever runs `curl` against production | Put `"Never curl prod"` in `CLAUDE.md`, OR use a `PostToolUse` Slack alert | Committed project `.claude/settings.json` **`PreToolUse`** hook on `Bash` returning **exit 2 / deny** |
+| Guarantee no developer ever runs `curl` against production | Put `"Never curl prod"` in `CLAUDE.md`, OR use a `PostToolUse` Slack alert | A `deny` permission rule in the committed `.claude/settings.json`, or a **`PreToolUse`** hook on `Bash` returning **exit 2 / deny** |
 | Guarantee tests pass before every `git commit` | Look for a `PreCommit` hook event in Claude Code | **`PreToolUse`** hook matching **`Bash`** with `"if": "Bash(git commit*)"` |
 | Auto-format TypeScript files right after Claude edits them | Remind Claude `"Always run prettier"` in chat | **`PostToolUse`** hook matching **`Edit|Write`** running prettier/eslint |
 | Ensure hooks apply to every engineer on the repo | Put hooks in `~/.claude/settings.json` | Put hooks in **committed project `.claude/settings.json`** |
@@ -713,3 +713,38 @@ Production systems must stay trustworthy even when things break at 3 AM or when 
 
 ### The Exam Shortcut
 **Never trust one global average (`97%`), never hide skipped items, never silently resolve conflicting sources, and never restart long jobs from scratch without idempotent checkpoints.**
+
+---
+
+## Lesson 21: New in the December Guide (Permission Rules, Limits, `REVIEW.md` & Sliding Windows)
+<!-- id: easy_21 | domain: d3 | badge: New · D3 & D5 -->
+
+**Plain-English Summary:**
+Anthropic updated the exam guide to version 1.2 in December 2026. The five domains and their weights stayed the same, but a few topics were added: **permission rules**, **turn and spend limits**, **system prompt flags**, **`REVIEW.md`**, **sliding windows**, and the **context cost of tool definitions**. The guide now lists only multiple-choice questions, so expect one right answer each time.
+*Watch / Read:* [Claude Code Permissions Docs](https://code.claude.com/docs/en/permissions) · [Claude Code CLI Reference](https://code.claude.com/docs/en/cli-reference)
+
+### 1. The Core Difference: Guide, Forbid, or Always Run
+- **`CLAUDE.md` guides:** Claude reads it and tries to follow it, but nothing enforces it. Use it for style and preferences.
+- **Permission rules allow, ask or forbid:** They live in `settings.json` and Claude Code enforces them. Rules are checked in this order: **deny, then ask, then allow**. An allow rule can't undo a deny rule.
+- **Hooks run your own code:** Use one when something must happen every time (format after each edit) or when the check needs logic (block refunds over $500).
+- **Limits for `-p` runs:** `--max-turns` caps the number of agent turns. `--max-budget-usd` caps the spend. Both work only in non-interactive mode.
+- **System prompt flags:** `--append-system-prompt` adds to Claude Code's default prompt. `--system-prompt` replaces all of it.
+- **`REVIEW.md` is for code review only.** `CLAUDE.md` applies to every task, reviews included.
+- **Sliding window:** Keep the latest turns and drop or summarize the older ones. Hold amounts, dates and IDs in a separate **case facts** block, or they get dropped too.
+- **Tool definitions use up context:** Every connected tool's name, description and schema takes space before any work starts. Give each agent only the tools it needs.
+
+### 2. Real-World Analogy: House Rules
+A note on the fridge says *"please keep the kitchen tidy"* (**`CLAUDE.md`**). The medicine cabinet has a lock (**deny rule**). The dishwasher starts by itself every night at 10 (**hook**). A note, a lock and a timer do three different jobs, and the exam asks which one fits.
+
+### 3. How This Looks in Practice
+
+| What You Need | Weak Answer (Exam Trap) | Winning Answer (Exam Correct) |
+|---|---|---|
+| Claude must never read `.env` | Write `"Don't read .env"` in `CLAUDE.md` | A `deny` rule, `Read(.env)`, in the committed `.claude/settings.json` |
+| Stop a nightly `claude -p` job at $5 | Set only `--max-turns` | `--max-budget-usd 5` |
+| Keep Claude Code's normal behavior and add one rule in CI | `--system-prompt "..."`, which removes the default prompt | `--append-system-prompt "..."` |
+| Skip generated files in reviews only | Put it in `CLAUDE.md`, which loads for every task | Put it in `REVIEW.md` at the repository root |
+| Remember a refund amount in a long chat with a sliding window | Make the window bigger | Keep the amount in a case facts block sent every turn |
+
+### The Exam Shortcut
+**Prefer = `CLAUDE.md`. Never = deny rule. Always run, or needs logic = hook.** Turns = `--max-turns`, money = `--max-budget-usd`. Add = append, replace = `--system-prompt`.

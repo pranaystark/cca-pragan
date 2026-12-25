@@ -1,7 +1,7 @@
 {
   "name": "CCA-F Study Studio",
   "short_name": "CCA-F",
-  "description": "30-Day Claude Certified Architect Foundations Exam Prep Hub",
+  "description": "Claude Certified Architect Foundations exam prep, to January 4, 2027",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#FAF9F5",
