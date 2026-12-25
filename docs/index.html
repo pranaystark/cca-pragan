@@ -1525,6 +1525,8 @@
     function switchTab(tabId) {
       currentTab = tabId;
       tabMemory.set("ccaf_tab", tabId);
+      const at = document.activeElement;
+      if (at && at.tagName === "BUTTON") at.blur();   // so Enter checks the answer, not the menu again
       document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === tabId));
       closeDrawer();

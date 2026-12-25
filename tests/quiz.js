@@ -86,6 +86,7 @@ for(const v of ['support','audit','none']){const s=p.d.getElementById('scenarioF
 p.press(/^Missed/);p.press(/^Flagged/);p.press('Weakest Domain');p.press('12 Official Samples');ok(p.ev('activeQueue.length')===12,'official 12');
 // -- keyboard
 p=load();p.ev('openQuizWith({preset:"day1"})');{const q=cur(p);p.key('c',{ctrlKey:true});ok(!p.d.querySelector('.opt-btn.selected'),'Ctrl+C picks nothing');p.key('h');ok(p.d.querySelector('.hint-box'),'H');for(let i=0;i<5;i++){p.key(cur(p).answer[0]);p.key('Enter');ok(p.d.querySelector('.exp-box'),'Enter checks');p.key('Enter')}ok(/5 \/ 5/.test(text(p)),'Enter finishes');}
+p=load();{const nav=p.d.querySelector('.nav-item[data-tab="tab-quiz"]');nav.focus();p.tap(nav);p.key(cur(p).answer[0]);p.key('Enter');ok(p.d.querySelector('.exp-box'),'Enter checks right after using the menu');for(const b of ['5-Q Baseline','List View','Focus Mode (1 Q)']){const el=p.btn(b)[0];el.focus();p.tap(el);ok(p.d.activeElement!==el,'focus stays on '+b)}}
 // -- saving blocked or full: taps still work
 p=load({},{before:w=>{w.Storage.prototype.setItem=()=>{throw new w.DOMException('full','QuotaExceededError')}}});p.ev('openQuizWith({preset:"day1"})');cur(p).answer.forEach(a=>p.tap(`[data-opt="${a}"]`));p.tap(chk(p));ok(p.d.querySelector('.exp-box'),'works when saving fails');ok(!p.errs.length,'no errors '+p.errs[0]);
 // -- two tabs
