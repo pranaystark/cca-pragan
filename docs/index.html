@@ -1757,13 +1757,16 @@
         if (btn) btn.textContent = "Start Timer";
       } else {
         if (btn) btn.textContent = "Pause";
+        if (studyTimerSec === 0) studyTimerSec = 1200;
+        const endsAt = Date.now() + studyTimerSec * 1000;   // by the clock, so it keeps time with the screen off
         studyTimerHandle = setInterval(() => {
-          studyTimerSec = Math.max(0, studyTimerSec - 1);
+          studyTimerSec = Math.max(0, Math.round((endsAt - Date.now()) / 1000));
           updateStudyTimerDom();
           if (studyTimerSec === 0) {
             clearInterval(studyTimerHandle);
             studyTimerHandle = null;
-            if (btn) btn.textContent = "Done!";
+            const now = document.getElementById("studyTimerToggle");
+            if (now) now.textContent = "Done!";
           }
         }, 1000);
       }

@@ -20,11 +20,12 @@ async function run([W,H]){
     if(d.documentElement.scrollWidth>vw+1)problem(size,where,'page slides sideways');
     root.querySelectorAll('*').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width||!r.height)return;
       if((r.right>vw+1||r.left<-1)&&!scrolls(e))problem(size,where,'cut off: '+name(e).replace(/ ".*/,''));
+      if(w.getComputedStyle(e).overflowY==='hidden'&&e.scrollHeight>e.clientHeight+6)problem(size,where,'content hidden: '+name(e).replace(/ ".*/,''));
       if(/^(BUTTON|SUMMARY|SELECT)$/.test(e.tagName)&&e.scrollWidth>e.clientWidth+2&&w.getComputedStyle(e).overflowX!=='visible')problem(size,where,'text clipped: '+name(e));
       if(e.tagName==='BUTTON'&&e.scrollWidth>e.clientWidth+2&&e.tagName!=='SELECT')problem(size,where,'text spills: '+name(e))});
     if(cover)root.querySelectorAll('button,a,summary,input,select,textarea').forEach(e=>{if(!e.getClientRects().length||e.disabled)return;e.scrollIntoView({block:'center'});const r=e.getClientRects()[0];const x=r.left+r.width/2,y=r.top+r.height/2;const t=d.elementFromPoint(x,y);
-      if(!t||!(e===t||e.contains(t)||t.contains(e)||(t.closest&&t.closest('label')&&t.closest('label').contains(e))))problem(size,where,'covered: '+name(e)+' by '+(t?name(t).replace(/ ".*/,''):'nothing there '+[x,y].map(Math.round)+' scroll '+Math.round(d.getElementById('sidebar').scrollTop)))});}
-  if(W<921){ev('document.getElementById("mobileMenuBtn").click()');await wait(400)}
+      if(!t||!(e===t||e.contains(t)||(t.closest&&t.closest('label')&&t.closest('label').contains(e))))problem(size,where,'covered: '+name(e)+' by '+(t?name(t).replace(/ ".*/,''):'nothing there '+[x,y].map(Math.round)+' scroll '+Math.round(d.getElementById('sidebar').scrollTop)))});}
+  if(W<921){ev('document.getElementById("mobileMenuBtn").click()');await wait(900)}
   look(d.getElementById('sidebar'),'menu',true);if(W<921){ev('closeDrawer()');await wait(300)}
   for(let i=1;i<=11;i++){ev(`state.selectedDay=${i};switchTab("tab-days");document.querySelectorAll("#tab-days details").forEach(x=>x.open=true)`);look(d.getElementById('tab-days'),'day '+i,true)}
   for(const t of ['deep','easy','labs','cheat','analytics','resources','quiz']){ev(`switchTab("tab-${t}");document.querySelectorAll("#tab-${t} details").forEach(x=>x.open=true)`);look(d.getElementById('tab-'+t),t,true)}
