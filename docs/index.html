@@ -1355,7 +1355,7 @@
           ? `<img src="${syncUser.avatar_url}" class="avatar-img" alt="${syncUser.login}" />`
           : "";
         const statusEl = document.getElementById("syncStatus");
-        statusEl.innerHTML = `<span class="sync-dot ok"></span>${avatarHtml}<span>${syncUser.login} · synced via Gist</span>`;
+        statusEl.innerHTML = `<span class="sync-dot ok" id="syncDot"></span>${avatarHtml}<span id="syncStatusText">${syncUser.login} · synced via Gist</span>`;
       } else if (loggedIn) {
         setSyncStatus("Connected", "ok");
       } else {
