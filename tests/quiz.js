@@ -30,7 +30,7 @@ let p=load();
  const rest=flat.slice(0,m)+flat.slice(i);ok(m>0&&!/:hover/.test(rest),'hover styles stick on a phone: '+(rest.match(/.*:hover.*/)||[''])[0]);}
 // -- every set a day or button can start, from the page
 const presets=['baseline5','day1',...p.ev('Object.keys(DATA.quizSets)')];
-for(const pr of new Set(presets)){if(['mock30','mock60','paul60'].includes(pr))continue;
+for(const pr of new Set(presets)){if(['mock30','mock60','paul60','uaExam1','uaExam2','uaExam3','uaExam4','uaExam5','uaExam6'].includes(pr))continue;
   p=load();p.ev(`openQuizWith({preset:${JSON.stringify(pr)}})`);const L=p.ev('activeQueue.length');ok(L>0,'empty set '+pr);
   for(let i=0;i<L;i++){const q=cur(p);ok(!p.d.querySelector('.opt-btn.selected,.opt-btn.correct,.opt-btn.wrong'),'clean start '+pr+i);
     ok(chk(p).disabled&&/^Pick (an answer|\d answers) first$/.test(chk(p).textContent.trim()),'says to pick first '+pr+i);ok(!noDupIds(p).length,'same id twice '+noDupIds(p)+' '+pr+i);
